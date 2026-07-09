@@ -565,18 +565,25 @@
       align-items: start;
     }
 
-    .lifegard-media {
+    .lifegard-media,
+    .fob-media {
       display: grid;
       gap: 12px;
     }
 
-    .lifegard-thumbs {
+    .lifegard-thumbs,
+    .fob-thumbs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    .lifegard-thumbs a {
+    .fob-thumbs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lifegard-thumbs a,
+    .fob-thumbs a {
       overflow: hidden;
       display: block;
       border: 3px solid var(--ink);
@@ -585,10 +592,25 @@
       box-shadow: 4px 4px 0 rgba(17, 19, 19, 0.28);
     }
 
-    .lifegard-thumbs img {
+    .lifegard-thumbs img,
+    .fob-thumbs img {
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
+    }
+
+    .fob .product-photo img {
+      object-fit: contain;
+      background: var(--cream-2);
+    }
+
+    .fob .price-item {
+      background: rgba(223, 43, 31, 0.1);
+    }
+
+    .fob .stock-note {
+      border-left-color: var(--slime);
+      background: rgba(120, 212, 35, 0.13);
     }
 
     .inclusion-alert {
@@ -1078,7 +1100,8 @@
       .faq-grid,
       .notice-list,
       .board-options,
-      .variant-grid {
+      .variant-grid,
+      .fob-thumbs {
         grid-template-columns: 1fr;
       }
 
@@ -1106,6 +1129,7 @@
       <div class="nav-links" aria-label="Primary navigation">
         <a href="#pocket">Pocket</a>
         <a href="#belt">Belt</a>
+        <a href="#belt-fob">Belt Fob</a>
         <a href="#lifegard-ii">Lifegard II</a>
         <a href="#shop">Shop</a>
         <a href="#gallery">Gallery</a>
@@ -1270,6 +1294,72 @@
       </div>
     </section>
 
+    <section class="section product fob" id="belt-fob">
+      <div class="wrap product-grid">
+        <div>
+          <p class="eyebrow">Leather Belt Fob</p>
+          <h2>A small finishing detail with big field-kit energy.</h2>
+          <p class="section-intro">Complete the look of a Frozen Empire inspired parka setup with this handmade black leather belt fob. It is built as a simple, screen-inspired utility detail for cosplay belts, parka displays, flight suit layouts, and everyday accessory setups that need one more practical-looking piece of hardware.</p>
+          <ul class="feature-list">
+            <li>Made from authentic half-inch black leather that is beveled, burnished, cleaned, and shined for a finished edge.</li>
+            <li>Includes a solid brass swivel hook clasp with antique brass snap hardware for an aged utility look.</li>
+            <li>Flexible but sturdy enough for costume wear, small accessories, keys, or display use.</li>
+          </ul>
+          <div class="price-list" aria-label="Leather belt fob pricing">
+            <a class="price-item price-link" href="#!/Frozen-Empire-Belt-Fob/p/847460775">
+              <span class="price-copy">
+                <span>Frozen Empire Inspired Leather Belt Fob</span>
+                <small>Handmade black leather fob with brass hardware. Free shipping on this item only.</small>
+              </span>
+              <span class="price-amount">$20.00</span>
+            </a>
+          </div>
+          <p class="stock-note">Belt shown in the photos is not included. Photos show how the fob attaches to a belt for fitment reference only. Each fob is handmade, so leather texture, finish, edge tone, hardware placement, and small cosmetic details may vary slightly.</p>
+          <div class="product-actions" aria-label="Leather belt fob shop links">
+            <a class="button primary" href="#!/Frozen-Empire-Belt-Fob/p/847460775">View Belt Fob Listing</a>
+            <a class="button ghost" href="mailto:charlie@ghostworkslab.com?subject=Leather%20Belt%20Fob%20Question">Ask A Question</a>
+          </div>
+          <div class="tag-row" aria-label="Leather belt fob tags">
+            <span class="tag">Handmade leather</span>
+            <span class="tag">Free shipping</span>
+            <span class="tag">Belt not included</span>
+          </div>
+        </div>
+
+        <div class="fob-media" aria-label="Leather belt fob photos">
+          <figure class="product-photo">
+            <a href="assets/frozen-empire-belt-fob-main.jpeg" target="_blank" rel="noopener">
+              <img src="assets/frozen-empire-belt-fob-main.jpeg" alt="Frozen Empire inspired leather belt fob shown on a red parka with an arrow pointing to the fob">
+            </a>
+            <figcaption>Frozen Empire Inspired Leather Belt Fob</figcaption>
+          </figure>
+          <div class="fob-thumbs">
+            <a href="assets/frozen-empire-belt-fob-detail-01.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob clasp detail photo">
+              <img src="assets/frozen-empire-belt-fob-detail-01.jpeg" alt="Black leather belt fob with brass swivel clasp attached to a black belt for reference">
+            </a>
+            <a href="assets/frozen-empire-belt-fob-detail-02.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob front reference photo">
+              <img src="assets/frozen-empire-belt-fob-detail-02.jpeg" alt="Front view of handmade black leather fob looped over a belt for attachment reference">
+            </a>
+            <a href="assets/frozen-empire-belt-fob-detail-03.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob side reference photo">
+              <img src="assets/frozen-empire-belt-fob-detail-03.jpeg" alt="Side angle of leather belt fob with brass clasp shown on a black belt for reference">
+            </a>
+            <a href="assets/frozen-empire-belt-fob-detail-04.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob straight-on reference photo">
+              <img src="assets/frozen-empire-belt-fob-detail-04.jpeg" alt="Straight-on view of leather belt fob attached to a black belt for placement reference">
+            </a>
+            <a href="assets/frozen-empire-belt-fob-detail-05.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob angled belt reference photo">
+              <img src="assets/frozen-empire-belt-fob-detail-05.jpeg" alt="Angled view of leather belt fob and brass clasp on a black belt for reference">
+            </a>
+            <a href="assets/frozen-empire-belt-fob-detail-06.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob close reference photo">
+              <img src="assets/frozen-empire-belt-fob-detail-06.jpeg" alt="Close angled view of black leather belt fob showing snap hardware and clasp">
+            </a>
+            <a href="assets/frozen-empire-belt-fob-detail-07.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob hanging reference photo">
+              <img src="assets/frozen-empire-belt-fob-detail-07.jpeg" alt="Leather belt fob hanging from a black belt with brass hardware for attachment reference">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section product lifegard" id="lifegard-ii">
       <div class="wrap product-grid">
         <div>
@@ -1349,7 +1439,7 @@
         <ul class="notice-list">
           <li><strong>DIY kits</strong>DIY kits are not finished products. Assembly, soldering, wiring, testing, troubleshooting, installation, and fitment are the buyer's responsibility. Tools, soldering supplies, and any unlisted extras are not included.</li>
           <li><strong>Power and batteries</strong>Batteries and battery packs are not included unless the specific product listing says they are included or offers them as a selected option. Buyers are responsible for using a compatible power source.</li>
-          <li><strong>Fitment</strong>Confirm board, cable, holster, pocket, pouch, enclosure, and display fitment before ordering. Belt Gizmo holsters are not included unless a listing specifically states otherwise. Lifegard II electronics do not include a shell or enclosure, and custom shell modification may be required.</li>
+          <li><strong>Fitment</strong>Confirm board, cable, holster, pocket, pouch, enclosure, belt, and display fitment before ordering. Belt Gizmo holsters and belts are not included unless a listing specifically states otherwise. Lifegard II electronics do not include a shell or enclosure, and custom shell modification may be required.</li>
           <li><strong>Handmade variation</strong>Each item is assembled in small batches, so minor cosmetic differences, print texture, wiring placement, and finish variation may occur from unit to unit.</li>
           <li><strong>Use and modification</strong>These props are for cosplay, display, and collecting. Any buyer modification, glue application, forced fitment, wiring change, installation change, misuse, or repair attempt is done at the buyer's own risk.</li>
           <li><strong>Fan-made props</strong>Items are Ghostbusters-inspired fan-made prop electronics. They are not official, licensed, endorsed, sponsored, safety equipment, toys, or advertised as screen accurate.</li>
@@ -1362,7 +1452,7 @@
         <div>
           <p class="eyebrow">Shipping</p>
           <h2>Flat-rate shipping.</h2>
-          <p class="section-intro">A flat shipping rate of $18 is included for all orders. If multiple items are ordered at the same time, shipping may be combined when possible and reflected in the final quote or invoice.</p>
+          <p class="section-intro">A flat shipping rate of $18 is included for most orders unless the product listing states otherwise. If multiple items are ordered at the same time, shipping may be combined when possible and reflected in the final quote or invoice. The handmade leather belt fob is currently listed with free shipping on that item only.</p>
         </div>
         <div class="shipping-price" aria-label="Flat rate shipping price">
           <span>Flat rate</span>
@@ -1506,7 +1596,7 @@
           </details>
           <details>
             <summary>How much is shipping?</summary>
-            <p>A flat shipping rate of $18 is included for all orders unless the product listing or checkout states otherwise. If multiple items are ordered at once, shipping may be combined when possible.</p>
+            <p>A flat shipping rate of $18 is included for most orders unless the product listing or checkout states otherwise. The handmade leather belt fob is currently listed with free shipping on that item only. If multiple items are ordered at once, shipping may be combined when possible.</p>
           </details>
           <details>
             <summary>What should I know before buying a DIY kit?</summary>
@@ -1515,6 +1605,10 @@
           <details>
             <summary>Does the Lifegard II electronics kit include a shell?</summary>
             <p>No. Both the DIY and fully assembled Lifegard II versions are electronics only. No shell, case, enclosure, outer body, printed housing, mounting hardware, or cosmetic exterior pieces are included. Buyers must provide and adapt their own shell.</p>
+          </details>
+          <details>
+            <summary>Does the leather belt fob include the belt?</summary>
+            <p>No. The handmade leather belt fob listing includes the leather fob with brass hardware only. Any belt, parka, patch, prop electronics, or other accessories shown in photos are for attachment reference and styling context only.</p>
           </details>
           <details>
             <summary>Are these toys or safety equipment?</summary>
