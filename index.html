@@ -988,9 +988,9 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       gap: 24px;
-      align-items: start;
+      align-items: center;
     }
 
     .disclaimer {
@@ -1000,19 +1000,13 @@
     }
 
     .footer-credit {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 18px;
-      color: rgba(255, 253, 244, 0.74);
-      font-size: 0.78rem;
-      font-weight: 850;
-      text-transform: uppercase;
+      justify-self: center;
     }
 
     .footer-credit img {
-      width: 74px;
-      height: 74px;
+      display: block;
+      width: 82px;
+      height: 82px;
       border: 2px solid rgba(255, 253, 244, 0.22);
       border-radius: 8px;
       object-fit: cover;
@@ -1091,8 +1085,7 @@
       }
 
       .footer-credit {
-        align-items: flex-start;
-        flex-direction: column;
+        justify-self: start;
       }
     }
 
@@ -1659,10 +1652,9 @@
       <div>
         <strong>Ghostworks Lab</strong>
         <p class="disclaimer">Disclaimer: Ghostworks Lab items are fan-made custom prop electronics. They are not affiliated with, endorsed by, sponsored by, or licensed by any official franchise entity, studio, rights holder, or trademark owner.</p>
-        <div class="footer-credit" aria-label="Harsh Media footer logo">
-          <span>Media by</span>
-          <img src="assets/harsh-media-logo.jpg" alt="Harsh Media logo">
-        </div>
+      </div>
+      <div class="footer-credit" aria-label="Harsh Media footer logo">
+        <img src="assets/harsh-media-logo.jpg" alt="Harsh Media logo">
       </div>
       <div class="footer-links" aria-label="Footer links">
         <a href="about.html">About Us</a>
