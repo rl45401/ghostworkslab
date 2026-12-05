@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ghostworks Lab builds fan-made custom prop electronics with paranormal workshop energy.">
-  <title>Ghostworks Lab | Custom Prop Electronics</title>
+  <title>Ghostworks Lab | Shop Prop Electronics on Etsy</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <style>
@@ -1141,392 +1141,113 @@
         width: 100%;
       }
     }
+
+    body { background: var(--ripstop-fabric); }
+    h1 { font-size: 2.8rem; line-height: 1.1; }
+    h2 { font-size: 2rem; line-height: 1.15; }
+    .showcase-intro { padding: 36px 0 24px; }
+    .showcase-intro p { max-width: 760px; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-bottom: 48px; }
+    .showcase-card { min-width: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 8px; background: var(--white); display: flex; flex-direction: column; scroll-margin-top: 110px; }
+    .showcase-image { display: block; background: #181b1b; }
+    .showcase-image img { width: 100%; height: 340px; object-fit: contain; }
+    .showcase-copy { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .showcase-copy h2 { font-size: 1.6rem; }
+    .showcase-copy .eyebrow { color: var(--slime-dark); margin-bottom: 12px; }
+    .showcase-copy .eyebrow::before { display: none; }
+    .showcase-details { font-size: .95rem; }
+    .showcase-copy .button { margin-top: auto; align-self: flex-start; }
+    .showcase-notice { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 32px 0; background: var(--ink); color: var(--white); }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    @media(max-width: 860px) {
+      .site-header { position: relative; }
+      .showcase-card, section[id] { scroll-margin-top: 24px; }
+      .showcase-copy { padding: 20px; }
+    }
+    @media(max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .showcase-grid { grid-template-columns: 1fr; gap: 20px; }
+      .showcase-image img { height: 300px; }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <header class="site-header" aria-label="Site header">
-    <nav class="nav">
-      <a class="brand-mark" href="#top" aria-label="Ghostworks Lab home">
-        <img src="logo.png" alt="Ghostworks Lab logo">
-        <span>Ghostworks Lab</span>
-      </a>
-      <div class="nav-links" aria-label="Primary navigation">
-        <a href="#belt-v2">V2 Preorders</a>
-        <a href="#pocket">Pocket</a>
-        <a href="#belt">Belt</a>
-        <a href="#belt-fob">Belt Fob</a>
-        <a href="#lifegard-ii">Lifegard II</a>
-        <a href="#shop">Shop</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#faq">FAQ</a>
-        <a href="about.html">About</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand-mark" href="#top"><img src="logo.png" alt=""><span>Ghostworks Lab</span></a>
+      <div class="nav-links">
+        <a href="#pocket-rgb">RGB Pocket</a><a href="#pocket">Pocket</a><a href="#belt">Belt</a><a href="#lifegard-ii">Lifegard II</a><a href="#gallery">Gallery</a><a href="about.html">About</a><a href="https://ghostworkslab.etsy.com">Shop Etsy</a>
         <a href="https://www.facebook.com/profile.php?id=61590886284562">Facebook</a>
       </div>
     </nav>
   </header>
-
   <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">Custom paranormal prop electronics</p>
-          <h1>Ghostworks Lab</h1>
-          <p class="hero-copy">Small-batch gizmos, blinking instruments, and lab-built electronics for collectors, cosplayers, makers, and anyone who likes their gear a little haunted.</p>
-          <div class="button-row" aria-label="Shop and order links">
-            <a class="button primary" href="https://ghostworkslab.etsy.com">Shop Etsy</a>
-            <a class="button secondary" href="#belt-v2">Belt Gizmo V2 Preorders</a>
-            <a class="button secondary" href="https://www.ebay.com/usr/ghostworkslab">Shop eBay</a>
-            <a class="button ghost" href="mailto:charlie@ghostworkslab.com">Email Us</a>
-          </div>
-        </div>
-        <div class="hero-art">
-          <img class="hero-logo" src="logo.png" alt="Ghostworks Lab logo artwork">
-        </div>
-      </div>
+    <section class="showcase-intro wrap" id="shop" aria-labelledby="shop-title">
+      <h1 id="shop-title">Ghostworks Lab</h1>
+      <p>Fan-made prop electronics for your next paranormal field kit. Explore the gear, then head to its Etsy listing for the full details and checkout.</p>
+      <p><strong>Current prices, available options, shipping costs, and processing times are shown on Etsy.</strong></p>
     </section>
-
-    <section class="section product" id="belt-v2">
-      <div class="wrap product-grid">
-        <div>
-          <p class="eyebrow">New from the lab / Preorders</p>
-          <h2>Belt Gizmo V2</h2>
-          <p class="section-intro">The next addition to your paranormal field kit is on its way. Get in touch to preorder the new Ghostworks Lab Belt Gizmo V2.</p>
-          <ul class="feature-list">
-            <li>PayPal accepted for Belt Gizmo V2 preorders.</li>
-            <li>Email the lab to confirm price, availability, included parts, and the estimated build and shipping schedule.</li>
-            <li>Once your order details are agreed, we will send a PayPal invoice for payment.</li>
-          </ul>
-          <p class="stock-note"><strong>Preorder item:</strong> This is an upcoming product, not a ready-to-ship item. The image is a design preview; final components, colors, and appearance may change. Confirm the final specifications and estimated timing with us before paying.</p>
-          <div class="product-actions">
-            <a class="button primary" href="mailto:charlie@ghostworkslab.com?subject=Belt%20Gizmo%20V2%20Preorder&amp;body=Hi%20Ghostworks%20Lab%2C%20I%27d%20like%20to%20preorder%20the%20Belt%20Gizmo%20V2.%20Please%20send%20pricing%2C%20included%20parts%2C%20estimated%20timing%2C%20and%20PayPal%20invoice%20details.">Request a PayPal Preorder</a>
-            <a class="button secondary" href="https://ghostworkslab.etsy.com">Shop Current Products</a>
-          </div>
+    <div class="wrap showcase-grid">
+      <article class="showcase-card" id="pocket-rgb">
+        <a class="showcase-image" href="https://www.etsy.com/listing/4515289036/ghostbusters-inspired-rgb-pocket-gizmo" aria-label="View RGB Pocket Gizmo on Etsy">
+          <img src="assets/rgb-pocket-gizmo-main.jpeg" alt="RGB Pocket Gizmo with multicolor LEDs" loading="lazy">
+        </a>
+        <div class="showcase-copy">
+          <p class="eyebrow">Fully assembled</p>
+          <h2>RGB Pocket Gizmo</h2>
+          <p>A little paranormal color for your pocket. Sixteen individually addressable NeoPixel LEDs, 15 animations, and onboard pattern and color controls bring a Frozen Empire-inspired build to life.</p>
+          <p class="showcase-details">Fully assembled, programmed, and tested. Choose a battery-pack option on Etsy. Check the listed dimensions and power requirements before ordering; jacket and pocket are not included.</p>
+          <a class="button primary" href="https://www.etsy.com/listing/4515289036/ghostbusters-inspired-rgb-pocket-gizmo">View details on Etsy</a>
         </div>
-        <figure class="product-photo">
-          <a href="assets/belt-gizmo-v2-preview.png" target="_blank" rel="noopener">
-            <img src="assets/belt-gizmo-v2-preview.png" alt="Belt Gizmo V2 design preview with seven multicolored lights, green circuit board, and red display" style="object-fit: contain;" width="1024" height="754">
-          </a>
-          <figcaption>Belt Gizmo V2 / Design preview</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section product" id="pocket">
-      <div class="wrap product-grid">
-        <div>
-          <p class="eyebrow">Pocket Gizmo</p>
-          <h2>Bench-built weird science for your jacket pocket.</h2>
-          <p class="section-intro">The Pocket Gizmo is a compact custom prop electronic designed for handheld scenes, display shelves, cosplay utility pouches, and close-up photos. Each build is made to feel like it rolled out of a paranormal repair bay.</p>
-          <ul class="feature-list">
-            <li>Compact prop electronics with animated lights and tactile controls.</li>
-            <li>Great for handheld investigating, display, or costume details.</li>
-            <li>Custom LED color requests are available on the 16 perimeter LEDs around the static LED on Frozen Empire-inspired Version 1 Pocket Gizmos.</li>
-          </ul>
-          <div class="price-list" aria-label="Pocket Gizmo pricing">
-            <a class="price-item price-link" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-RGB/p/842159410">
-              <span class="price-copy">
-                <span>RGB Pocket Gizmo</span>
-                <small>16 RGB LEDs, 15 patterns, fully assembled.</small>
-              </span>
-              <span class="price-amount">$129.99</span>
-            </a>
-            <a class="price-item price-link" href="#!/Ghostbusters-Frozen-Empire-Inspired-Version-1-Static-Color-LED-Black-Board/p/842137473">
-              <span class="price-copy">
-                <span>Version 1 Pocket Gizmo</span>
-                <small>Black board, static-color LEDs.</small>
-              </span>
-              <span class="price-amount">$109.99</span>
-            </a>
-            <a class="price-item price-link" href="#!/Ghostbusters-Frozen-Empire-Inspired-Version-2-Static-Color-LED-White-Board/p/842137474">
-              <span class="price-copy">
-                <span>Version 2 White Board Pocket Gizmo</span>
-                <small>White board, static-color LEDs.</small>
-              </span>
-              <span class="price-amount">$109.99</span>
-            </a>
-            <a class="price-item price-link" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-Kit/p/842156678">
-              <span class="price-copy">
-                <span>Pocket Gizmo DIY Kit</span>
-                <small>Choose black Version 1 or white Version 2 board.</small>
-              </span>
-              <span class="price-amount">$49.99</span>
-            </a>
-          </div>
-          <div class="board-options" aria-label="Pocket Gizmo board color options">
-            <figure class="board-card">
-              <a href="#!/Ghostbusters-Frozen-Empire-Inspired-Version-1-Static-Color-LED-Black-Board/p/842137473">
-                <img src="assets/pocket-gizmo-black-board.jpeg" alt="Black Pocket Gizmo board with white LEDs lit">
-              </a>
-              <figcaption>
-                <strong>Black board</strong>
-                <span>Customers can choose the black Version 1 board.</span>
-              </figcaption>
-            </figure>
-            <figure class="board-card">
-              <a href="#!/Ghostbusters-Frozen-Empire-Inspired-Version-2-Static-Color-LED-White-Board/p/842137474">
-                <img src="assets/pocket-gizmo-white-board.jpeg" alt="White Pocket Gizmo board with white LEDs lit">
-              </a>
-              <figcaption>
-                <strong>White board</strong>
-                <span>Customers can choose the white Version 2 board.</span>
-              </figcaption>
-            </figure>
-          </div>
-          <p class="stock-note">Pocket Gizmo board note: Version 1 is listed as a black board and Version 2 is listed as a white board. The Pocket Gizmo DIY Kit listing allows customers to choose black Version 1 or white Version 2 when ordering. Product-page options and current stock are the final source of truth at checkout.</p>
-          <div class="product-actions" aria-label="Pocket Gizmo shop links">
-            <a class="button primary" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-RGB/p/842159410">View RGB Listing</a>
-            <a class="button secondary" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-Kit/p/842156678">View DIY Kit</a>
-          </div>
-          <div class="tag-row" aria-label="Pocket Gizmo tags">
-            <span class="tag">Handheld</span>
-            <span class="tag">Light-up</span>
-            <span class="tag">Display-ready</span>
-          </div>
+      </article>
+      <article class="showcase-card" id="pocket">
+        <a class="showcase-image" href="https://www.etsy.com/listing/4505778428/ghostbusters-inspired-pocket-gizmo" aria-label="View Pocket Gizmo Electronics Board on Etsy">
+          <img src="assets/pocket-gizmo-white-board.jpeg" alt="Version 2 white Pocket Gizmo board with illuminated LEDs" loading="lazy">
+        </a>
+        <div class="showcase-copy">
+          <p class="eyebrow">DIY or assembled</p>
+          <h2>Pocket Gizmo Electronics Board</h2>
+          <p>Classic blinking field-kit energy: 16 LEDs and 10 animated patterns, with a button to switch the action. Choose your assembly and LED-color options in the Etsy listing.</p>
+          <p class="showcase-details">DIY kits require soldering and assembly. Assembled units are programmed and tested. Version 1 is the black board; Version 2 is white. Confirm current board and power options on Etsy. Costume and pocket are not included.</p>
+          <a class="button primary" href="https://www.etsy.com/listing/4505778428/ghostbusters-inspired-pocket-gizmo">View details on Etsy</a>
         </div>
-        <figure class="product-photo">
-          <a href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-RGB/p/842159410">
-            <img src="assets/rgb-pocket-gizmo-main.jpeg" alt="RGB Pocket Gizmo with multicolor lights active">
-          </a>
-          <figcaption>RGB Pocket Gizmo</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section product alt" id="belt">
-      <div class="wrap product-grid">
-        <figure class="product-photo">
-          <a href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842167811">
-            <img src="assets/ghostbusters-ii-inspired-belt-gizmo-main.jpeg" alt="Ghostbusters II inspired Belt Gizmo with lights active">
-          </a>
-          <figcaption>Ghostbusters II Inspired Belt Gizmo</figcaption>
-        </figure>
-        <div>
-          <p class="eyebrow">Belt Gizmo</p>
-          <h2>Clip-on equipment for full workshop mode.</h2>
-          <p class="section-intro">The Belt Gizmo brings the same lab-made personality in a wearable format. It is built for utility belt layouts, convention floor durability, and quick visual impact when your costume needs extra circuitry.</p>
-          <ul class="feature-list">
-            <li>Wearable prop format for belts, straps, and equipment rigs.</li>
-            <li>Designed around bold lights, switches, and characterful details.</li>
-            <li>Custom LED color requests are available for the top 7 LEDs only.</li>
-          </ul>
-          <div class="price-list" aria-label="Belt Gizmo pricing">
-            <a class="price-item price-link" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842167811">
-              <span class="price-copy">
-                <span>Belt Gizmo</span>
-                <small>Fully assembled, top 7 LED color selection.</small>
-              </span>
-              <span class="price-amount">$139.99</span>
-            </a>
-            <a class="price-item price-link" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842172784">
-              <span class="price-copy">
-                <span>DIY Belt Gizmo Kit</span>
-                <small>DIY kit listing, assembly required.</small>
-              </span>
-              <span class="price-amount">$79.99</span>
-            </a>
-          </div>
-          <div class="product-actions" aria-label="Belt Gizmo shop links">
-            <a class="button secondary" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842167811">View Belt Listing</a>
-            <a class="button ghost" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842172784">View DIY Kit</a>
-          </div>
-          <aside class="partner-callout" aria-label="Compatible Karolian Dry Goods holster">
-            <img src="assets/karolian-belt-gizmo-holster.png" alt="Karolian Dry Goods black belt holster on a khaki belt">
-            <div>
-              <strong>Compatible Holster</strong>
-              <p>The Karolian Dry Goods Belt Gizmo holster is designed to fit the Ghostworks Lab GBII-inspired Belt Gizmo for a cleaner utility-belt setup. Sold separately through Karolian Dry Goods on Etsy.</p>
-              <a class="button secondary" href="https://www.etsy.com/listing/1603331441/ghostbusters-1-style-belt-gizmo-holster?sr_prefetch=1&amp;pf_from=shop_home&amp;ref=shop_home_active_6&amp;frs=1&amp;sca=1&amp;logging_key=2beb012bb29398059a9363491b72fe442c74b635%3A1603331441" target="_blank" rel="noopener">View Holster</a>
-            </div>
-          </aside>
-          <div class="tag-row" aria-label="Belt Gizmo tags">
-            <span class="tag">Wearable</span>
-            <span class="tag">Customizable</span>
-            <span class="tag">Convention-friendly</span>
-          </div>
+      </article>
+      <article class="showcase-card" id="belt">
+        <a class="showcase-image" href="https://www.etsy.com/listing/4511374594/ghostbusters-gb2-inspired-illuminated" aria-label="View GBII-Inspired Belt Gizmo on Etsy">
+          <img src="assets/ghostbusters-ii-inspired-belt-gizmo-main.jpeg" alt="GBII-inspired red Belt Gizmo electronics set with daughter board and coiled cable" loading="lazy">
+        </a>
+        <div class="showcase-copy">
+          <p class="eyebrow">DIY or assembled</p>
+          <h2>GBII-Inspired Belt Gizmo</h2>
+          <p>Give your utility belt a proper dose of blinking equipment. Two animated LED banks run 10 paired lighting modes, with a powered daughter board and black coiled cable.</p>
+          <p class="showcase-details">Select the top seven LEDs' color and DIY or fully assembled option on Etsy. DIY requires soldering and assembly; assembled sets are programmed and tested. Belt, holster, costume, and mounting hardware are not included.</p>
+          <a class="button primary" href="https://www.etsy.com/listing/4511374594/ghostbusters-gb2-inspired-illuminated">View details on Etsy</a>
         </div>
-      </div>
-    </section>
-
-    <section class="section product fob" id="belt-fob">
-      <div class="wrap product-grid">
-        <div>
-          <p class="eyebrow">Leather Belt Fob</p>
-          <h2>A small finishing detail with big field-kit energy.</h2>
-          <p class="section-intro">Complete the look of a Frozen Empire inspired parka setup with this handmade black leather belt fob. It is built as a simple, screen-inspired utility detail for cosplay belts, parka displays, flight suit layouts, and everyday accessory setups that need one more practical-looking piece of hardware.</p>
-          <ul class="feature-list">
-            <li>Made from authentic half-inch black leather that is beveled, burnished, cleaned, and shined for a finished edge.</li>
-            <li>Includes a solid brass swivel hook clasp with antique brass snap hardware for an aged utility look.</li>
-            <li>Flexible but sturdy enough for costume wear, small accessories, keys, or display use.</li>
-          </ul>
-          <div class="price-list" aria-label="Leather belt fob pricing">
-            <a class="price-item price-link" href="#!/Frozen-Empire-Belt-Fob/p/847460775">
-              <span class="price-copy">
-                <span>Frozen Empire Inspired Leather Belt Fob</span>
-                <small>Handmade black leather fob with brass hardware. Free shipping on this item only.</small>
-              </span>
-              <span class="price-amount">$20.00</span>
-            </a>
-          </div>
-          <p class="stock-note">Belt shown in the photos is not included. Photos show how the fob attaches to a belt for fitment reference only. Each fob is handmade, so leather texture, finish, edge tone, hardware placement, and small cosmetic details may vary slightly.</p>
-          <div class="product-actions" aria-label="Leather belt fob shop links">
-            <a class="button primary" href="#!/Frozen-Empire-Belt-Fob/p/847460775">View Belt Fob Listing</a>
-            <a class="button ghost" href="mailto:charlie@ghostworkslab.com?subject=Leather%20Belt%20Fob%20Question">Ask A Question</a>
-          </div>
-          <div class="tag-row" aria-label="Leather belt fob tags">
-            <span class="tag">Handmade leather</span>
-            <span class="tag">Free shipping</span>
-            <span class="tag">Belt not included</span>
-          </div>
+      </article>
+      <article class="showcase-card" id="lifegard-ii">
+        <a class="showcase-image" href="https://www.etsy.com/listing/4525263662/lifegard-ii-inspired-modern-electronics" aria-label="View Lifegard II Electronics on Etsy">
+          <img src="assets/lifegard-ii-assembled-1.jpg" alt="Fully assembled Lifegard II-inspired electronics board" loading="lazy">
+        </a>
+        <div class="showcase-copy">
+          <p class="eyebrow">DIY or assembled</p>
+          <h2>Lifegard II Electronics</h2>
+          <p>Modern motion-sensing electronics inspired by vintage alarm behavior, with status lights and buzzer output for your next prop or display build.</p>
+          <p class="showcase-details">Electronics only: no shell, case, enclosure, or outer body is included with either version. DIY requires buyer soldering and assembly; the assembled version is programmed and bench tested. Provide your own shell; fitting, wiring, and modification may be required. Not original hardware or a certified fire, rescue, or life-safety device.</p>
+          <a class="button primary" href="https://www.etsy.com/listing/4525263662/lifegard-ii-inspired-modern-electronics">View details on Etsy</a>
         </div>
-
-        <div class="fob-media" aria-label="Leather belt fob photos">
-          <figure class="product-photo">
-            <a href="assets/frozen-empire-belt-fob-main.jpeg" target="_blank" rel="noopener">
-              <img src="assets/frozen-empire-belt-fob-main.jpeg" alt="Frozen Empire inspired leather belt fob shown on a red parka with an arrow pointing to the fob">
-            </a>
-            <figcaption>Frozen Empire Inspired Leather Belt Fob</figcaption>
-          </figure>
-          <div class="fob-thumbs">
-            <a href="assets/frozen-empire-belt-fob-detail-01.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob clasp detail photo">
-              <img src="assets/frozen-empire-belt-fob-detail-01.jpeg" alt="Black leather belt fob with brass swivel clasp attached to a black belt for reference">
-            </a>
-            <a href="assets/frozen-empire-belt-fob-detail-02.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob front reference photo">
-              <img src="assets/frozen-empire-belt-fob-detail-02.jpeg" alt="Front view of handmade black leather fob looped over a belt for attachment reference">
-            </a>
-            <a href="assets/frozen-empire-belt-fob-detail-03.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob side reference photo">
-              <img src="assets/frozen-empire-belt-fob-detail-03.jpeg" alt="Side angle of leather belt fob with brass clasp shown on a black belt for reference">
-            </a>
-            <a href="assets/frozen-empire-belt-fob-detail-04.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob straight-on reference photo">
-              <img src="assets/frozen-empire-belt-fob-detail-04.jpeg" alt="Straight-on view of leather belt fob attached to a black belt for placement reference">
-            </a>
-            <a href="assets/frozen-empire-belt-fob-detail-05.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob angled belt reference photo">
-              <img src="assets/frozen-empire-belt-fob-detail-05.jpeg" alt="Angled view of leather belt fob and brass clasp on a black belt for reference">
-            </a>
-            <a href="assets/frozen-empire-belt-fob-detail-06.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob close reference photo">
-              <img src="assets/frozen-empire-belt-fob-detail-06.jpeg" alt="Close angled view of black leather belt fob showing snap hardware and clasp">
-            </a>
-            <a href="assets/frozen-empire-belt-fob-detail-07.jpeg" target="_blank" rel="noopener" aria-label="Open full-size leather belt fob hanging reference photo">
-              <img src="assets/frozen-empire-belt-fob-detail-07.jpeg" alt="Leather belt fob hanging from a black belt with brass hardware for attachment reference">
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section product lifegard" id="lifegard-ii">
-      <div class="wrap product-grid">
-        <div>
-          <p class="eyebrow">Lifegard II Electronics</p>
-          <h2>Motion-alarm behavior, rebuilt for modern prop bays.</h2>
-          <p class="section-intro">A modern recreation inspired by the motion-alarm behavior of original 1980s and 1990s Lifegard II hardware. Built for prop makers, cosplayers, collectors, and display builders who want responsive lights, sound, and selectable operating modes inside their own custom body.</p>
-          <ul class="feature-list">
-            <li>Safe, Armed, and Alarm/Test behavior with motion and stillness sensing, status LEDs, and buzzer feedback.</li>
-            <li>Modern prop electronics for cosplay, display, and hobby builds; this is not original Lifegard II hardware.</li>
-            <li>Not certified or intended for real fire, rescue, medical, emergency, monitoring, or safety use.</li>
-          </ul>
-
-          <p class="inclusion-alert"><strong>Electronics only: no shell included.</strong>Neither version includes a Lifegard II shell, case, enclosure, outer body, printed housing, mounting hardware, or cosmetic exterior pieces. You must provide, fabricate, print, modify, or source your own shell.</p>
-
-          <div class="variant-grid" aria-label="Lifegard II electronics versions">
-            <article class="variant-card">
-              <h3>Fully Assembled</h3>
-              <div class="variant-price">$139.99</div>
-              <p>Assembled, programmed, and bench tested before shipment. Final installation, wiring placement, mounting, and shell fitment remain the buyer's responsibility.</p>
-              <p><strong>No shell, case, enclosure, outer body, battery, or mounting hardware is included.</strong></p>
-              <a class="button primary" href="#!/Lifegard-II-Electronics-Assembled-Kit-no-shell-included/p/842722295">View Assembled Kit</a>
-            </article>
-            <article class="variant-card">
-              <h3>DIY Kit</h3>
-              <div class="variant-price">$69.99</div>
-              <p>Requires buyer assembly, soldering, wiring, inspection, testing, troubleshooting, and installation. Small-electronics experience is strongly recommended.</p>
-              <p><strong>No shell, case, enclosure, outer body, battery, tools, solder, or mounting hardware is included.</strong></p>
-              <a class="button secondary" href="#!/Ghostbusters-II-Lifegard-II-DIY-Electronics-Kit-no-shell-included/p/842722303">View DIY Kit</a>
-            </article>
-          </div>
-
-          <p class="stock-note">Fitment depends on your shell and may require drilling, trimming, mounting supports, routing wires, adjusting controls, or other modification. Component colors, layout, parts, and final appearance may vary slightly with availability and production updates. Most Ghostworks Lab products have a lead time of up to 2 to 3 weeks unless the current Ecwid listing states otherwise.</p>
-
-          <div class="tag-row" aria-label="Lifegard II electronics tags">
-            <span class="tag">Motion sensing</span>
-            <span class="tag">Builder supplied shell</span>
-            <span class="tag">Prop electronics</span>
-          </div>
-        </div>
-
-        <div class="lifegard-media" aria-label="Lifegard II electronics photos">
-          <figure class="product-photo">
-            <a href="#!/Lifegard-II-Electronics-Assembled-Kit-no-shell-included/p/842722295">
-              <img src="assets/lifegard-ii-assembled-1.jpg" alt="Fully assembled Lifegard II electronics kit with battery wiring and switch">
-            </a>
-            <figcaption>Fully assembled Lifegard II electronics, shell not included</figcaption>
-          </figure>
-          <div class="lifegard-thumbs">
-            <a href="assets/lifegard-ii-assembled-2.jpg" target="_blank" rel="noopener" aria-label="Open full-size green status light photo">
-              <img src="assets/lifegard-ii-assembled-2.jpg" alt="Lifegard II electronics kit with green status light active">
-            </a>
-            <a href="assets/lifegard-ii-assembled-3.jpg" target="_blank" rel="noopener" aria-label="Open full-size amber status light photo">
-              <img src="assets/lifegard-ii-assembled-3.jpg" alt="Fully assembled Lifegard II electronics kit with amber status light active">
-            </a>
-            <a href="assets/lifegard-ii-assembled-4.jpg" target="_blank" rel="noopener" aria-label="Open full-size red status light photo">
-              <img src="assets/lifegard-ii-assembled-4.jpg" alt="Lifegard II prop electronics with red alarm status light active">
-            </a>
-            <a href="assets/lifegard-ii-assembled-5.jpg" target="_blank" rel="noopener" aria-label="Open full-size electronics board detail photo">
-              <img src="assets/lifegard-ii-assembled-5.jpg" alt="Close detail of the assembled Lifegard II electronics board">
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pricing-disclaimer" aria-label="Pricing disclaimer">
-      <div class="wrap pricing-card">
-        <p><strong>Pricing note:</strong> Product prices shown on this page are intended to match the Ecwid shop listings. The individual Ecwid product listing is the final source of truth for current price, stock, options, lead time, and checkout details. Etsy and eBay listings may be priced differently because marketplace fees, listing formats, and availability can vary.</p>
-      </div>
-    </section>
-
-    <section class="section disclaimer-section" id="product-notes">
+      </article>
+    </div>
+    <section class="showcase-notice" aria-labelledby="before-ordering">
       <div class="wrap">
-        <p class="eyebrow">Product Notes</p>
-        <h2>Before you buy.</h2>
-        <p class="section-intro">Ghostworks Lab items are small-batch fan-made prop electronics. Please read the full Ecwid product listing before checkout, especially for options, fitment, included parts, and lead times.</p>
-        <ul class="notice-list">
-          <li><strong>DIY kits</strong>DIY kits are not finished products. Assembly, soldering, wiring, testing, troubleshooting, installation, and fitment are the buyer's responsibility. Tools, soldering supplies, and any unlisted extras are not included.</li>
-          <li><strong>Power and batteries</strong>Batteries and battery packs are not included unless the specific product listing says they are included or offers them as a selected option. Buyers are responsible for using a compatible power source.</li>
-          <li><strong>Fitment</strong>Confirm board, cable, holster, pocket, pouch, enclosure, belt, and display fitment before ordering. Belt Gizmo holsters and belts are not included unless a listing specifically states otherwise. Lifegard II electronics do not include a shell or enclosure, and custom shell modification may be required.</li>
-          <li><strong>Handmade variation</strong>Each item is assembled in small batches, so minor cosmetic differences, print texture, wiring placement, and finish variation may occur from unit to unit.</li>
-          <li><strong>Use and modification</strong>These props are for cosplay, display, and collecting. Any buyer modification, glue application, forced fitment, wiring change, installation change, misuse, or repair attempt is done at the buyer's own risk.</li>
-          <li><strong>Fan-made props</strong>Items are Ghostbusters-inspired fan-made prop electronics. They are not official, licensed, endorsed, sponsored, safety equipment, toys, or advertised as screen accurate.</li>
-        </ul>
+        <h2 id="before-ordering">Before you suit up</h2>
+        <p>These are fan-made prop and hobby electronics, not safety equipment. DIY kits are unfinished and require assembly skills. Check the exact listing for included parts, power requirements, dimensions, and installation needs. Handmade components and appearance may vary.</p>
+        <p>Costumes, belts, holsters, and display accessories in the gallery are not included unless an Etsy listing explicitly says otherwise. Purchases and order questions are handled through <a href="https://ghostworkslab.etsy.com">Ghostworks Lab on Etsy</a>.</p>
       </div>
     </section>
-
-    <section class="section shipping" id="shipping">
-      <div class="wrap shipping-card">
-        <div>
-          <p class="eyebrow">Shipping</p>
-          <h2>Flat-rate shipping.</h2>
-          <p class="section-intro">A flat shipping rate of $18 is included for most orders unless the product listing states otherwise. If multiple items are ordered at the same time, shipping may be combined when possible and reflected in the final quote or invoice. The handmade leather belt fob is currently listed with free shipping on that item only.</p>
-        </div>
-        <div class="shipping-price" aria-label="Flat rate shipping price">
-          <span>Flat rate</span>
-          <strong>$18</strong>
-        </div>
-      </div>
-    </section>
-
-    <section class="section shop" id="shop">
-      <div class="wrap">
-        <p class="eyebrow">Shop</p>
-        <h2>Ready-made gizmos and lab supplies.</h2>
-        <p class="section-intro">Browse available Ghostworks Lab items directly from the workshop store. For special requests, email the lab with the build details so availability and options can be reviewed.</p>
-        <div class="shop-embed">
-          <div id="my-store-137811008"></div>
-          <div>
-            <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?137811008&data_platform=code&data_date=2026-06-17" charset="utf-8"></script><script type="text/javascript">xProductBrowser("categoriesPerRow=3", "views=grid(20,3) list(60) table(60)", "categoryView=grid", "searchView=list", "id=my-store-137811008");</script>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section gallery" id="gallery">
       <div class="wrap">
         <p class="eyebrow">Photo Gallery</p>
@@ -1539,49 +1260,49 @@
           <div class="gallery-grid">
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-in-action-01.jpeg" target="_blank" rel="noopener">
-                <img src="assets/pocket-gizmo-in-action-01.jpeg" alt="Pocket Gizmo lit up in a red field jacket pocket">
+                <img loading="lazy" src="assets/pocket-gizmo-in-action-01.jpeg" alt="Pocket Gizmo lit up in a red field jacket pocket">
               </a>
               <figcaption>Pocket Gizmo in action 01</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-in-action-02.jpeg" target="_blank" rel="noopener">
-                <img src="assets/pocket-gizmo-in-action-02.jpeg" alt="Pocket Gizmo glowing on a red field jacket while worn">
+                <img loading="lazy" src="assets/pocket-gizmo-in-action-02.jpeg" alt="Pocket Gizmo glowing on a red field jacket while worn">
               </a>
               <figcaption>Pocket Gizmo in action 02</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-in-action-03.jpeg" target="_blank" rel="noopener">
-                <img src="assets/pocket-gizmo-in-action-03.jpeg" alt="Pocket Gizmo installed in a red jacket pocket with wiring visible">
+                <img loading="lazy" src="assets/pocket-gizmo-in-action-03.jpeg" alt="Pocket Gizmo installed in a red jacket pocket with wiring visible">
               </a>
               <figcaption>Pocket Gizmo in action 03</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-in-action-04.jpeg" target="_blank" rel="noopener">
-                <img src="assets/pocket-gizmo-in-action-04.jpeg" alt="Close view of the Pocket Gizmo lights active in a red jacket pocket">
+                <img loading="lazy" src="assets/pocket-gizmo-in-action-04.jpeg" alt="Close view of the Pocket Gizmo lights active in a red jacket pocket">
               </a>
               <figcaption>Pocket Gizmo in action 04</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-magnoli-parka-01.jpeg" target="_blank" rel="noopener">
-                <img src="assets/pocket-gizmo-magnoli-parka-01.jpeg" alt="Ghostworks Lab Pocket Gizmo installed in a red Magnoli Clothiers Frozen Empire inspired parka">
+                <img loading="lazy" src="assets/pocket-gizmo-magnoli-parka-01.jpeg" alt="Ghostworks Lab Pocket Gizmo installed in a red Magnoli Clothiers Frozen Empire inspired parka">
               </a>
               <figcaption>Pocket Gizmo in Magnoli Clothiers parka 01</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-magnoli-parka-02.jpeg" target="_blank" rel="noopener">
-                <img src="assets/pocket-gizmo-magnoli-parka-02.jpeg" alt="Close view of a Ghostworks Lab Pocket Gizmo lit inside a Magnoli Clothiers red parka pocket">
+                <img loading="lazy" src="assets/pocket-gizmo-magnoli-parka-02.jpeg" alt="Close view of a Ghostworks Lab Pocket Gizmo lit inside a Magnoli Clothiers red parka pocket">
               </a>
               <figcaption>Pocket Gizmo in Magnoli Clothiers parka 02</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-magnoli-parka-03.jpeg" target="_blank" rel="noopener">
-                <img src="assets/pocket-gizmo-magnoli-parka-03.jpeg" alt="Ghostworks Lab Pocket Gizmo glowing red and white in a red Magnoli Clothiers parka pocket">
+                <img loading="lazy" src="assets/pocket-gizmo-magnoli-parka-03.jpeg" alt="Ghostworks Lab Pocket Gizmo glowing red and white in a red Magnoli Clothiers parka pocket">
               </a>
               <figcaption>Pocket Gizmo in Magnoli Clothiers parka 03</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-magnoli-parka-04.jpeg" target="_blank" rel="noopener">
-                <img src="assets/pocket-gizmo-magnoli-parka-04.jpeg" alt="Ghostworks Lab Pocket Gizmo glowing blue and red in a Magnoli Clothiers red parka">
+                <img loading="lazy" src="assets/pocket-gizmo-magnoli-parka-04.jpeg" alt="Ghostworks Lab Pocket Gizmo glowing blue and red in a Magnoli Clothiers red parka">
               </a>
               <figcaption>Pocket Gizmo in Magnoli Clothiers parka 04</figcaption>
             </figure>
@@ -1592,31 +1313,31 @@
           <div class="gallery-grid">
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-01.jpeg" target="_blank" rel="noopener">
-                <img src="assets/belt-gizmo-in-use-01.jpeg" alt="Belt Gizmo gear layout with lights active">
+                <img loading="lazy" src="assets/belt-gizmo-in-use-01.jpeg" alt="Belt Gizmo gear layout with lights active">
               </a>
               <figcaption>Belt Gizmo in use 01</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-02.jpeg" target="_blank" rel="noopener">
-                <img src="assets/belt-gizmo-in-use-02.jpeg" alt="Belt Gizmo mounted with tubes and red electronics visible">
+                <img loading="lazy" src="assets/belt-gizmo-in-use-02.jpeg" alt="Belt Gizmo mounted with tubes and red electronics visible">
               </a>
               <figcaption>Belt Gizmo in use 02</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-03.jpeg" target="_blank" rel="noopener">
-                <img src="assets/belt-gizmo-in-use-03.jpeg" alt="Close view of the Belt Gizmo red light board and green tube">
+                <img loading="lazy" src="assets/belt-gizmo-in-use-03.jpeg" alt="Close view of the Belt Gizmo red light board and green tube">
               </a>
               <figcaption>Belt Gizmo in use 03</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-04.jpeg" target="_blank" rel="noopener">
-                <img src="assets/belt-gizmo-in-use-04.jpeg" alt="Belt Gizmo close-up with blue and pink lighting active">
+                <img loading="lazy" src="assets/belt-gizmo-in-use-04.jpeg" alt="Belt Gizmo close-up with blue and pink lighting active">
               </a>
               <figcaption>Belt Gizmo in use 04</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-05.jpeg" target="_blank" rel="noopener">
-                <img src="assets/belt-gizmo-in-use-05.jpeg" alt="Belt Gizmo worn on a costume with lights active">
+                <img loading="lazy" src="assets/belt-gizmo-in-use-05.jpeg" alt="Belt Gizmo worn on a costume with lights active">
               </a>
               <figcaption>Belt Gizmo in use 05</figcaption>
             </figure>
@@ -1625,56 +1346,7 @@
       </div>
     </section>
 
-    <section class="section" id="faq">
-      <div class="wrap">
-        <p class="eyebrow">FAQ</p>
-        <h2>Workshop notes.</h2>
-        <div class="faq-grid">
-          <details>
-            <summary>Are these ready to ship?</summary>
-            <p>Availability and lead time are shown on the individual Ecwid product listing. Some items may be ready-made, while small-batch builds may require assembly and testing time before shipment.</p>
-          </details>
-          <details>
-            <summary>Can I request custom LED colors?</summary>
-            <p>Custom LED color requests are limited to the top 7 LEDs on the Belt Gizmo and the 16 perimeter LEDs around the static LED on the Frozen Empire-inspired Version 1 Pocket Gizmo.</p>
-          </details>
-          <details>
-            <summary>Do these props include sound or lights?</summary>
-            <p>Available features vary by build. Common options include blinking LEDs, switches, knobs, battery-powered lighting, and other prop-style electronics.</p>
-          </details>
-          <details>
-            <summary>How do checkout and special requests work?</summary>
-            <p>Available items can be purchased through the Ecwid shop. For special requests or anything not listed, email Ghostworks Lab with the build details so options, price, and timing can be reviewed.</p>
-          </details>
-          <details>
-            <summary>How much is shipping?</summary>
-            <p>A flat shipping rate of $18 is included for most orders unless the product listing or checkout states otherwise. The handmade leather belt fob is currently listed with free shipping on that item only. If multiple items are ordered at once, shipping may be combined when possible.</p>
-          </details>
-          <details>
-            <summary>What should I know before buying a DIY kit?</summary>
-            <p>DIY kits require buyer assembly, soldering, wiring, testing, troubleshooting, installation, and fitment. Tools and soldering supplies are not included, and buyer assembly or modification is done at the buyer's own risk.</p>
-          </details>
-          <details>
-            <summary>Does the Lifegard II electronics kit include a shell?</summary>
-            <p>No. Both the DIY and fully assembled Lifegard II versions are electronics only. No shell, case, enclosure, outer body, printed housing, mounting hardware, or cosmetic exterior pieces are included. Buyers must provide and adapt their own shell.</p>
-          </details>
-          <details>
-            <summary>Does the leather belt fob include the belt?</summary>
-            <p>No. The handmade leather belt fob listing includes the leather fob with brass hardware only. Any belt, parka, patch, prop electronics, or other accessories shown in photos are for attachment reference and styling context only.</p>
-          </details>
-          <details>
-            <summary>Are these toys or safety equipment?</summary>
-            <p>No. These are fan-made prop electronics for display, cosplay, and collecting. They are not toys, tools, safety devices, or equipment for real paranormal investigation.</p>
-          </details>
-          <details>
-            <summary>Where can I buy available items?</summary>
-            <p>Available items are listed in the Ecwid shop on this page and may also appear on Etsy or eBay. The individual product listing is the final source of truth for price, stock, options, and checkout details.</p>
-          </details>
-        </div>
-      </div>
-    </section>
   </main>
-
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
@@ -1690,29 +1362,11 @@
         <a href="returns.html">Return Policy</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="https://ghostworkslab.etsy.com">Etsy</a>
-        <a href="https://www.ebay.com/usr/ghostworkslab">eBay</a>
         <a href="https://www.facebook.com/profile.php?id=61590886284562">Facebook</a>
         <a href="mailto:charlie@ghostworkslab.com">Email</a>
       </div>
     </div>
   </footer>
-  <script>
-    const isProductionDomain = window.location.hostname === "ghostworkslab.com" || window.location.hostname === "www.ghostworkslab.com";
 
-    if (isProductionDomain && (window.location.protocol === "http:" || window.location.hostname === "www.ghostworkslab.com")) {
-      window.location.replace("https://ghostworkslab.com" + window.location.pathname + window.location.search + window.location.hash);
-    }
-
-    function scrollEcwidProductIntoView() {
-      if (window.location.hash.startsWith("#!/")) {
-        window.setTimeout(function () {
-          document.getElementById("shop")?.scrollIntoView({ block: "start" });
-        }, 600);
-      }
-    }
-
-    window.addEventListener("load", scrollEcwidProductIntoView);
-    window.addEventListener("hashchange", scrollEcwidProductIntoView);
-  </script>
 </body>
 </html>

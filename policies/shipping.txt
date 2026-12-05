@@ -19,7 +19,7 @@ Orders ship from Salt Lake City, Utah.
 Shipping Options
 Available shipping options may vary by product, destination, platform, and checkout method.
 
-Shipping options may be shown during checkout through GhostWorks Lab, Ecwid, Etsy, eBay, PayPal, Jotform, or another connected sales platform.
+Shipping options may be shown during checkout through GhostWorks Lab, Etsy, eBay, PayPal, Jotform, or another connected sales platform.
 
 GhostWorks Lab may use USPS, UPS, FedEx, or another shipping carrier depending on package size, destination, service availability, cost, and platform requirements.
 
@@ -141,7 +141,6 @@ Accepted payment methods may vary depending on where the customer completes chec
 
 GhostWorks Lab may accept payment through:
 
-Ecwid checkout
 
 PayPal
 
@@ -165,7 +164,7 @@ Orders are not considered confirmed until payment has cleared through the applic
 If payment fails, is reversed, is held, is flagged, or is not completed, GhostWorks Lab may delay, cancel, or refuse the order where permitted by law and platform policy.
 
 Payment Security
-Payment information is processed by third-party payment platforms such as Ecwid, PayPal, Etsy, eBay, Jotform, or their connected processors.
+Payment information is processed by third-party payment platforms such as PayPal, Etsy, eBay, Jotform, or their connected processors.
 
 GhostWorks Lab does not directly store full credit card numbers, bank account numbers, or complete payment credentials.
 
