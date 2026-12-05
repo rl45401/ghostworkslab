@@ -7,11 +7,9 @@ const policies = [
     slug: "shipping",
     label: "Shipping & Payment",
     headings: [
-      "Order Processing Time", "Shipping Origin", "Shipping Options", "Supported Shipping Zones",
-      "Shipping Costs", "Delivery Times", "Shipping Delays", "Address Accuracy", "Lost Packages",
-      "Damaged Packages", "Returns", "Exchanges", "Cancellations", "Refunds and Partial Refunds",
-      "Repairs and Replacements", "90 Day Limited Warranty", "Battery and Power Supply Notice",
-      "DIY Kit Responsibility", "Payment Options", "Payment Requirements", "Payment Security",
+      "Order Processing Time", "Shipping Origin", "Shipping Options", "Shipping Costs",
+      "Delivery Times", "Address Accuracy", "Lost Packages", "Damaged Packages", "Returns",
+      "Cancellations", "Payment Options", "Payment Security",
       "Sales Tax", "Customs, Duties, and Import Fees", "Contact Information"
     ]
   },
@@ -21,11 +19,9 @@ const policies = [
     slug: "privacy",
     label: "Privacy Policy",
     headings: [
-      "Business Information", "Information We Collect", "Payment Information", "How We Use Your Information",
-      "Custom Requests and User-Submitted Content", "Third-Party Platforms and Services", "Shipping Information",
-      "Email and Customer Communication", "Cookies, Analytics, and Website Tracking", "Data Sharing", "Data Security",
-      "Data Retention", "Children’s Privacy", "Your Privacy Choices", "Utah Privacy Notice",
-      "California, Colorado, and Other State Privacy Rights", "International Users", "Links to Other Websites",
+      "Business Information", "Website Visits", "Information We Collect", "Payment Information",
+      "How We Use Your Information", "Data Sharing", "Third-Party Platforms and Services",
+      "Data Retention", "Data Security", "Your Privacy Choices", "Children's Privacy", "International Users",
       "Changes to This Privacy Policy", "Contact Information"
     ]
   },
@@ -35,10 +31,9 @@ const policies = [
     slug: "returns",
     label: "Return Policy",
     headings: [
-      "All Sales Are Final", "Handmade and Small-Batch Products", "Non-Returnable Items", "Damages and Issues",
-      "Repairs and Replacements", "Exchanges", "Refunds and Partial Refunds", "90 Day Limited Warranty",
-      "DIY Kit Responsibility", "Battery and Power Supply Issues", "Fitment Issues", "Buyer Modifications and Alterations",
-      "How to Report an Issue", "Contact Information"
+      "Returns and Exchanges", "Cancellations", "Damages and Issues", "Repairs and Replacements",
+      "Refunds and Partial Refunds", "90 Day Limited Warranty", "DIY Kit Responsibility",
+      "Battery and Power Supply Issues", "Fitment and Product Variations", "Prop Use Only", "Contact Information"
     ]
   }
 ];
@@ -51,6 +46,12 @@ const escapeHtml = (value) => value
 
 function linkContactDetails(value) {
   return escapeHtml(value)
+    .replaceAll("Ghostworks Lab on Etsy", '<a href="https://ghostworkslab.etsy.com">Ghostworks Lab on Etsy</a>')
+    .replaceAll("Return Policy", '<a href="returns.html">Return Policy</a>')
+    .replaceAll("Etsy's Buyer Policy", '<a href="https://www.etsy.com/legal/buyers/">Etsy\'s Buyer Policy</a>')
+    .replaceAll("Etsy's Privacy Policy", '<a href="https://www.etsy.com/legal/privacy/">Etsy\'s Privacy Policy</a>')
+    .replaceAll("Etsy's own Privacy Policy", '<a href="https://www.etsy.com/legal/privacy/">Etsy\'s own Privacy Policy</a>')
+    .replaceAll("GitHub Privacy Statement", '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>')
     .replaceAll("www.ghostworkslab.com", '<a href="https://ghostworkslab.com/">www.ghostworkslab.com</a>')
     .replaceAll("Charlie@ghostworkslab.com", '<a href="mailto:charlie@ghostworkslab.com">Charlie@ghostworkslab.com</a>');
 }
@@ -72,7 +73,8 @@ function renderPolicy(config, text) {
   const body = content.map((block) => {
     if (headingSet.has(block)) {
       currentHeading = block;
-      return `<h2>${escapeHtml(block)}</h2>`;
+      const id = block.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return `<h2 id="${id}">${escapeHtml(block)}</h2>`;
     }
     const className = isListItem(block, currentHeading) ? ' class="policy-point"' : "";
     return `<p${className}>${linkContactDetails(block)}</p>`;
@@ -94,7 +96,7 @@ function renderPolicy(config, text) {
   <header class="policy-header">
     <nav class="policy-nav" aria-label="Policy navigation">
       <a class="policy-brand" href="index.html"><img src="logo.png" alt=""><span>GhostWorks Lab</span></a>
-      <a class="back-link" href="index.html#shop">Back to the shop</a>
+      <a class="back-link" href="index.html#shop">Back to products</a>
     </nav>
   </header>
   <main class="policy-shell">
@@ -108,7 +110,7 @@ function renderPolicy(config, text) {
   <footer class="policy-footer">
     <div class="policy-footer-inner">
       <span>GhostWorks Lab · Salt Lake City, Utah</span>
-      <span><a href="about.html">About</a> · <a href="shipping.html">Shipping &amp; Payment</a> · <a href="returns.html">Returns</a> · <a href="privacy.html">Privacy</a></span>
+      <span><a href="about.html">About</a> · <a href="shipping.html">Shipping &amp; Payment</a> · <a href="returns.html">Returns &amp; Warranty</a> · <a href="privacy.html">Privacy</a> · <a href="https://ghostworkslab.etsy.com">Shop Etsy</a></span>
     </div>
   </footer>
 </body>
