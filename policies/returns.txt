@@ -1,6 +1,6 @@
 RETURN POLICY
 
-Last Updated: December 5, 2026
+Last Updated: December 11, 2026
 
 This policy supports purchases from Ghostworks Lab on Etsy and explains our additional 90-day limited warranty. Product-specific Etsy terms, Etsy's policies, and applicable consumer rights remain in effect. Website updates do not retroactively remove commitments made when you purchased.
 
@@ -44,7 +44,7 @@ DIY Kit Responsibility
 
 DIY kits are unfinished electronics and require buyer assembly, soldering, wiring, inspection, and testing. Programming or firmware uploading may also be required as described in the listing and instructions. Tools and consumables are not included unless stated.
 
-Fully assembled electronics are assembled, programmed, and tested before shipment, but installation and fitment into your costume or enclosure remain your responsibility. The RGB Pocket Gizmo listing is assembled only; the other current electronics listings offer DIY or assembled options.
+Fully assembled electronics are assembled, programmed, and tested before shipment, but installation and fitment into your costume or enclosure remain your responsibility. The RGB Pocket Gizmo is fully assembled only. The static-color Pocket Gizmo and Lifegard II electronics are DIY kits only. The GBII-inspired Belt Gizmo offers DIY or fully assembled options. Completed and illuminated product photos demonstrate the finished build, not the assembly state of a DIY kit as shipped.
 
 Battery and Power Supply Issues
 
@@ -54,7 +54,7 @@ Some USB power banks shut off with low-current prop electronics. Check compatibi
 
 Fitment and Product Variations
 
-Check dimensions, wiring clearance, mounting needs, and included parts before ordering. Both Lifegard II versions are electronics only: no shell, case, enclosure, or outer body is included. You must source your own shell, and fitting or modification may be needed.
+Check dimensions, wiring clearance, mounting needs, and included parts before ordering. The Lifegard II DIY kit is electronics only: no shell, case, enclosure, or outer body is included. You must source your own shell, and fitting or modification may be needed.
 
 Belts, holsters, jackets, and display accessories are not included unless the listing explicitly says otherwise. Handmade cosmetic differences may occur, but the item must still match its description and selected options.
 
