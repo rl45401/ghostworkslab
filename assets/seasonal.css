@@ -76,3 +76,210 @@ html[data-season="new-year"] .site-footer { border-top: 6px solid #b68a38; }
   .seasonal-logo { width: 72px; height: 72px; }
   .seasonal-greeting { font-size: 1.1rem; }
 }
+
+/* ---------- Holiday containment theme (only while data-season="holiday") ---------- */
+html[data-season="holiday"] {
+  --holly: #1f5a3c;
+  --berry: #c8261d;
+  --tinsel: #f1d191;
+  --ecto: #8af23a;
+  --snow: #fffdf4;
+}
+
+/* Candy-cane hazard tape on the header and footer */
+html[data-season="holiday"] .site-header {
+  border-bottom: 7px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--berry) 0 12px, var(--snow) 12px 24px, var(--holly) 24px 36px, var(--snow) 36px 48px) 7;
+}
+html[data-season="holiday"] .site-footer {
+  border-top: 8px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--berry) 0 12px, var(--snow) 12px 24px, var(--holly) 24px 36px, var(--snow) 36px 48px) 8;
+}
+html[data-season="holiday"] .nav-links a:hover,
+html[data-season="holiday"] .nav-links a:focus-visible {
+  background: var(--holly);
+  box-shadow: 0 0 0 2px var(--tinsel) inset;
+}
+
+/* Masthead: night shift at the firehouse, with an ectoplasmic glow */
+html[data-season="holiday"] .seasonal-masthead {
+  position: relative;
+  overflow: hidden;
+  padding-top: 64px;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(138, 242, 58, 0.28), transparent 60%),
+    radial-gradient(circle at 12% 30%, rgba(200, 38, 29, 0.22), transparent 22rem),
+    radial-gradient(circle at 88% 25%, rgba(241, 209, 145, 0.14), transparent 20rem),
+    linear-gradient(180deg, #0e2a20, #183c32 55%, #12301f);
+  border-top: 0;
+  border-bottom: 8px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--berry) 0 12px, var(--snow) 12px 24px) 8;
+  outline: none;
+}
+html[data-season="holiday"] .seasonal-masthead::after {
+  /* snowbank / slime drift along the bottom */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 26px;
+  background:
+    radial-gradient(circle at 10px 26px, var(--snow) 14px, transparent 15px) 0 0 / 40px 26px repeat-x,
+    radial-gradient(circle at 30px 30px, rgba(138, 242, 58, 0.55) 12px, transparent 13px) 0 0 / 70px 26px repeat-x;
+  opacity: .9;
+  pointer-events: none;
+}
+html[data-season="holiday"] .seasonal-masthead h1 {
+  text-shadow: 0 0 18px rgba(138, 242, 58, 0.55), 3px 3px 0 var(--berry);
+}
+html[data-season="holiday"] .seasonal-logo {
+  filter: drop-shadow(0 0 12px rgba(138, 242, 58, 0.6));
+}
+html[data-season="holiday"] .seasonal-greeting {
+  min-height: 1.6em;
+  color: var(--ecto);
+  transition: opacity .4s ease;
+}
+html[data-season="holiday"] .seasonal-greeting.is-swapping { opacity: 0; }
+
+/* String of lights that chase like a gizmo LED bank */
+.holiday-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60px 18px at 50% 0, transparent 16px, #0b0d0d 16px 18px, transparent 18px) 0 -2px / 60px 30px repeat-x;
+}
+.holiday-lights span {
+  position: relative;
+  width: 12px;
+  height: 18px;
+  margin-top: 14px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 12px 3px var(--bulb);
+  animation: holiday-chase 1.6s steps(1, end) infinite;
+  animation-delay: calc(var(--i) * -0.2s);
+}
+.holiday-lights span:nth-child(even) { margin-top: 18px; }
+.holiday-lights span::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 2px;
+  width: 8px;
+  height: 7px;
+  border-radius: 2px;
+  background: #2a2e2e;
+}
+.holiday-lights span:nth-child(4n+1) { --bulb: #ff3b2f; }
+.holiday-lights span:nth-child(4n+2) { --bulb: #8af23a; }
+.holiday-lights span:nth-child(4n+3) { --bulb: #ffd65c; }
+.holiday-lights span:nth-child(4n+4) { --bulb: #4fd6ff; }
+@keyframes holiday-chase {
+  0%, 62% { opacity: 1; }
+  63%, 100% { opacity: .25; box-shadow: none; }
+}
+
+/* A friendly (non-franchise) ghost who got into the holiday spirit */
+.holiday-ghost {
+  position: absolute;
+  top: 58px;
+  right: max(24px, calc((100% - 1120px) / 2));
+  width: 120px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px rgba(138, 242, 58, 0.55));
+  animation: holiday-float 5s ease-in-out infinite;
+}
+.holiday-ghost.is-left {
+  right: auto;
+  left: max(24px, calc((100% - 1120px) / 2));
+  top: 96px;
+  width: 84px;
+  animation-duration: 6.5s;
+  animation-delay: -2s;
+  opacity: .85;
+}
+@keyframes holiday-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+/* Snow layer (drawn by seasonal.js) */
+.holiday-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Product cards get wrapped like gifts */
+html[data-season="holiday"] .showcase-card {
+  position: relative;
+  box-shadow: 6px 6px 0 var(--holly);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+html[data-season="holiday"] .showcase-card::before {
+  content: "";
+  order: -1;
+  height: 10px;
+  flex: none;
+  background: repeating-linear-gradient(-45deg, var(--berry) 0 10px, var(--snow) 10px 20px);
+  border-bottom: 3px solid var(--ink);
+}
+html[data-season="holiday"] .showcase-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 9px 0 var(--holly), 0 0 26px rgba(138, 242, 58, 0.35);
+}
+html[data-season="holiday"] .showcase-copy .eyebrow {
+  align-self: flex-start;
+  padding: 3px 10px 3px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 4px 14px 14px 4px;
+  background: var(--tinsel);
+  color: var(--ink);
+}
+html[data-season="holiday"] .showcase-copy .eyebrow::before {
+  display: inline-block;
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--snow);
+}
+html[data-season="holiday"] .button.primary:hover,
+html[data-season="holiday"] .button.primary:focus-visible {
+  box-shadow: 5px 5px 0 var(--ink), 0 0 18px rgba(138, 242, 58, 0.75);
+}
+
+/* Notice band gets a lights strand along its top */
+html[data-season="holiday"] .showcase-notice {
+  position: relative;
+  padding-top: 56px;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(138, 242, 58, 0.16), transparent 70%),
+    var(--ink);
+}
+html[data-season="holiday"] .showcase-notice h2 { color: var(--tinsel); }
+
+@media (max-width: 860px) {
+  .holiday-ghost.is-left { display: none; }
+  .holiday-ghost { width: 84px; top: 52px; }
+}
+@media (max-width: 600px) {
+  html[data-season="holiday"] .seasonal-masthead { padding-top: 56px; }
+  .holiday-ghost { width: 62px; top: 50px; right: 12px; }
+  .holiday-lights span:nth-child(n+15) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-lights span, .holiday-ghost { animation: none; }
+  html[data-season="holiday"] .showcase-card { transition: none; }
+  html[data-season="holiday"] .showcase-card:hover { transform: none; }
+}
