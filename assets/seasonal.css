@@ -1,0 +1,41 @@
+.seasonal-masthead {
+  --season-background: #183c32;
+  --season-accent: #bd302b;
+  --season-highlight: #f1d191;
+}
+.seasonal-logo { width: 96px; height: 96px; object-fit: contain; margin: 0 auto 12px; }
+.seasonal-kicker, .seasonal-greeting { text-align: center; }
+.seasonal-kicker { font-size: .8rem; font-weight: 800; text-transform: uppercase; }
+.seasonal-greeting { font-size: 1.25rem; font-weight: 700; }
+html[data-season] .seasonal-masthead {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 32px;
+  padding: 24px max(20px, calc((100% - 1120px) / 2)) 28px;
+  background: var(--season-background);
+  color: #fffdf4;
+  border-top: 6px solid var(--season-accent);
+  border-bottom: 6px solid var(--season-accent);
+  outline: 1px dashed var(--season-highlight);
+  outline-offset: -13px;
+  text-align: center;
+}
+html[data-season] .seasonal-masthead p { margin-left: auto; margin-right: auto; }
+html[data-season] .seasonal-masthead h1 { margin: 8px 0; font-size: 2.8rem; letter-spacing: 0; }
+html[data-season] .seasonal-kicker { color: var(--season-highlight); margin-top: 0; margin-bottom: 8px; }
+html[data-season] .seasonal-greeting { margin-top: 8px; }
+html[data-season="holiday"] .site-header { border-bottom-color: #bd302b; }
+html[data-season="holiday"] .site-footer { border-top: 6px solid #bd302b; }
+html[data-season="new-year"] .seasonal-masthead {
+  --season-background: #191d21;
+  --season-accent: #b68a38;
+  --season-highlight: #f3d799;
+}
+html[data-season="new-year"] .site-header { border-bottom-color: #b68a38; }
+html[data-season="new-year"] .site-footer { border-top: 6px solid #b68a38; }
+@media (max-width: 600px) {
+  html[data-season] .seasonal-masthead { padding-top: 22px; padding-bottom: 24px; }
+  html[data-season] .seasonal-masthead h1 { font-size: 2rem; }
+  .seasonal-logo { width: 72px; height: 72px; }
+  .seasonal-greeting { font-size: 1.1rem; }
+}
