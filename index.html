@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ghostworks Lab builds fan-made custom prop electronics with paranormal workshop energy.">
-  <title>Ghostworks Lab | Shop Prop Electronics on Etsy</title>
+  <title>Ghostworks Lab | Shop Prop Electronics & DIY Kits</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
-  <link rel="stylesheet" href="assets/seasonal.css?v=2">
+  <link rel="stylesheet" href="assets/seasonal.css?v=3">
   <script src="assets/seasonal.js" defer></script>
   <style>
     :root {
@@ -1149,27 +1149,16 @@
     h2 { font-size: 2rem; line-height: 1.15; }
     .showcase-intro { padding: 36px 0 24px; }
     .showcase-intro p { max-width: 760px; }
-    .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-bottom: 48px; }
-    .showcase-card { min-width: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 8px; background: var(--white); display: flex; flex-direction: column; scroll-margin-top: 110px; }
-    .showcase-image { display: block; background: #181b1b; }
-    .showcase-image img { width: 100%; height: 340px; object-fit: contain; }
-    .showcase-copy { padding: 24px; display: flex; flex-direction: column; flex: 1; }
-    .showcase-copy h2 { font-size: 1.6rem; }
-    .showcase-copy .eyebrow { color: var(--slime-dark); margin-bottom: 12px; }
-    .showcase-copy .eyebrow::before { display: none; }
-    .showcase-details { font-size: .95rem; }
-    .showcase-copy .button { margin-top: auto; align-self: flex-start; }
+    #shop { background: white; padding: 24px 0 40px; scroll-margin-top: 130px; }
+    #store-status { text-align: center; }
     .showcase-notice { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 32px 0; background: var(--ink); color: var(--white); }
     a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
     @media(max-width: 860px) {
       .site-header { position: relative; }
-      .showcase-card, section[id] { scroll-margin-top: 24px; }
-      .showcase-copy { padding: 20px; }
+      #shop, section[id] { scroll-margin-top: 24px; }
     }
     @media(max-width: 600px) {
       h1 { font-size: 2.2rem; }
-      .showcase-grid { grid-template-columns: 1fr; gap: 20px; }
-      .showcase-image img { height: 300px; }
     }
     @media(prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1182,76 +1171,37 @@
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand-mark" href="#top"><img src="logo.png" alt=""><span>Ghostworks Lab</span></a>
       <div class="nav-links">
-        <a href="#pocket-rgb">RGB Pocket</a><a href="#pocket">Pocket</a><a href="#belt">Belt</a><a href="#lifegard-ii">Lifegard II</a><a href="#gallery">Gallery</a><a href="about.html">About</a><a href="https://ghostworkslab.etsy.com">Shop Etsy</a>
-        <a href="https://www.facebook.com/profile.php?id=61590886284562">Facebook</a>
+        <a href="#shop">Shop</a>
+        <a href="#gallery">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="#!/cart">Cart</a>
       </div>
     </nav>
   </header>
   <main id="top">
-    <section class="showcase-intro wrap seasonal-masthead" id="shop" aria-labelledby="shop-title">
+    <section class="showcase-intro wrap seasonal-masthead" aria-labelledby="shop-title">
       <img class="seasonal-logo" src="logo.png" alt="" width="96" height="96">
       <p class="seasonal-kicker" data-seasonal-kicker>Paranormal field supplies</p>
       <h1 id="shop-title">Ghostworks Lab</h1>
       <p class="seasonal-greeting" data-seasonal-greeting>Gear up for your next adventure.</p>
-      <p>Fan-made prop electronics for your next paranormal field kit. Explore the gear, then head to its Etsy listing for the full details and checkout.</p>
-      <p><strong>Current prices, available options, shipping costs, and processing times are shown on Etsy.</strong></p>
+      <p>Fan-made prop electronics and DIY kits, direct from our Salt Lake City workshop.</p>
+      <a class="button primary" href="#shop">Shop direct</a>
     </section>
-    <div class="wrap showcase-grid">
-      <article class="showcase-card" id="pocket-rgb">
-        <a class="showcase-image" href="https://www.etsy.com/listing/4515289036/ghostbusters-inspired-rgb-pocket-gizmo" aria-label="View RGB Pocket Gizmo on Etsy">
-          <img src="assets/rgb-pocket-gizmo-main.jpeg" alt="RGB Pocket Gizmo with multicolor LEDs" loading="lazy">
-        </a>
-        <div class="showcase-copy">
-          <p class="eyebrow">Fully assembled</p>
-          <h2>RGB Pocket Gizmo</h2>
-          <p>A little paranormal color for your pocket. Sixteen individually addressable NeoPixel LEDs, 15 animations, and onboard pattern and color controls bring a Frozen Empire-inspired build to life.</p>
-          <p class="showcase-details">Fully assembled, programmed, and tested only; no DIY option. Includes a custom right-angle USB-C power cable. Requires a compatible regulated 5V power source; some phone power banks shut off at low current. Confirm battery-pack availability with us on Etsy before ordering. Jacket and pocket are not included.</p>
-          <a class="button primary" href="https://www.etsy.com/listing/4515289036/ghostbusters-inspired-rgb-pocket-gizmo">View details on Etsy</a>
-        </div>
-      </article>
-      <article class="showcase-card" id="pocket">
-        <a class="showcase-image" href="https://www.etsy.com/listing/4505778428/ghostbusters-inspired-pocket-gizmo" aria-label="View Pocket Gizmo Electronics Board on Etsy">
-          <img src="assets/pocket-gizmo-white-board.jpeg" alt="Version 2 white Pocket Gizmo board with illuminated LEDs" loading="lazy">
-        </a>
-        <div class="showcase-copy">
-          <p class="eyebrow">DIY kit only</p>
-          <h2>Pocket Gizmo DIY Electronics Kit</h2>
-          <p>Build your own blinking field kit: 16 LEDs, 10 animated patterns, and push-button pattern switching once assembled. Choose white, blue, green, red, or yellow LEDs on Etsy; all 16 LEDs come in your selected color.</p>
-          <p class="showcase-details">Unassembled components only, not a finished unit. Soldering, wiring, and firmware installation as instructed are required. Black V1 boards ship while stock lasts, followed by white V2 boards; board color and revision cannot be selected or guaranteed. The completed white board pictured is a demonstration. Confirm power accessories on Etsy; tools, batteries, costume, pocket, and mounting hardware are not included unless explicitly listed.</p>
-          <a class="button primary" href="https://www.etsy.com/listing/4505778428/ghostbusters-inspired-pocket-gizmo">View details on Etsy</a>
-        </div>
-      </article>
-      <article class="showcase-card" id="belt">
-        <a class="showcase-image" href="https://www.etsy.com/listing/4511374594/ghostbusters-gb2-inspired-illuminated" aria-label="View GBII-Inspired Belt Gizmo on Etsy">
-          <img src="assets/ghostbusters-ii-inspired-belt-gizmo-main.jpeg" alt="GBII-inspired red Belt Gizmo electronics set with daughter board and coiled cable" loading="lazy">
-        </a>
-        <div class="showcase-copy">
-          <p class="eyebrow">DIY or assembled</p>
-          <h2>GBII-Inspired Belt Gizmo</h2>
-          <p>Give your utility belt a proper dose of blinking equipment. Two animated LED banks run 10 paired lighting modes, with a powered daughter board and black coiled cable.</p>
-          <p class="showcase-details">Select the top seven LEDs' color and DIY or fully assembled option on Etsy. Both include the main board, daughter board, and black coiled cable. DIY ships as components and requires soldering, wiring, programming if needed, and testing; assembled sets are soldered, programmed, and tested, ready for your installation. Belt, holster, costume, and mounting hardware are not included.</p>
-          <a class="button primary" href="https://www.etsy.com/listing/4511374594/ghostbusters-gb2-inspired-illuminated">View details on Etsy</a>
-        </div>
-      </article>
-      <article class="showcase-card" id="lifegard-ii">
-        <a class="showcase-image" href="https://www.etsy.com/listing/4525263662/lifegard-ii-inspired-modern-electronics" aria-label="View Lifegard II Electronics on Etsy">
-          <img src="assets/lifegard-ii-assembled-1.jpg" alt="Fully assembled Lifegard II-inspired electronics board" loading="lazy">
-        </a>
-        <div class="showcase-copy">
-          <p class="eyebrow">DIY kit only</p>
-          <h2>Lifegard II DIY Electronics Kit</h2>
-          <p>Modern motion-sensing electronics inspired by vintage alarm behavior, with status lights and buzzer output for your next prop or display build.</p>
-          <p class="showcase-details">Unassembled electronics kit only; no fully assembled option. Buyer soldering, assembly, wiring, and testing are required; follow the supplied programming instructions. The completed board pictured is a demonstration. No shell, case, enclosure, or outer body is included. Provide your own shell; fitting and modification may be required. Not original hardware or a certified fire, rescue, or life-safety device.</p>
-          <a class="button primary" href="https://www.etsy.com/listing/4525263662/lifegard-ii-inspired-modern-electronics">View details on Etsy</a>
-        </div>
-      </article>
-    </div>
+    <section id="shop" aria-label="Ghostworks Lab store">
+      <div class="wrap">
+        <div id="my-store-137811008"></div>
+        <p id="store-status" role="status"><span>Loading the shop...</span> <a href="https://store137811008.company.site/products">Open the Ghostworks Lab store directly</a></p>
+        <noscript>Enable JavaScript to shop, or email <a href="mailto:Charlie@ghostworkslab.com">Charlie@ghostworkslab.com</a> for help.</noscript>
+        <script defer src="https://app.ecwid.com/script.js?137811008&amp;data_platform=code&amp;data_date=2026-06-17" data-cfasync="false"></script>
+        <script defer src="assets/store.js"></script>
+      </div>
+    </section>
     <section class="showcase-notice" aria-labelledby="before-ordering">
       <div class="wrap">
         <h2 id="before-ordering">Before you suit up</h2>
         <p>These are fan-made prop and hobby electronics, not safety equipment. DIY kits are unfinished and require assembly skills. Check the exact listing for included parts, power requirements, dimensions, and installation needs. Handmade components and appearance may vary.</p>
-        <p>Completed and illuminated examples show what the electronics can look like after assembly and installation; DIY kits do not ship as the finished units pictured. Costumes, belts, holsters, and display accessories are not included unless an Etsy listing explicitly says otherwise. Purchases and order questions are handled through <a href="https://ghostworkslab.etsy.com">Ghostworks Lab on Etsy</a>.</p>
-        <p>Current Etsy listings do not accept change-of-mind returns or exchanges. Problems with an order? Contact us through Etsy. Eligible purchases include our additional <a href="returns.html#90-day-limited-warranty">90-day limited warranty</a>. See <a href="shipping.html">Shipping &amp; Payment</a> and <a href="returns.html">Returns &amp; Warranty</a> for details; Etsy policies and applicable consumer rights still apply.</p>
+        <p>Completed and illuminated examples show what the electronics can look like after assembly and installation; DIY kits do not ship as the finished units pictured. Costumes, belts, holsters, and display accessories are not included unless the product listing explicitly says otherwise. Questions? <a href="mailto:Charlie@ghostworkslab.com">Email the lab</a>.</p>
+        <p>Eligible purchases include our <a href="returns.html#90-day-limited-warranty">90-day limited warranty</a>. See <a href="shipping.html">Shipping &amp; Payment</a> and <a href="returns.html">Returns &amp; Warranty</a> before ordering.</p>
       </div>
     </section>
     <section class="section gallery" id="gallery">
@@ -1367,7 +1317,7 @@
         <a href="shipping.html">Shipping &amp; Payment</a>
         <a href="returns.html">Returns &amp; Warranty</a>
         <a href="privacy.html">Privacy Policy</a>
-        <a href="https://ghostworkslab.etsy.com">Etsy</a>
+        <a href="#shop">Shop direct</a>
         <a href="https://www.facebook.com/profile.php?id=61590886284562">Facebook</a>
         <a href="mailto:charlie@ghostworkslab.com">Email</a>
       </div>

@@ -1,8 +1,8 @@
 PRIVACY POLICY
 
-Last Updated: December 5, 2026
+Last Updated: December 12, 2026
 
-GhostWorks Lab respects your privacy. This page describes information handled for our product-showcase website, Etsy orders, and customer communications. Etsy's own Privacy Policy separately describes how Etsy handles information on its platform.
+GhostWorks Lab respects your privacy. This page describes information handled for our website, direct orders, Etsy orders, and customer communications. Etsy's own Privacy Policy separately describes how Etsy handles information on its platform.
 
 Business Information
 
@@ -14,19 +14,19 @@ Contact Email: Charlie@ghostworkslab.com
 
 Website Visits
 
-This website is a static product showcase hosted on GitHub Pages. It has no embedded checkout, customer accounts, order forms, advertising pixels, or analytics scripts. Product images are hosted with the website. Links take you to Etsy or other external websites only when you choose to open them.
+The shop loads Ecwid by Lightspeed to display products and handle your cart, account, orders, and checkout. Ecwid and payment providers such as Stripe may receive device, browser, IP address, and transaction information and use cookies or similar technologies for store functions, security, and analytics. Use the store's Cookie Settings to review available choices.
 
-GitHub Pages logs visitors' IP addresses for security purposes. Hosting-related processing is described in the GitHub Privacy Statement. This is separate from information you send directly to GhostWorks Lab.
+Our web host may log IP addresses and page requests for site operation and security.
 
 Information We Collect
 
-When you order through Etsy, Etsy provides the seller with information needed to fulfill and support the order. This may include your name, delivery address, contact details made available by Etsy, order number, purchased items and options, payment status, shipping details, and messages.
+When you order directly or through Etsy, the relevant platform provides us with information needed to fulfill and support the order. This may include your name, delivery address, contact details made available by the platform, order number, purchased items and options, payment status, shipping details, and messages.
 
 If you email us or send messages, photos, or build details, we receive what you choose to share. Please do not send passwords, full card numbers, or unrelated sensitive information. We may also retain records of earlier orders or communications from previously used services for the purposes described below; those services are not current checkout options on this website.
 
 Payment Information
 
-Payments are handled by Etsy and its payment providers. GhostWorks Lab does not directly store full payment-card numbers, bank account numbers, or complete payment credentials. We may receive order totals, payment status, and transaction information needed for fulfillment and records.
+Direct payments use Ecwid checkout and the selected payment provider, such as Stripe. Etsy handles marketplace payments separately. GhostWorks Lab does not directly store full payment-card numbers, bank account numbers, or complete payment credentials. We may receive order totals, payment status, and transaction information needed for fulfillment and records.
 
 How We Use Your Information
 
@@ -36,7 +36,7 @@ We do not sell customer personal information. Order contact details are not perm
 
 Data Sharing
 
-Necessary information may be shared with Etsy, shipping carriers and label services, email providers, hosting providers, and professional advisers where needed for fulfillment, support, recordkeeping, or legal obligations. Shipping information may include a name, delivery address, contact information needed by a carrier, and tracking details.
+Necessary information may be shared with Ecwid, payment processors, Etsy for marketplace purchases, shipping carriers and label services, email providers, hosting providers, and professional advisers where needed for fulfillment, support, recordkeeping, or legal obligations. Shipping information may include a name, delivery address, contact information needed by a carrier, and tracking details.
 
 Messages, photos, and order records may be used to investigate product or delivery issues. We do not need you to share more information than is relevant to the request.
 
@@ -52,7 +52,7 @@ We retain order and support records for as long as reasonably necessary for fulf
 
 Data Security
 
-We take reasonable steps to protect information we handle, but no online service or transmission can be guaranteed completely secure. Use Etsy's order-help tools for order issues, and never send payment credentials by email or message.
+We take reasonable steps to protect information we handle, but no online service or transmission can be guaranteed completely secure. Email us about direct orders or use Etsy's help tools for Etsy orders, and never send payment credentials by email or message.
 
 Your Privacy Choices
 

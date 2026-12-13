@@ -9,9 +9,9 @@
 .site-header .brand-mark { justify-content: center; text-decoration: none; }
 .site-header .nav-links {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
-  max-width: 960px;
+  max-width: 560px;
   gap: 4px;
 }
 .site-header .nav-links a {
@@ -23,7 +23,6 @@
   text-align: center;
   border-radius: 4px;
 }
-html[data-season] .showcase-card { scroll-margin-top: 150px; }
 .seasonal-masthead {
   --season-background: #183c32;
   --season-accent: #bd302b;
@@ -36,7 +35,7 @@ html[data-season] .showcase-card { scroll-margin-top: 150px; }
 html[data-season] .seasonal-masthead {
   width: 100%;
   max-width: none;
-  margin: 0 0 32px;
+  margin: 0;
   padding: 28px max(24px, calc((100% - 1120px) / 2));
   display: flex;
   flex-direction: column;
@@ -65,7 +64,6 @@ html[data-season="new-year"] .site-header { border-bottom-color: #b68a38; }
 html[data-season="new-year"] .site-footer { border-top: 6px solid #b68a38; }
 @media (max-width: 860px) {
   .site-header .nav-links { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; }
-  html[data-season] .showcase-card { scroll-margin-top: 24px; }
 }
 @media (max-width: 600px) {
   .site-header .brand-mark img { width: 36px; height: 36px; }

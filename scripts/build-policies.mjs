@@ -110,7 +110,7 @@ function renderPolicy(config, text) {
   <footer class="policy-footer">
     <div class="policy-footer-inner">
       <span>GhostWorks Lab · Salt Lake City, Utah</span>
-      <span><a href="about.html">About</a> · <a href="shipping.html">Shipping &amp; Payment</a> · <a href="returns.html">Returns &amp; Warranty</a> · <a href="privacy.html">Privacy</a> · <a href="https://ghostworkslab.etsy.com">Shop Etsy</a></span>
+      <span><a href="about.html">About</a> · <a href="shipping.html">Shipping &amp; Payment</a> · <a href="returns.html">Returns &amp; Warranty</a> · <a href="privacy.html">Privacy</a> · <a href="index.html#shop">Shop direct</a></span>
     </div>
   </footer>
 </body>
