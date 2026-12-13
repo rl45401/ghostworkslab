@@ -7,8 +7,8 @@
   <title>Ghostworks Lab | Shop Prop Electronics & DIY Kits</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
-  <link rel="stylesheet" href="assets/seasonal.css?v=3">
-  <script src="assets/seasonal.js" defer></script>
+  <link rel="stylesheet" href="assets/seasonal.css?v=4">
+  <script src="assets/seasonal.js?v=3" defer></script>
   <style>
     :root {
       --cream: #ead4a4;
@@ -1149,13 +1149,26 @@
     h2 { font-size: 2rem; line-height: 1.15; }
     .showcase-intro { padding: 36px 0 24px; }
     .showcase-intro p { max-width: 760px; }
-    #shop { background: white; padding: 24px 0 40px; scroll-margin-top: 130px; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 32px 0 48px; }
+    .showcase-card { min-width: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 8px; background: var(--white); display: flex; flex-direction: column; scroll-margin-top: 160px; }
+    .showcase-image { display: block; background: #181b1b; }
+    .showcase-image img { width: 100%; height: 340px; object-fit: contain; }
+    .showcase-copy { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .showcase-copy h2 { font-size: 1.6rem; }
+    .showcase-copy .eyebrow { color: var(--slime-dark); margin-bottom: 12px; }
+    .showcase-copy .eyebrow::before { display: none; }
+    .showcase-details { font-size: .95rem; }
+    .showcase-copy .button { margin-top: auto; align-self: flex-start; }
+    .belt-options { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+    #shop { background: white; padding: 24px 0 40px; scroll-margin-top: 160px; }
     #store-status { text-align: center; }
     .showcase-notice { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 32px 0; background: var(--ink); color: var(--white); }
     a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
     @media(max-width: 860px) {
       .site-header { position: relative; }
-      #shop, section[id] { scroll-margin-top: 24px; }
+      #shop, section[id], .showcase-card { scroll-margin-top: 24px; }
+      .showcase-grid { grid-template-columns: 1fr; gap: 20px; }
+      .showcase-copy { padding: 20px; }
     }
     @media(max-width: 600px) {
       h1 { font-size: 2.2rem; }
@@ -1172,6 +1185,10 @@
       <a class="brand-mark" href="#top"><img src="logo.png" alt=""><span>Ghostworks Lab</span></a>
       <div class="nav-links">
         <a href="#shop">Shop</a>
+        <a href="#pocket-rgb">RGB Pocket</a>
+        <a href="#pocket">Pocket Kit</a>
+        <a href="#belt">Belt</a>
+        <a href="#lifegard-ii">Lifegard II</a>
         <a href="#gallery">Gallery</a>
         <a href="about.html">About</a>
         <a href="#!/cart">Cart</a>
@@ -1187,6 +1204,59 @@
       <p>Fan-made prop electronics and DIY kits, direct from our Salt Lake City workshop.</p>
       <a class="button primary" href="#shop">Shop direct</a>
     </section>
+    <div class="wrap showcase-grid">
+      <article class="showcase-card" id="pocket-rgb">
+        <a class="showcase-image" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-RGB/p/842159410" aria-label="View RGB Pocket Gizmo">
+          <img src="assets/rgb-pocket-gizmo-main.jpeg" alt="RGB Pocket Gizmo with multicolor LEDs" loading="lazy">
+        </a>
+        <div class="showcase-copy">
+          <p class="eyebrow">Fully assembled</p>
+          <h2>RGB Pocket Gizmo</h2>
+          <p>A little paranormal color for your pocket. Sixteen individually addressable NeoPixel LEDs, 15 animations, and onboard pattern and color controls bring a Frozen Empire-inspired build to life.</p>
+          <p class="showcase-details">Fully assembled, programmed, and tested only; no DIY option. Includes a custom right-angle USB-C power cable. Requires a compatible regulated 5V power source; some phone power banks shut off at low current. Jacket and pocket are not included.</p>
+          <a class="button primary" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-RGB/p/842159410">View details &amp; price</a>
+        </div>
+      </article>
+      <article class="showcase-card" id="pocket">
+        <a class="showcase-image" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-Kit/p/842156678" aria-label="View Pocket Gizmo Electronics Board">
+          <img src="assets/pocket-gizmo-white-board.jpeg" alt="Version 2 white Pocket Gizmo board with illuminated LEDs" loading="lazy">
+        </a>
+        <div class="showcase-copy">
+          <p class="eyebrow">DIY kit only</p>
+          <h2>Pocket Gizmo DIY Electronics Kit</h2>
+          <p>Build your own blinking field kit: 16 LEDs, 10 animated patterns, and push-button pattern switching once assembled. Choose white, blue, green, red, or yellow LEDs; all 16 LEDs come in your selected color.</p>
+          <p class="showcase-details">Unassembled components only, not a finished unit. Soldering, wiring, and firmware installation as instructed are required. Check the listing for board revision and availability. The completed white board pictured is a demonstration. Confirm power accessories; tools, batteries, costume, pocket, and mounting hardware are not included unless explicitly listed.</p>
+          <a class="button primary" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-Kit/p/842156678">View details &amp; price</a>
+        </div>
+      </article>
+      <article class="showcase-card" id="belt">
+        <a class="showcase-image" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842167811" aria-label="View GBII-Inspired Belt Gizmo">
+          <img src="assets/ghostbusters-ii-inspired-belt-gizmo-main.jpeg" alt="GBII-inspired red Belt Gizmo electronics set with daughter board and coiled cable" loading="lazy">
+        </a>
+        <div class="showcase-copy">
+          <p class="eyebrow">DIY or assembled</p>
+          <h2>GBII-Inspired Belt Gizmo</h2>
+          <p>Give your utility belt a proper dose of blinking equipment. Two animated LED banks run 10 paired lighting modes, with a powered daughter board and black coiled cable.</p>
+          <p class="showcase-details">Choose a version below, then select the color of the top seven LEDs. Both include the main board, daughter board, and black coiled cable. DIY ships as components and requires soldering, wiring, programming if needed, and testing; assembled sets are soldered, programmed, and tested, ready for your installation. Belt, holster, costume, and mounting hardware are not included.</p>
+          <div class="belt-options">
+            <a class="button primary" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842167811">Fully assembled</a>
+            <a class="button primary" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842172784">DIY kit</a>
+          </div>
+        </div>
+      </article>
+      <article class="showcase-card" id="lifegard-ii">
+        <a class="showcase-image" href="#!/Ghostbusters-II-Lifegard-II-DIY-Electronics-Kit-no-shell-included/p/842722303" aria-label="View Lifegard II Electronics">
+          <img src="assets/lifegard-ii-assembled-1.jpg" alt="Fully assembled Lifegard II-inspired electronics board" loading="lazy">
+        </a>
+        <div class="showcase-copy">
+          <p class="eyebrow">DIY kit only</p>
+          <h2>Lifegard II DIY Electronics Kit</h2>
+          <p>Modern motion-sensing electronics inspired by vintage alarm behavior, with status lights and buzzer output for your next prop or display build.</p>
+          <p class="showcase-details">Unassembled electronics kit only; no fully assembled option. Buyer soldering, assembly, wiring, and testing are required; follow the supplied programming instructions. The completed board pictured is a demonstration. No shell, case, enclosure, or outer body is included. Provide your own shell; fitting and modification may be required. Not original hardware or a certified fire, rescue, or life-safety device.</p>
+          <a class="button primary" href="#!/Ghostbusters-II-Lifegard-II-DIY-Electronics-Kit-no-shell-included/p/842722303">View details &amp; price</a>
+        </div>
+      </article>
+    </div>
     <section id="shop" aria-label="Ghostworks Lab store">
       <div class="wrap">
         <div id="my-store-137811008"></div>
