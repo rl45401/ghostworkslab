@@ -7,1182 +7,13 @@
   <title>Ghostworks Lab | Shop Prop Electronics & DIY Kits</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
-  <link rel="stylesheet" href="assets/seasonal.css?v=4">
-  <script src="assets/seasonal.js?v=3" defer></script>
-  <style>
-    :root {
-      --cream: #ead4a4;
-      --cream-2: #cfb37b;
-      --khaki-light: #e1c993;
-      --khaki: #b99a62;
-      --khaki-dark: #7f653f;
-      --ink: #111313;
-      --ink-soft: #242828;
-      --red: #df2b1f;
-      --red-dark: #a91f18;
-      --slime: #78d423;
-      --slime-dark: #2f7d12;
-      --white: #fffdf4;
-      --shadow: 0 18px 45px rgba(17, 19, 19, 0.22);
-      --radius: 8px;
-      --max-width: 1120px;
-      --ripstop-fabric:
-        linear-gradient(135deg, rgba(255, 246, 209, 0.34), rgba(126, 98, 50, 0.28)),
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 1px, rgba(111, 84, 42, 0.08) 1px 2px, transparent 2px 5px),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, rgba(95, 72, 36, 0.09) 1px 2px, transparent 2px 5px),
-        repeating-linear-gradient(0deg, transparent 0 37px, rgba(83, 64, 34, 0.2) 37px 39px, rgba(255, 239, 186, 0.18) 39px 40px, transparent 40px 78px),
-        repeating-linear-gradient(90deg, transparent 0 37px, rgba(83, 64, 34, 0.2) 37px 39px, rgba(255, 239, 186, 0.18) 39px 40px, transparent 40px 78px),
-        linear-gradient(180deg, var(--khaki-light), var(--khaki) 58%, #d8bf88);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(120, 212, 35, 0.18), transparent 26rem),
-        radial-gradient(circle at 86% 6%, rgba(223, 43, 31, 0.14), transparent 24rem),
-        var(--ripstop-fabric);
-      background-attachment: fixed;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 3px solid var(--ink);
-      background:
-        linear-gradient(rgba(234, 212, 164, 0.92), rgba(234, 212, 164, 0.92)),
-        var(--ripstop-fabric);
-      backdrop-filter: blur(14px);
-    }
-
-    .nav {
-      width: min(100% - 32px, var(--max-width));
-      margin: 0 auto;
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      font-weight: 900;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    .brand-mark img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-    }
-
-    .brand-mark span {
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .nav-links a {
-      padding: 8px 10px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--white);
-      background: var(--ink);
-      outline: none;
-    }
-
-    .section {
-      padding: 84px 0;
-    }
-
-    section[id] {
-      scroll-margin-top: 96px;
-    }
-
-    .wrap {
-      width: min(100% - 32px, var(--max-width));
-      margin: 0 auto;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      min-height: calc(100svh - 74px);
-      display: grid;
-      align-items: center;
-      border-bottom: 4px solid var(--ink);
-      background:
-        linear-gradient(135deg, rgba(17, 19, 19, 0.94), rgba(17, 19, 19, 0.76)),
-        repeating-linear-gradient(-12deg, rgba(255, 244, 215, 0.12) 0 2px, transparent 2px 18px);
-      color: var(--white);
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
-      align-items: center;
-      gap: clamp(28px, 5vw, 56px);
-      padding: 64px 0;
-    }
-
-    .hero-content {
-      min-width: 0;
-    }
-
-    .hero-art {
-      justify-self: center;
-      width: min(100%, 320px);
-      padding: clamp(12px, 2vw, 18px);
-      border: 2px solid rgba(255, 244, 215, 0.22);
-      border-radius: 8px;
-      background: rgba(17, 19, 19, 0.3);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
-    }
-
-    .hero-logo {
-      width: 100%;
-      max-height: 34vh;
-      object-fit: contain;
-      filter: drop-shadow(0 22px 35px rgba(0, 0, 0, 0.42));
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0 0 18px;
-      color: var(--slime);
-      font-size: 0.82rem;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 11px;
-      height: 11px;
-      border: 2px solid var(--white);
-      border-radius: 50%;
-      background: var(--slime);
-      box-shadow: 0 0 18px var(--slime);
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1 {
-      max-width: 760px;
-      margin-bottom: 22px;
-      font-size: clamp(3rem, 9vw, 6.9rem);
-      line-height: 0.88;
-      letter-spacing: 0;
-      text-transform: uppercase;
-      text-wrap: balance;
-    }
-
-    h2 {
-      margin-bottom: 16px;
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    h3 {
-      margin-bottom: 10px;
-      font-size: 1.24rem;
-      line-height: 1.2;
-    }
-
-    .hero-copy {
-      max-width: 620px;
-      color: rgba(255, 253, 244, 0.88);
-      font-size: clamp(1.05rem, 2vw, 1.28rem);
-    }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px 18px;
-      border: 3px solid var(--ink);
-      border-radius: var(--radius);
-      box-shadow: 5px 5px 0 var(--ink);
-      font-weight: 900;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: transform 160ms ease, box-shadow 160ms ease;
-    }
-
-    .button:hover,
-    .button:focus-visible {
-      transform: translate(2px, 2px);
-      box-shadow: 3px 3px 0 var(--ink);
-      outline: none;
-    }
-
-    .button.primary {
-      color: var(--white);
-      background: var(--red);
-    }
-
-    .button.secondary {
-      color: var(--ink);
-      background: var(--slime);
-    }
-
-    .button.ghost {
-      color: var(--white);
-      border-color: var(--white);
-      box-shadow: 5px 5px 0 var(--red);
-      background: transparent;
-    }
-
-    .section-intro {
-      max-width: 760px;
-      margin-bottom: 34px;
-      font-size: 1.08rem;
-    }
-
-    .product {
-      border-top: 4px solid var(--ink);
-      border-bottom: 4px solid var(--ink);
-      background:
-        linear-gradient(rgba(255, 253, 244, 0.8), rgba(255, 253, 244, 0.8)),
-        var(--ripstop-fabric);
-    }
-
-    .product.alt {
-      background: var(--ink);
-      color: var(--white);
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
-      gap: clamp(28px, 5vw, 62px);
-      align-items: center;
-    }
-
-    .product.alt .product-grid {
-      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1fr);
-    }
-
-    .lab-panel {
-      position: relative;
-      overflow: hidden;
-      min-height: 340px;
-      border: 4px solid var(--ink);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      background:
-        radial-gradient(circle at 20% 22%, rgba(120, 212, 35, 0.75), transparent 0 13%, transparent 14%),
-        linear-gradient(135deg, var(--cream), var(--cream-2));
-    }
-
-    .product.alt .lab-panel {
-      border-color: var(--cream);
-      background:
-        radial-gradient(circle at 72% 28%, rgba(223, 43, 31, 0.7), transparent 0 14%, transparent 15%),
-        linear-gradient(135deg, #1c2020, #3a3324);
-    }
-
-    .device-plate {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(72%, 360px);
-      aspect-ratio: 4 / 3;
-      transform: translate(-50%, -50%) rotate(-4deg);
-      border: 5px solid var(--ink);
-      border-radius: 8px;
-      background:
-        linear-gradient(90deg, transparent 0 38%, rgba(17, 19, 19, 0.1) 38% 42%, transparent 42%),
-        linear-gradient(180deg, #efe5c2, #b9aa80);
-      box-shadow: 10px 12px 0 rgba(17, 19, 19, 0.28);
-    }
-
-    .product.alt .device-plate {
-      border-color: var(--cream);
-      transform: translate(-50%, -50%) rotate(5deg);
-      background:
-        repeating-linear-gradient(90deg, #191c1c 0 18px, #343a36 18px 28px),
-        linear-gradient(180deg, #202424, #151717);
-      box-shadow: 10px 12px 0 rgba(248, 231, 185, 0.18);
-    }
-
-    .device-plate::before,
-    .device-plate::after {
-      content: "";
-      position: absolute;
-      border: 4px solid var(--ink);
-      border-radius: 999px;
-      background: var(--slime);
-      box-shadow: 0 0 24px rgba(120, 212, 35, 0.8);
-    }
-
-    .device-plate::before {
-      left: 12%;
-      top: 18%;
-      width: 22%;
-      aspect-ratio: 1;
-    }
-
-    .device-plate::after {
-      right: 12%;
-      bottom: 16%;
-      width: 44%;
-      height: 18%;
-      background: var(--red);
-      box-shadow: none;
-    }
-
-    .product-photo {
-      overflow: hidden;
-      margin: 0;
-      border: 4px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .product.alt .product-photo {
-      border-color: var(--cream);
-      background: #171a1a;
-    }
-
-    .product-photo img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .product-photo a,
-    .board-card a {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .product-photo figcaption {
-      margin: 0;
-      padding: 12px 14px;
-      border-top: 3px solid var(--ink);
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .product.alt .product-photo figcaption {
-      border-top-color: var(--cream);
-      color: var(--cream);
-    }
-
-    .price-list {
-      display: grid;
-      gap: 10px;
-      max-width: 560px;
-      margin: 24px 0 0;
-    }
-
-    .price-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 14px;
-      border: 3px solid currentColor;
-      border-radius: var(--radius);
-      background: rgba(120, 212, 35, 0.12);
-      font-weight: 900;
-    }
-
-    .price-copy {
-      min-width: 0;
-    }
-
-    .price-copy span {
-      display: block;
-    }
-
-    .price-copy small {
-      display: block;
-      margin-top: 2px;
-      font-size: 0.78rem;
-      font-weight: 750;
-      opacity: 0.78;
-    }
-
-    .product.alt .price-item {
-      background: rgba(255, 253, 244, 0.08);
-    }
-
-    .price-amount {
-      white-space: nowrap;
-      color: var(--red);
-      font-size: 1.1rem;
-    }
-
-    .product.alt .price-amount {
-      color: var(--slime);
-    }
-
-    .price-link {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .price-link:hover,
-    .price-link:focus-visible {
-      color: var(--white);
-      background: var(--red);
-      outline: none;
-    }
-
-    .product.alt .price-link:hover,
-    .product.alt .price-link:focus-visible {
-      color: var(--ink);
-      background: var(--slime);
-    }
-
-    .product-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .product-actions .button {
-      min-height: 44px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
-    }
-
-    .partner-callout {
-      display: grid;
-      grid-template-columns: minmax(96px, 140px) minmax(0, 1fr);
-      gap: 16px;
-      align-items: center;
-      margin-top: 24px;
-      padding: 14px;
-      border: 3px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--cream);
-      box-shadow: 5px 5px 0 var(--ink);
-      color: var(--ink);
-    }
-
-    .partner-callout img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border: 3px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-    }
-
-    .partner-callout p {
-      margin-bottom: 10px;
-      font-weight: 800;
-    }
-
-    .partner-callout strong {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 1rem;
-      text-transform: uppercase;
-    }
-
-    .partner-callout .button {
-      min-height: 40px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
-    }
-
-    .stock-note {
-      margin: 18px 0 0;
-      padding: 14px 16px;
-      border-left: 6px solid var(--red);
-      background: rgba(223, 43, 31, 0.08);
-      font-weight: 800;
-    }
-
-    .product.alt .stock-note {
-      border-left-color: var(--slime);
-      background: rgba(120, 212, 35, 0.12);
-    }
-
-    .lifegard .product-grid {
-      align-items: start;
-    }
-
-    .lifegard-media,
-    .fob-media {
-      display: grid;
-      gap: 12px;
-    }
-
-    .lifegard-thumbs,
-    .fob-thumbs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .fob-thumbs {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .lifegard-thumbs a,
-    .fob-thumbs a {
-      overflow: hidden;
-      display: block;
-      border: 3px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: 4px 4px 0 rgba(17, 19, 19, 0.28);
-    }
-
-    .lifegard-thumbs img,
-    .fob-thumbs img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
-    .fob .product-photo img {
-      object-fit: contain;
-      background: var(--cream-2);
-    }
-
-    .fob .price-item {
-      background: rgba(223, 43, 31, 0.1);
-    }
-
-    .fob .stock-note {
-      border-left-color: var(--slime);
-      background: rgba(120, 212, 35, 0.13);
-    }
-
-    .fob .button.ghost {
-      color: var(--ink);
-      border-color: var(--ink);
-      background: var(--cream);
-    }
-
-    .inclusion-alert {
-      margin: 22px 0;
-      padding: 16px 18px;
-      border: 3px solid var(--ink);
-      border-left: 10px solid var(--red);
-      border-radius: var(--radius);
-      background: var(--cream);
-      box-shadow: 5px 5px 0 var(--ink);
-      font-weight: 800;
-    }
-
-    .inclusion-alert strong {
-      display: block;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .variant-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .variant-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 16px;
-      border: 3px solid var(--ink);
-      border-radius: var(--radius);
-      background: rgba(255, 253, 244, 0.76);
-    }
-
-    .variant-card h3 {
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .variant-price {
-      margin-bottom: 12px;
-      color: var(--red-dark);
-      font-size: 1.2rem;
-      font-weight: 950;
-    }
-
-    .variant-card p {
-      font-size: 0.94rem;
-    }
-
-    .variant-card .button {
-      width: 100%;
-      margin-top: auto;
-      box-shadow: 4px 4px 0 var(--ink);
-      text-align: center;
-    }
-
-    .board-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .board-card {
-      overflow: hidden;
-      border: 3px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: 5px 5px 0 var(--ink);
-    }
-
-    .board-card img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: center;
-      background: var(--cream-2);
-    }
-
-    .board-card figcaption {
-      margin: 0;
-      padding: 12px;
-      border-top: 3px solid var(--ink);
-      font-weight: 900;
-    }
-
-    .board-card strong {
-      display: block;
-      text-transform: uppercase;
-    }
-
-    .board-card span {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .feature-list {
-      display: grid;
-      gap: 12px;
-      margin: 26px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .feature-list li {
-      position: relative;
-      padding-left: 30px;
-      font-weight: 750;
-    }
-
-    .feature-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.46em;
-      width: 14px;
-      height: 14px;
-      border: 3px solid currentColor;
-      border-radius: 50%;
-      background: var(--slime);
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 24px;
-    }
-
-    .tag {
-      border: 2px solid currentColor;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .shipping {
-      border-bottom: 4px solid var(--ink);
-      background:
-        linear-gradient(rgba(255, 253, 244, 0.7), rgba(255, 253, 244, 0.7)),
-        repeating-linear-gradient(-12deg, rgba(223, 43, 31, 0.14) 0 5px, transparent 5px 20px),
-        var(--ripstop-fabric);
-    }
-
-    .pricing-disclaimer {
-      padding: 42px 0;
-      border-bottom: 4px solid var(--ink);
-      background:
-        linear-gradient(rgba(207, 179, 123, 0.72), rgba(207, 179, 123, 0.72)),
-        var(--ripstop-fabric);
-    }
-
-    .pricing-card {
-      padding: clamp(20px, 3vw, 28px);
-      border: 4px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: 7px 7px 0 var(--red);
-    }
-
-    .pricing-card p {
-      margin-bottom: 0;
-      font-weight: 850;
-    }
-
-    .disclaimer-section {
-      border-bottom: 4px solid var(--ink);
-      background:
-        linear-gradient(rgba(17, 19, 19, 0.94), rgba(17, 19, 19, 0.94)),
-        repeating-linear-gradient(45deg, rgba(120, 212, 35, 0.22) 0 5px, transparent 5px 18px);
-      color: var(--white);
-    }
-
-    .notice-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 28px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .notice-list li {
-      padding: 16px;
-      border: 3px solid rgba(255, 253, 244, 0.38);
-      border-radius: var(--radius);
-      background: rgba(255, 253, 244, 0.08);
-      font-weight: 760;
-    }
-
-    .notice-list strong {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--slime);
-      text-transform: uppercase;
-    }
-
-    .shipping-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 24px;
-      padding: clamp(22px, 4vw, 34px);
-      border: 4px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: 8px 8px 0 var(--ink);
-    }
-
-    .shipping-price {
-      display: grid;
-      place-items: center;
-      min-width: 148px;
-      min-height: 112px;
-      padding: 14px;
-      border: 4px solid var(--ink);
-      border-radius: var(--radius);
-      color: var(--white);
-      background: var(--red);
-      box-shadow: 5px 5px 0 var(--slime);
-      font-weight: 900;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    .shipping-price strong {
-      display: block;
-      font-size: clamp(2.1rem, 5vw, 3rem);
-      line-height: 1;
-    }
-
-    .shop {
-      background:
-        linear-gradient(rgba(255, 253, 244, 0.74), rgba(255, 253, 244, 0.74)),
-        radial-gradient(circle at 15% 18%, rgba(120, 212, 35, 0.24), transparent 32%),
-        radial-gradient(circle at 84% 8%, rgba(230, 42, 43, 0.14), transparent 28%),
-        var(--ripstop-fabric);
-    }
-
-    .shop-embed {
-      margin-top: 28px;
-      padding: clamp(16px, 3vw, 28px);
-      border: 4px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .gallery {
-      background:
-        linear-gradient(rgba(255, 244, 215, 0.7), rgba(255, 244, 215, 0.7)),
-        repeating-linear-gradient(90deg, transparent 0 46px, rgba(17, 19, 19, 0.08) 46px 49px),
-        var(--ripstop-fabric);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .gallery-subsection + .gallery-subsection {
-      margin-top: 42px;
-    }
-
-    .thanks-note {
-      max-width: 760px;
-      margin: -16px 0 34px;
-      padding: 14px 16px;
-      border-left: 6px solid var(--red);
-      background: rgba(255, 253, 244, 0.72);
-      font-weight: 800;
-    }
-
-    .gallery-subsection h3 {
-      margin-bottom: 10px;
-      font-size: clamp(1.45rem, 3vw, 2.1rem);
-      text-transform: uppercase;
-    }
-
-    .gallery-note {
-      max-width: 900px;
-      margin: 0 0 18px;
-      padding: 12px 14px;
-      border: 3px solid var(--ink);
-      border-left: 8px solid var(--slime);
-      background: rgba(255, 253, 244, 0.82);
-      box-shadow: 4px 4px 0 var(--ink);
-      font-size: 0.95rem;
-      font-weight: 750;
-    }
-
-    .gallery-note a {
-      color: var(--red);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
-    }
-
-    .photo-card {
-      overflow: hidden;
-      border: 3px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: 5px 5px 0 var(--ink);
-    }
-
-    .photo-card a {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .photo-card img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: contain;
-      object-position: center;
-      background: var(--cream-2);
-    }
-
-    .photo-card figcaption {
-      margin: 0;
-      padding: 12px;
-      border-top: 3px solid var(--ink);
-      font-size: 0.88rem;
-      font-weight: 850;
-      word-break: break-word;
-    }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    details {
-      border: 3px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-
-    summary {
-      cursor: pointer;
-      padding: 18px;
-      font-weight: 900;
-      list-style-position: inside;
-    }
-
-    details p {
-      margin: 0;
-      padding: 0 18px 18px;
-    }
-
-    .site-footer {
-      padding: 38px 0;
-      border-top: 4px solid var(--ink);
-      color: var(--white);
-      background: var(--ink);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      gap: 24px;
-      align-items: center;
-    }
-
-    .disclaimer {
-      max-width: 850px;
-      color: rgba(255, 253, 244, 0.78);
-      font-size: 0.95rem;
-    }
-
-    .footer-credit {
-      justify-self: center;
-    }
-
-    .footer-credit img {
-      display: block;
-      width: 82px;
-      height: 82px;
-      border: 2px solid rgba(255, 253, 244, 0.22);
-      border-radius: 8px;
-      object-fit: cover;
-      background: #000;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-
-    .footer-links a {
-      color: var(--slime);
-      font-weight: 850;
-      text-decoration: none;
-    }
-
-    .footer-links a:hover,
-    .footer-links a:focus-visible {
-      text-decoration: underline;
-      outline: none;
-    }
-
-    @media (max-width: 860px) {
-      .nav {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-        padding: 12px 0;
-      }
-
-      .nav-links {
-        justify-content: flex-start;
-      }
-
-      section[id] {
-        scroll-margin-top: 150px;
-      }
-
-      .hero {
-        min-height: auto;
-      }
-
-      .hero-grid,
-      .product-grid,
-      .product.alt .product-grid,
-      .shipping-card,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-grid {
-        align-items: start;
-        padding: 48px 0;
-      }
-
-      .hero-art {
-        justify-self: center;
-        width: min(250px, 72vw);
-      }
-
-      .hero-logo {
-        max-height: none;
-      }
-
-      .gallery-grid,
-      .faq-grid,
-      .notice-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .footer-links {
-        justify-content: flex-start;
-      }
-
-      .footer-credit {
-        justify-self: start;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .section {
-        padding: 58px 0;
-      }
-
-      .brand-mark span {
-        white-space: normal;
-      }
-
-      .nav-links a {
-        padding-left: 0;
-      }
-
-      h1 {
-        font-size: clamp(2.15rem, 9.5vw, 2.55rem);
-      }
-
-      .hero-copy {
-        font-size: 1rem;
-      }
-
-      .button {
-        width: 100%;
-      }
-
-      .price-item {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .gallery-grid,
-      .faq-grid,
-      .notice-list,
-      .board-options,
-      .variant-grid,
-      .fob-thumbs {
-        grid-template-columns: 1fr;
-      }
-
-      .partner-callout {
-        grid-template-columns: 1fr;
-      }
-
-      .lab-panel {
-        min-height: 260px;
-      }
-
-      .shipping-price {
-        width: 100%;
-      }
-    }
-
-    body { background: var(--ripstop-fabric); }
-    h1 { font-size: 2.8rem; line-height: 1.1; }
-    h2 { font-size: 2rem; line-height: 1.15; }
-    .showcase-intro { padding: 36px 0 24px; }
-    .showcase-intro p { max-width: 760px; }
-    .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 32px 0 48px; }
-    .showcase-card { min-width: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 8px; background: var(--white); display: flex; flex-direction: column; scroll-margin-top: 160px; }
-    .showcase-image { display: block; background: #181b1b; }
-    .showcase-image img { width: 100%; height: 340px; object-fit: contain; }
-    .showcase-copy { padding: 24px; display: flex; flex-direction: column; flex: 1; }
-    .showcase-copy h2 { font-size: 1.6rem; }
-    .showcase-copy .eyebrow { color: var(--slime-dark); margin-bottom: 12px; }
-    .showcase-copy .eyebrow::before { display: none; }
-    .showcase-details { font-size: .95rem; }
-    .showcase-copy .button { margin-top: auto; align-self: flex-start; }
-    .belt-options { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
-    #shop { background: white; padding: 24px 0 40px; scroll-margin-top: 160px; }
-    #store-status { text-align: center; }
-    .showcase-notice { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 32px 0; background: var(--ink); color: var(--white); }
-    a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
-    @media(max-width: 860px) {
-      .site-header { position: relative; }
-      #shop, section[id], .showcase-card { scroll-margin-top: 24px; }
-      .showcase-grid { grid-template-columns: 1fr; gap: 20px; }
-      .showcase-copy { padding: 20px; }
-    }
-    @media(max-width: 600px) {
-      h1 { font-size: 2.2rem; }
-    }
-    @media(prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .button { transition: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/seasonal.css?v=5">
+  <script src="assets/seasonal.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
-      <a class="brand-mark" href="#top"><img src="logo.png" alt=""><span>Ghostworks Lab</span></a>
       <div class="nav-links">
         <a href="#shop">Shop</a>
         <a href="#pocket-rgb">RGB Pocket</a>
@@ -1202,7 +33,7 @@
       <h1 id="shop-title">Ghostworks Lab</h1>
       <p class="seasonal-greeting" data-seasonal-greeting>Gear up for your next adventure.</p>
       <p>Fan-made prop electronics and DIY kits, direct from our Salt Lake City workshop.</p>
-      <a class="button primary" href="#shop">Shop direct</a>
+      <a class="button primary" href="#shop">Shop all gear</a>
     </section>
     <div class="wrap showcase-grid">
       <article class="showcase-card" id="pocket-rgb">
@@ -1212,9 +43,12 @@
         <div class="showcase-copy">
           <p class="eyebrow">Fully assembled</p>
           <h2>RGB Pocket Gizmo</h2>
-          <p>A little paranormal color for your pocket. Sixteen individually addressable NeoPixel LEDs, 15 animations, and onboard pattern and color controls bring a Frozen Empire-inspired build to life.</p>
-          <p class="showcase-details">Fully assembled, programmed, and tested only; no DIY option. Includes a custom right-angle USB-C power cable. Requires a compatible regulated 5V power source; some phone power banks shut off at low current. Jacket and pocket are not included.</p>
-          <a class="button primary" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-RGB/p/842159410">View details &amp; price</a>
+          <p>Pick from 15 animations and adjust the colors of 16 RGB LEDs. Includes a right-angle USB-C cable.</p>
+          <details>
+            <summary>Build notes</summary>
+            <p class="showcase-details">Programmed and tested before shipping. Requires a compatible regulated 5V power source; some phone power banks shut off at low current. Jacket and pocket are not included.</p>
+          </details>
+          <a class="button primary" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-RGB/p/842159410">View in shop</a>
         </div>
       </article>
       <article class="showcase-card" id="pocket">
@@ -1223,24 +57,30 @@
         </a>
         <div class="showcase-copy">
           <p class="eyebrow">DIY kit only</p>
-          <h2>Pocket Gizmo DIY Electronics Kit</h2>
-          <p>Build your own blinking field kit with 10 push-button patterns. Choose a black V1 or white V2 board and one color for all 16 LEDs: red, orange, yellow, green, blue, or white.</p>
-          <p class="showcase-details">This kit ships unassembled. Soldering, wiring, and firmware installation as instructed are required. The finished white board pictured is an example. Check the listing for power accessories. Tools, batteries, costume, pocket, and mounting hardware are not included unless explicitly listed.</p>
-          <a class="button primary" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-Kit/p/842156678">View details &amp; price</a>
+          <h2>Pocket Gizmo Kit</h2>
+          <p>Choose a black V1 or white V2 board and one of six LED colors. Cycle through 10 patterns with a button.</p>
+          <details>
+            <summary>Build notes</summary>
+            <p class="showcase-details">This kit ships unassembled. Soldering, wiring, and firmware installation as instructed are required. The finished white board pictured is an example. Check the listing for power accessories. Tools, batteries, costume, pocket, and mounting hardware are not included unless explicitly listed.</p>
+          </details>
+          <a class="button primary" href="#!/Ghostbusters-Frozen-Empire-Inspired-Pocket-Gizmo-Kit/p/842156678">View in shop</a>
         </div>
       </article>
       <article class="showcase-card" id="belt">
-        <a class="showcase-image" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842167811" aria-label="View GBII-Inspired Belt Gizmo">
+        <a class="showcase-image" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo-Fully-Assembled/p/842167811" aria-label="View GBII-Inspired Belt Gizmo">
           <img src="assets/ghostbusters-ii-inspired-belt-gizmo-main.jpeg" alt="GBII-inspired red Belt Gizmo electronics set with daughter board and coiled cable" loading="lazy">
         </a>
         <div class="showcase-copy">
           <p class="eyebrow">DIY or assembled</p>
-          <h2>GBII-Inspired Belt Gizmo</h2>
-          <p>Give your utility belt a proper dose of blinking equipment. Two animated LED banks run 10 paired lighting modes, with a powered daughter board and black coiled cable.</p>
-          <p class="showcase-details">Choose a version below, then select the color of the top seven LEDs. Both include the main board, daughter board, and black coiled cable. DIY ships as components and requires soldering, wiring, programming if needed, and testing; assembled sets are soldered, programmed, and tested, ready for your installation. Belt, holster, costume, and mounting hardware are not included.</p>
+          <h2>GBII Belt Gizmo</h2>
+          <p>Two LED banks, 10 paired patterns and a coiled cable. Choose the color of the top seven LEDs.</p>
+          <details>
+            <summary>Build notes</summary>
+            <p class="showcase-details">Both versions include the main board, daughter board and black coiled cable. The kit requires soldering, wiring, testing and possibly programming. Assembled sets arrive programmed and tested, ready to install. Belt, holster, costume, and mounting hardware are not included.</p>
+          </details>
           <div class="belt-options">
-            <a class="button primary" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842167811">Fully assembled</a>
-            <a class="button primary" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo/p/842172784">DIY kit</a>
+            <a class="button primary" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo-Fully-Assembled/p/842167811">Assembled</a>
+            <a class="button primary" href="#!/Ghostbusters-II-Inspired-Belt-Gizmo-DIY-Kit/p/842172784">DIY kit</a>
           </div>
         </div>
       </article>
@@ -1250,15 +90,19 @@
         </a>
         <div class="showcase-copy">
           <p class="eyebrow">DIY kit only</p>
-          <h2>Lifegard II DIY Electronics Kit</h2>
-          <p>Modern motion-sensing electronics inspired by vintage alarm behavior, with status lights and buzzer output for your next prop or display build.</p>
-          <p class="showcase-details">Unassembled electronics kit only; no fully assembled option. Buyer soldering, assembly, wiring, and testing are required; follow the supplied programming instructions. The completed board pictured is a demonstration. No shell, case, enclosure, or outer body is included. Provide your own shell; fitting and modification may be required. Not original hardware or a certified fire, rescue, or life-safety device.</p>
-          <a class="button primary" href="#!/Ghostbusters-II-Lifegard-II-DIY-Electronics-Kit-no-shell-included/p/842722303">View details &amp; price</a>
+          <h2>Lifegard II Kit</h2>
+          <p>Motion-triggered lights and sound for a vintage-inspired prop. <strong>Electronics only. No shell included.</strong></p>
+          <details>
+            <summary>Build notes</summary>
+            <p class="showcase-details">The photo shows a finished example. You solder, wire and test the board, follow the programming instructions and fit your own enclosure. Modifications may be needed. Not original hardware or certified for fire, rescue or life safety.</p>
+          </details>
+          <a class="button primary" href="#!/Ghostbusters-II-Lifegard-II-DIY-Electronics-Kit-no-shell-included/p/842722303">View in shop</a>
         </div>
       </article>
     </div>
     <section id="shop" aria-label="Ghostworks Lab store">
       <div class="wrap">
+        <h2 class="shop-heading">Shop all gear</h2>
         <div id="my-store-137811008"></div>
         <p id="store-status" role="status"><span>Loading the shop...</span> <a href="https://store137811008.company.site/products">Open the Ghostworks Lab store directly</a></p>
         <noscript>Enable JavaScript to shop, or email <a href="mailto:Charlie@ghostworkslab.com">Charlie@ghostworkslab.com</a> for help.</noscript>
@@ -1269,68 +113,69 @@
     <section class="showcase-notice" aria-labelledby="before-ordering">
       <div class="wrap">
         <h2 id="before-ordering">Before you suit up</h2>
-        <p>These are fan-made prop and hobby electronics, not safety equipment. DIY kits are unfinished and require assembly skills. Check the exact listing for included parts, power requirements, dimensions, and installation needs. Handmade components and appearance may vary.</p>
-        <p>Completed and illuminated examples show what the electronics can look like after assembly and installation; DIY kits do not ship as the finished units pictured. Costumes, belts, holsters, and display accessories are not included unless the product listing explicitly says otherwise. Questions? <a href="mailto:Charlie@ghostworkslab.com">Email the lab</a>.</p>
-        <p>Eligible purchases include our <a href="returns.html#90-day-limited-warranty">90-day limited warranty</a>. See <a href="shipping.html">Shipping &amp; Payment</a> and <a href="returns.html">Returns &amp; Warranty</a> before ordering.</p>
+        <div class="order-notes">
+          <div>
+            <h3>Props and kits</h3>
+            <p>For cosplay and display, not safety use. DIY kits arrive unassembled. Photos show finished examples.</p>
+          </div>
+          <div>
+            <h3>What’s included</h3>
+            <p>Check each listing for parts, power and fit. Finishes may vary. Costumes and accessories are not included unless listed.</p>
+          </div>
+          <div>
+            <h3>Orders and support</h3>
+            <p>Eligible orders include a <a href="returns.html#90-day-limited-warranty">90-day limited warranty</a>. See <a href="shipping.html">shipping</a> and <a href="returns.html">returns</a> or <a href="mailto:Charlie@ghostworkslab.com">email the lab</a>.</p>
+          </div>
+        </div>
       </div>
     </section>
     <section class="section gallery" id="gallery">
       <div class="wrap">
-        <p class="eyebrow">Photo Gallery</p>
         <h2>Gizmos in action.</h2>
-        <p class="section-intro">Installed, powered up, and ready for paranormal fieldwork cosplay.</p>
-        <p class="thanks-note">Special thanks to Steve Witzke for modeling the gizmos for Ghostworks Lab. He stood there looking official while several blinking objects did their best to steal the scene, and we appreciate him for it.</p>
+        <p class="thanks-note">Thanks to Steve Witzke for modeling our gizmos and keeping a straight face while the LEDs tried to steal the show.</p>
         <div class="gallery-subsection">
           <h3>Pocket Gizmo</h3>
-          <p class="gallery-note">Jacket shown: <a href="https://www.magnoliclothiers.com/paranormal-parka-casual-p-1214.html" target="_blank" rel="noopener">Ghostbusters Frozen Empire Parka from Magnoli Clothiers</a>. The Pocket Gizmo shown here is a Ghostworks Lab gizmo; the pocket gizmo showcased directly on the Magnoli Clothiers product page is not a Ghostworks Lab gizmo.</p>
+          <p class="gallery-note">Jacket shown: <a href="https://www.magnoliclothiers.com/paranormal-parka-casual-p-1214.html" target="_blank" rel="noopener">Ghostbusters Frozen Empire Parka from Magnoli Clothiers</a>. The gizmo on Magnoli’s product page is not a Ghostworks Lab model.</p>
           <div class="gallery-grid">
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-in-action-01.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/pocket-gizmo-in-action-01.jpeg" alt="Pocket Gizmo lit up in a red field jacket pocket">
               </a>
-              <figcaption>Pocket Gizmo in action 01</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-in-action-02.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/pocket-gizmo-in-action-02.jpeg" alt="Pocket Gizmo glowing on a red field jacket while worn">
               </a>
-              <figcaption>Pocket Gizmo in action 02</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-in-action-03.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/pocket-gizmo-in-action-03.jpeg" alt="Pocket Gizmo installed in a red jacket pocket with wiring visible">
               </a>
-              <figcaption>Pocket Gizmo in action 03</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-in-action-04.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/pocket-gizmo-in-action-04.jpeg" alt="Close view of the Pocket Gizmo lights active in a red jacket pocket">
               </a>
-              <figcaption>Pocket Gizmo in action 04</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-magnoli-parka-01.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/pocket-gizmo-magnoli-parka-01.jpeg" alt="Ghostworks Lab Pocket Gizmo installed in a red Magnoli Clothiers Frozen Empire inspired parka">
               </a>
-              <figcaption>Pocket Gizmo in Magnoli Clothiers parka 01</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-magnoli-parka-02.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/pocket-gizmo-magnoli-parka-02.jpeg" alt="Close view of a Ghostworks Lab Pocket Gizmo lit inside a Magnoli Clothiers red parka pocket">
               </a>
-              <figcaption>Pocket Gizmo in Magnoli Clothiers parka 02</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-magnoli-parka-03.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/pocket-gizmo-magnoli-parka-03.jpeg" alt="Ghostworks Lab Pocket Gizmo glowing red and white in a red Magnoli Clothiers parka pocket">
               </a>
-              <figcaption>Pocket Gizmo in Magnoli Clothiers parka 03</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/pocket-gizmo-magnoli-parka-04.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/pocket-gizmo-magnoli-parka-04.jpeg" alt="Ghostworks Lab Pocket Gizmo glowing blue and red in a Magnoli Clothiers red parka">
               </a>
-              <figcaption>Pocket Gizmo in Magnoli Clothiers parka 04</figcaption>
             </figure>
           </div>
         </div>
@@ -1341,31 +186,26 @@
               <a href="assets/belt-gizmo-in-use-01.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/belt-gizmo-in-use-01.jpeg" alt="Belt Gizmo gear layout with lights active">
               </a>
-              <figcaption>Belt Gizmo in use 01</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-02.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/belt-gizmo-in-use-02.jpeg" alt="Belt Gizmo mounted with tubes and red electronics visible">
               </a>
-              <figcaption>Belt Gizmo in use 02</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-03.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/belt-gizmo-in-use-03.jpeg" alt="Close view of the Belt Gizmo red light board and green tube">
               </a>
-              <figcaption>Belt Gizmo in use 03</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-04.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/belt-gizmo-in-use-04.jpeg" alt="Belt Gizmo close-up with blue and pink lighting active">
               </a>
-              <figcaption>Belt Gizmo in use 04</figcaption>
             </figure>
             <figure class="photo-card">
               <a href="assets/belt-gizmo-in-use-05.jpeg" target="_blank" rel="noopener">
                 <img loading="lazy" src="assets/belt-gizmo-in-use-05.jpeg" alt="Belt Gizmo worn on a costume with lights active">
               </a>
-              <figcaption>Belt Gizmo in use 05</figcaption>
             </figure>
           </div>
         </div>
@@ -1377,7 +217,7 @@
     <div class="wrap footer-grid">
       <div>
         <strong>Ghostworks Lab</strong>
-        <p class="disclaimer">Disclaimer: Ghostworks Lab items are fan-made custom prop electronics. They are not affiliated with, endorsed by, sponsored by, or licensed by any official franchise entity, studio, rights holder, or trademark owner.</p>
+        <p class="disclaimer">Fan-made prop electronics. Not affiliated with, endorsed by, sponsored by or licensed by any franchise, studio or rights holder.</p>
       </div>
       <div class="footer-credit" aria-label="Harsh Media footer logo">
         <img src="assets/harsh-media-logo.jpg" alt="Harsh Media logo">

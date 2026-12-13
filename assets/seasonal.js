@@ -53,20 +53,20 @@
   }
 
   // Snow with the occasional glowing green fleck of ectoplasm.
-  function startSnow() {
+  function startSnow(masthead) {
     if (snow || reduceMotion.matches) return;
     const canvas = document.createElement('canvas');
     canvas.className = 'holiday-snow';
     canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
+    masthead.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     let w, h, dpr, frame;
     const flakes = [];
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -149,7 +149,7 @@
         }, 400);
       }, 6000);
     }
-    startSnow();
+    if (masthead) startSnow(masthead);
   }
 
   function stopHoliday() {

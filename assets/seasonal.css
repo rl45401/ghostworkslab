@@ -1,12 +1,4 @@
-.site-header .nav {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 0;
-}
-.site-header .brand-mark { justify-content: center; text-decoration: none; }
+.site-header .nav { padding: 6px 0; }
 .site-header .nav-links {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -66,9 +58,7 @@ html[data-season="new-year"] .site-footer { border-top: 6px solid #b68a38; }
   .site-header .nav-links { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; }
 }
 @media (max-width: 600px) {
-  .site-header .brand-mark img { width: 36px; height: 36px; }
-  .site-header .nav { gap: 4px; padding: 8px 0; }
-  .site-header .nav-links a { font-size: .8rem; }
+  .site-header .nav-links a { font-size: .8rem; padding-inline: 0; }
   html[data-season] .seasonal-masthead { padding: 24px; }
   html[data-season] .seasonal-masthead h1 { font-size: 2rem; }
   .seasonal-logo { width: 72px; height: 72px; }
@@ -103,11 +93,10 @@ html[data-season="holiday"] .nav-links a:focus-visible {
 html[data-season="holiday"] .seasonal-masthead {
   position: relative;
   overflow: hidden;
-  padding-top: 64px;
+  padding-block: 54px 42px;
+  isolation: isolate;
   background:
     radial-gradient(ellipse at 50% 120%, rgba(138, 242, 58, 0.28), transparent 60%),
-    radial-gradient(circle at 12% 30%, rgba(200, 38, 29, 0.22), transparent 22rem),
-    radial-gradient(circle at 88% 25%, rgba(241, 209, 145, 0.14), transparent 20rem),
     linear-gradient(180deg, #0e2a20, #183c32 55%, #12301f);
   border-top: 0;
   border-bottom: 8px solid transparent;
@@ -129,7 +118,7 @@ html[data-season="holiday"] .seasonal-masthead::after {
   pointer-events: none;
 }
 html[data-season="holiday"] .seasonal-masthead h1 {
-  text-shadow: 0 0 18px rgba(138, 242, 58, 0.55), 3px 3px 0 var(--berry);
+  text-shadow: 0 2px 4px #0b271e;
 }
 html[data-season="holiday"] .seasonal-logo {
   filter: drop-shadow(0 0 12px rgba(138, 242, 58, 0.6));
@@ -188,22 +177,14 @@ html[data-season="holiday"] .seasonal-greeting.is-swapping { opacity: 0; }
 /* A friendly (non-franchise) ghost who got into the holiday spirit */
 .holiday-ghost {
   position: absolute;
-  top: 58px;
-  right: max(24px, calc((100% - 1120px) / 2));
-  width: 120px;
+  top: calc(50% - 52px);
+  right: 12%;
+  width: 104px;
   pointer-events: none;
-  filter: drop-shadow(0 0 16px rgba(138, 242, 58, 0.55));
+  filter: drop-shadow(0 0 14px rgba(138, 242, 58, 0.4));
   animation: holiday-float 5s ease-in-out infinite;
 }
-.holiday-ghost.is-left {
-  right: auto;
-  left: max(24px, calc((100% - 1120px) / 2));
-  top: 96px;
-  width: 84px;
-  animation-duration: 6.5s;
-  animation-delay: -2s;
-  opacity: .85;
-}
+.holiday-ghost.is-left { right: auto; left: 12%; scale: -1 1; }
 @keyframes holiday-float {
   0%, 100% { transform: translateY(0) rotate(-4deg); }
   50% { transform: translateY(-14px) rotate(4deg); }
@@ -211,50 +192,12 @@ html[data-season="holiday"] .seasonal-greeting.is-swapping { opacity: 0; }
 
 /* Snow layer (drawn by seasonal.js) */
 .holiday-snow {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 15;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
   pointer-events: none;
-}
-
-/* Product cards get wrapped like gifts */
-html[data-season="holiday"] .showcase-card {
-  position: relative;
-  box-shadow: 6px 6px 0 var(--holly);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-html[data-season="holiday"] .showcase-card::before {
-  content: "";
-  order: -1;
-  height: 10px;
-  flex: none;
-  background: repeating-linear-gradient(-45deg, var(--berry) 0 10px, var(--snow) 10px 20px);
-  border-bottom: 3px solid var(--ink);
-}
-html[data-season="holiday"] .showcase-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 6px 9px 0 var(--holly), 0 0 26px rgba(138, 242, 58, 0.35);
-}
-html[data-season="holiday"] .showcase-copy .eyebrow {
-  align-self: flex-start;
-  padding: 3px 10px 3px 8px;
-  border: 2px solid var(--ink);
-  border-radius: 4px 14px 14px 4px;
-  background: var(--tinsel);
-  color: var(--ink);
-}
-html[data-season="holiday"] .showcase-copy .eyebrow::before {
-  display: inline-block;
-  content: "";
-  width: 7px;
-  height: 7px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: var(--snow);
-}
-html[data-season="holiday"] .button.primary:hover,
-html[data-season="holiday"] .button.primary:focus-visible {
-  box-shadow: 5px 5px 0 var(--ink), 0 0 18px rgba(138, 242, 58, 0.75);
 }
 
 /* Notice band gets a lights strand along its top */
@@ -268,16 +211,18 @@ html[data-season="holiday"] .showcase-notice {
 html[data-season="holiday"] .showcase-notice h2 { color: var(--tinsel); }
 
 @media (max-width: 860px) {
-  .holiday-ghost.is-left { display: none; }
-  .holiday-ghost { width: 84px; top: 52px; }
+  .holiday-ghost { width: 74px; right: 8%; top: 66px; margin: 0; }
+  .holiday-ghost.is-left { left: 8%; }
 }
 @media (max-width: 600px) {
-  html[data-season="holiday"] .seasonal-masthead { padding-top: 56px; }
-  .holiday-ghost { width: 62px; top: 50px; right: 12px; }
+  html[data-season="holiday"] .seasonal-masthead { padding-block: 52px 36px; gap: 8px; }
+  .holiday-ghost { width: 54px; }
   .holiday-lights span:nth-child(n+15) { display: none; }
+  html[data-season="holiday"] .seasonal-greeting { min-height: 3.1em; }
+}
+@media (max-width: 360px) {
+  html[data-season] .seasonal-masthead h1 { font-size: 1.65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .holiday-lights span, .holiday-ghost { animation: none; }
-  html[data-season="holiday"] .showcase-card { transition: none; }
-  html[data-season="holiday"] .showcase-card:hover { transform: none; }
 }
