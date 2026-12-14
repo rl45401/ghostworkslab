@@ -1,6 +1,6 @@
 (() => {
   const dialog = document.querySelector('#v2-film');
-  if (!dialog.showModal) return;
+  if (!dialog?.showModal) return;
 
   const link = document.querySelector('#watch-v2');
   const video = dialog.querySelector('video');
