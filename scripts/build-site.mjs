@@ -1,10 +1,97 @@
-import { cp, mkdir } from 'node:fs/promises';
+import { access, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { products, productPage } from './products.mjs';
 
 // Cloudflare Pages: run node scripts/build-site.mjs and publish dist.
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 await mkdir(output, { recursive: true });
-for (const name of ['index.html', 'about.html', 'privacy.html', 'shipping.html',
-  'returns.html', 'policy.css', 'logo.png', 'assets']) {
+for (const name of ['policy.css', 'logo.png', 'assets']) {
   await cp(new URL(name, root), new URL(name, output), { recursive: true });
 }
+
+const origin = 'https://ghostworkslab.com';
+const save = (file, text) => writeFile(new URL(file, output), text);
+const home = await readFile(new URL('index.html', root), 'utf8');
+const pages = new Map([['', home]]);
+for (const slug of ['about', 'privacy', 'shipping', 'returns']) {
+  pages.set(slug, await readFile(new URL(slug + '.html', root), 'utf8'));
+}
+for (const product of products) {
+  await access(new URL('assets/' + product.image, root));
+  if (!home.includes(`href="/${product.slug}"`)) throw new Error('Unlinked: ' + product.slug);
+  pages.set(product.slug, productPage(product, home));
+}
+
+const lab = {
+  '@type': 'OnlineStore', '@id': origin + '/#lab', name: 'Ghostworks Lab',
+  url: origin + '/', logo: origin + '/logo.png',
+  address: { '@type': 'PostalAddress', addressLocality: 'Salt Lake City', addressRegion: 'UT', addressCountry: 'US' },
+  sameAs: ['https://ghostworkslab.etsy.com', 'https://www.facebook.com/profile.php?id=61590886284562'],
+};
+const site = {
+  '@type': 'WebSite', '@id': origin + '/#website', name: lab.name, url: lab.url,
+  publisher: { '@id': lab['@id'] },
+};
+
+for (const [slug, source] of pages) {
+  const url = origin + '/' + slug;
+  const product = products.find(item => item.slug === slug);
+  const image = product ? origin + '/assets/' + product.image : lab.logo;
+  const title = source.match(/<title>([^<]+)<\/title>/)[1];
+  const description = source.match(/name="description" content="([^"]+)"/)[1];
+  const page = {
+    '@type': slug === 'about' ? 'AboutPage' : 'WebPage', url,
+    name: title.replaceAll('&amp;', '&'), description: description.replaceAll('&amp;', '&'),
+    isPartOf: { '@id': site['@id'] },
+  };
+  if (!slug) {
+    page.mainEntity = {
+      '@type': 'ItemList', itemListElement: products.map((item, i) => ({
+        '@type': 'ListItem', position: i + 1, url: origin + '/' + item.slug, name: item.name,
+      })),
+    };
+  } else if (product) {
+    page.mainEntity = {
+      '@type': 'Product', name: product.name, url, image, description: product.description,
+      manufacturer: { '@id': lab['@id'] },
+    };
+    page.breadcrumb = {
+      '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: lab.name, item: lab.url },
+        { '@type': 'ListItem', position: 2, name: product.name, item: url },
+      ],
+    };
+  }
+  const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': [lab, site, page] }).replaceAll('<', '\\u003c');
+  const metadata = `  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ghostworks Lab">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${image}">
+  <meta name="twitter:card" content="${product ? 'summary_large_image' : 'summary'}">
+  <script type="application/ld+json">${schema}</script>`;
+  // Cloudflare Pages redirects .html requests to extensionless paths.
+  const html = source.replace(/  <link rel="canonical"[^>]*>\n/, '')
+    .replaceAll('href="index.html', 'href="/')
+    .replace(/href="(about|privacy|shipping|returns)\.html/g, 'href="/$1')
+    .replace('</head>', () => metadata + '\n</head>');
+  await save((slug || 'index') + '.html', html);
+}
+
+const entries = [...pages.keys()].map(slug => `  <url><loc>${origin}/${slug}</loc></url>`);
+await save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join('\n')}
+</urlset>
+`);
+await save('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+await save('404.html', `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Ghostworks Lab</title><link rel="stylesheet" href="/policy.css"></head>
+<body><main class="policy-shell"><div class="policy-document">
+<p class="eyebrow">Ghostworks Lab · 404</p><h1>Page not found</h1>
+<p>That page has vanished. <a href="/">Return to the workshop</a> or <a href="/#shop">shop all gear</a>.</p>
+</div></main></body></html>`);
