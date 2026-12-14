@@ -1,0 +1,84 @@
+html[data-season] .seasonal-masthead {
+  padding-block: 44px 30px;
+  gap: 4px;
+}
+.seasonal-masthead .seasonal-logo { width: 62px; height: 62px; }
+html[data-season] .seasonal-masthead h1 { font-size: 2rem; }
+#belt-v2 { background: #090d10; color: var(--white); }
+.reveal {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 38% 62%;
+  min-height: 440px;
+}
+.reveal-copy { padding: 36px 0; }
+.launch-label {
+  color: #9df85a;
+  font-size: .86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.reveal h2 { margin: 10px 0 14px; font-size: 3.4rem; }
+.reveal-copy > p:not(.launch-label) { max-width: 41ch; text-wrap: pretty; }
+.launch-actions, .request-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-weight: 700;
+}
+.launch-actions { margin: 24px 0 14px; }
+.launch-actions .button { color: #10220a; background: #9df85a; padding: 13px 22px; }
+.launch-actions .button:hover { background: #c3ff99; }
+.invoice-note { color: #c6d4d0; font-size: .91rem; }
+.launch-photos > a:first-child {
+  position: absolute;
+  inset: 0 0 0 31%;
+  z-index: -1;
+}
+.launch-photos > a:first-child img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  mask-image: linear-gradient(to right, transparent, black 19%, black 94%, transparent);
+}
+.closeup {
+  position: absolute;
+  bottom: 18px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .9rem;
+  font-weight: 700;
+  background: #090d10e6;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid #64736d;
+  border-radius: 6px;
+}
+.closeup img { width: 60px; border-radius: 3px; }
+#v2-preorder { display: none; background: #f5f6fa; }
+#v2-preorder:target { display: block; }
+.request-links { justify-content: center; padding: 18px; font-size: .92rem; }
+#v2-preorder iframe { display: block; width: 100%; height: 1640px; border: 0; }
+@media (max-width: 950px) {
+  .reveal h2 { font-size: 2.5rem; }
+  .reveal { grid-template-columns: 42% 58%; }
+  .launch-photos > a:first-child { left: 38%; }
+}
+@media (max-width: 740px) {
+  html[data-season] .seasonal-masthead h1 { font-size: 1.55rem; }
+  .seasonal-masthead .seasonal-logo { width: 46px; height: 46px; }
+  .reveal { display: flex; flex-direction: column; text-align: center; }
+  .launch-photos { order: -1; position: relative; width: 100%; max-width: 460px; }
+  .launch-photos > a:first-child { position: static; }
+  .launch-photos > a:first-child img { height: auto; }
+  .closeup { bottom: 0; font-size: .8rem; }
+  .closeup img { width: 36px; }
+  .reveal-copy { padding: 18px 0 30px; }
+  .reveal-copy > p { margin-inline: auto; text-wrap: balance; }
+  .launch-actions { justify-content: center; margin-top: 16px; }
+  #v2-preorder iframe { height: 1730px; }
+}

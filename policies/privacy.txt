@@ -1,6 +1,6 @@
 PRIVACY POLICY
 
-Last Updated: December 12, 2026
+Last Updated: December 14, 2026
 
 GhostWorks Lab respects your privacy. This page describes information handled for our website, direct orders, Etsy orders, and customer communications. Etsy's own Privacy Policy separately describes how Etsy handles information on its platform.
 
@@ -26,7 +26,9 @@ If you email us or send messages, photos, or build details, we receive what you 
 
 Payment Information
 
-Direct payments use Ecwid checkout and the selected payment provider, such as Stripe. Etsy handles marketplace payments separately. GhostWorks Lab does not directly store full payment-card numbers, bank account numbers, or complete payment credentials. We may receive order totals, payment status, and transaction information needed for fulfillment and records.
+For V2 Belt Gizmo preorder requests, Jotform collects and stores your name, invoice email, quantity and shipping address for GhostWorks Lab. We use these details to follow up, calculate shipping, prepare your PayPal invoice and fulfill your order. PayPal processes invoice payments separately. Do not enter passwords or payment credentials on the request form.
+
+Regular store payments use Ecwid checkout and the selected payment provider, such as Stripe. Etsy handles marketplace payments separately. GhostWorks Lab does not directly store full payment-card numbers, bank account numbers, or complete payment credentials. We may receive order totals, payment status, and transaction information needed for fulfillment and records.
 
 How We Use Your Information
 
