@@ -29,7 +29,9 @@ html[data-season] .seasonal-masthead h1 { font-size: 2rem; }
   gap: 12px 24px;
   font-weight: 700;
 }
-.launch-actions { margin: 24px 0 14px; }
+.v2-price { margin-top: 16px; color: #c6d4d0; }
+.v2-price strong { color: var(--white); font-size: 1.4rem; margin-right: 4px; }
+.launch-actions { margin: 12px 0 14px; }
 .launch-actions .button { color: #10220a; background: #9df85a; padding: 13px 22px; }
 .launch-actions .button:hover { background: #c3ff99; }
 .invoice-note { color: #c6d4d0; font-size: .91rem; }
