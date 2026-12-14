@@ -11,8 +11,8 @@
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="stylesheet" href="assets/home.css">
   <link rel="stylesheet" href="assets/seasonal.css?v=5">
-  <link rel="stylesheet" href="assets/launch.css?v=2">
-  <script src="assets/unveiling.js" defer></script>
+  <link rel="stylesheet" href="assets/launch.css?v=3">
+  <script src="assets/unveiling.js?v=2" defer></script>
   <script src="assets/seasonal.js?v=4" defer></script>
 </head>
 <body>
@@ -40,34 +40,29 @@
     <section id="belt-v2" aria-labelledby="v2-title">
       <div class="wrap reveal">
         <div class="reveal-copy">
-          <p class="launch-label">New from the lab · Preorders open</p>
-          <h2 id="v2-title">V2 Belt Gizmo</h2>
-          <p>Seven light tubes. A red arrow display. A new addition to your Ghostbusters-inspired belt setup, straight from our Salt Lake City workshop.</p>
+          <p class="launch-label">New from the lab · V2 Belt Gizmo</p>
+          <h2 id="v2-title">Preorders open</h2>
+          <p>Seven light tubes, a red arrow display and your choice of colors and patterns. Meet the V2 Belt Gizmo, straight from our Salt Lake City workshop.</p>
           <div class="launch-actions">
             <a class="button" href="#v2-preorder">Preorder the V2</a>
-            <a href="assets/belt-v2-unveiling.mp4" id="watch-v2">Watch unveiling (0:15)</a>
+            <a href="assets/belt-v2-detail.jpeg" target="_blank" rel="noopener">View close-up</a>
           </div>
           <p class="invoice-note">No payment today. We’ll confirm price, shipping and timing before you pay by PayPal invoice.</p>
         </div>
-        <div class="launch-photos">
-          <a href="assets/belt-v2-main.jpeg" target="_blank" rel="noopener">
-            <img src="assets/belt-v2-main.jpeg" alt="Ghostworks Lab V2 Belt Gizmo with seven translucent tubes and a green companion board" fetchpriority="high">
-          </a>
-          <a class="closeup" href="assets/belt-v2-detail.jpeg" target="_blank" rel="noopener">
-            <img src="assets/belt-v2-detail.jpeg" alt="V2 Belt Gizmo circuit board and carrier detail">
-            View close-up
-          </a>
+        <div id="v2-film">
+          <video controls autoplay muted loop playsinline poster="assets/player/poster.jpg"
+            src="assets/belt-v2-unveiling.mp4?v=2" width="1280" height="720"
+            aria-label="V2 Belt Gizmo unveiling with seven illuminated tubes and a red arrow display. Instrumental music.">
+            <a href="assets/belt-v2-unveiling.mp4?v=2">Watch the V2 unveiling</a>
+          </video>
+          <div class="film-controls" hidden>
+            <button type="button" id="film-music">Play music</button>
+            <button type="button" id="film-play" aria-label="Pause" title="Pause"></button>
+            <button type="button" id="film-expand" aria-label="Full screen" title="Full screen"></button>
+          </div>
         </div>
       </div>
     </section>
-    <dialog id="v2-film" aria-labelledby="film-title">
-      <form method="dialog">
-        <strong id="film-title">V2 Belt Gizmo unveiling</strong>
-        <button autofocus>Close</button>
-      </form>
-      <video controls playsinline preload="none" src="assets/belt-v2-unveiling.mp4"
-        aria-label="Ghostworks Lab unveils the V2 Belt Gizmo with seven glowing tubes, a red arrow display and color and pattern controls. Preorders open. Spooky instrumental music."></video>
-    </dialog>
     <section id="v2-preorder" aria-label="V2 Belt Gizmo preorder request" tabindex="-1">
       <div class="request-links">
         <a href="https://form.jotform.com/263476412312048" target="_blank" rel="noopener">Open form in a new tab</a>

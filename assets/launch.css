@@ -13,14 +13,14 @@ html[data-season] .seasonal-masthead h1 { font-size: 2rem; }
   grid-template-columns: 38% 62%;
   min-height: 440px;
 }
-.reveal-copy { padding: 36px 0; }
+.reveal-copy { padding: 36px 24px 36px 0; }
 .launch-label {
   color: #9df85a;
   font-size: .86rem;
   font-weight: 800;
   text-transform: uppercase;
 }
-.reveal h2 { margin: 10px 0 14px; font-size: 3.4rem; }
+.reveal h2 { margin: 10px 0 14px; font-size: 2.8rem; }
 .reveal-copy > p:not(.launch-label) { max-width: 41ch; text-wrap: pretty; }
 .launch-actions, .request-links {
   display: flex;
@@ -32,70 +32,61 @@ html[data-season] .seasonal-masthead h1 { font-size: 2rem; }
 .launch-actions { margin: 24px 0 14px; }
 .launch-actions .button { color: #10220a; background: #9df85a; padding: 13px 22px; }
 .launch-actions .button:hover { background: #c3ff99; }
-#watch-v2::before {
-  content: "";
-  display: inline-block;
-  border-block: 6px solid transparent;
-  border-left: 10px solid #9df85a;
-  margin-right: 8px;
-}
+.invoice-note { color: #c6d4d0; font-size: .91rem; }
 #v2-film {
-  width: min(96%, 1080px);
-  padding: 0;
-  border: none;
-  border-radius: 8px;
-  background: #090d10;
-  color: var(--white);
-}
-#v2-film::backdrop { background: #02080bee; }
-#v2-film form {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 16px;
-}
-#v2-film button {
-  min-height: 44px;
-  font: inherit;
-  background: none;
-  color: #9df85a;
-  border: none;
-  cursor: pointer;
+  position: relative;
+  width: 100%;
+  background: #050c0d;
 }
 #v2-film video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 76dvh;
+  height: auto;
+  cursor: pointer;
 }
-body:has(#v2-film[open]) { overflow: hidden; }
-.invoice-note { color: #c6d4d0; font-size: .91rem; }
-.launch-photos > a:first-child {
+.film-controls:not([hidden]) {
   position: absolute;
-  inset: 0 0 0 31%;
-  z-index: -1;
-}
-.launch-photos > a:first-child img {
-  height: 100%;
-  width: 100%;
-  object-fit: contain;
-  mask-image: linear-gradient(to right, transparent, black 19%, black 94%, transparent);
-}
-.closeup {
-  position: absolute;
-  bottom: 18px;
-  right: 0;
+  left: 6%;
+  bottom: 6%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: .9rem;
-  font-weight: 700;
-  background: #090d10e6;
-  padding: 5px 12px 5px 5px;
-  border: 1px solid #64736d;
-  border-radius: 6px;
+  gap: 6px;
 }
-.closeup img { width: 60px; border-radius: 3px; }
+.film-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #446054;
+  border-radius: 6px;
+  background: #10201b;
+  font: 650 .86rem system-ui, sans-serif;
+  color: var(--white);
+  cursor: pointer;
+}
+.film-controls button[hidden] { display: none; }
+.film-controls button:hover { background: #234735; }
+.film-controls button::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  background: #9df85a;
+  mask: var(--symbol) center / contain no-repeat;
+}
+#film-music { padding-inline: 12px; --symbol: url(player/volume-x.svg); }
+#film-music.audible { --symbol: url(player/volume-2.svg); }
+#film-play { --symbol: url(player/pause.svg); }
+#film-play.paused { --symbol: url(player/play.svg); }
+#film-expand { --symbol: url(player/maximize.svg); }
+#v2-film:fullscreen { display: grid; place-items: center; }
+#v2-film:fullscreen video { max-height: 100%; }
+@media (max-width: 850px) {
+  .film-controls:not([hidden]) { left: 3%; bottom: 3%; gap: 2px; }
+  .film-controls button { border: none; background: transparent; }
+  #film-music { padding: 0; font-size: 0; gap: 0; }
+}
 #v2-preorder { display: none; background: #f5f6fa; }
 #v2-preorder:target { display: block; }
 .request-links { justify-content: center; padding: 18px; font-size: .92rem; }
@@ -103,17 +94,12 @@ body:has(#v2-film[open]) { overflow: hidden; }
 @media (max-width: 950px) {
   .reveal h2 { font-size: 2.5rem; }
   .reveal { grid-template-columns: 42% 58%; }
-  .launch-photos > a:first-child { left: 38%; }
 }
 @media (max-width: 740px) {
   html[data-season] .seasonal-masthead h1 { font-size: 1.55rem; }
   .seasonal-masthead .seasonal-logo { width: 46px; height: 46px; }
   .reveal { display: flex; flex-direction: column; text-align: center; }
-  .launch-photos { order: -1; position: relative; width: 100%; max-width: 460px; }
-  .launch-photos > a:first-child { position: static; }
-  .launch-photos > a:first-child img { height: auto; }
-  .closeup { bottom: 0; font-size: .8rem; }
-  .closeup img { width: 36px; }
+  #v2-film { order: -1; }
   .reveal-copy { padding: 18px 0 30px; }
   .reveal-copy > p { margin-inline: auto; text-wrap: balance; }
   .launch-actions { justify-content: center; margin-top: 16px; gap: 14px; font-size: .93rem; }
