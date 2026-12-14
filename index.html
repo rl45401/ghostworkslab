@@ -11,7 +11,8 @@
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="stylesheet" href="assets/home.css">
   <link rel="stylesheet" href="assets/seasonal.css?v=5">
-  <link rel="stylesheet" href="assets/launch.css">
+  <link rel="stylesheet" href="assets/launch.css?v=2">
+  <script src="assets/teaser.js" defer></script>
   <script src="assets/seasonal.js?v=4" defer></script>
 </head>
 <body>
@@ -44,7 +45,7 @@
           <p>Seven light tubes. A red arrow display. A new addition to your Ghostbusters-inspired belt setup, straight from our Salt Lake City workshop.</p>
           <div class="launch-actions">
             <a class="button" href="#v2-preorder">Preorder the V2</a>
-            <a href="#shop">Shop all gear</a>
+            <a href="assets/belt-v2-teaser.mp4" id="watch-v2">Watch teaser (0:12)</a>
           </div>
           <p class="invoice-note">No payment today. We’ll confirm price, shipping and timing before you pay by PayPal invoice.</p>
         </div>
@@ -59,6 +60,14 @@
         </div>
       </div>
     </section>
+    <dialog id="v2-film" aria-labelledby="film-title">
+      <form method="dialog">
+        <strong id="film-title">V2 Belt Gizmo</strong>
+        <button autofocus>Close</button>
+      </form>
+      <video controls playsinline preload="none" src="assets/belt-v2-teaser.mp4"
+        aria-label="Color-changing lights, red arrow display and glowing blue tubes on the V2 motherboard. Preorders open. Instrumental music only."></video>
+    </dialog>
     <section id="v2-preorder" aria-label="V2 Belt Gizmo preorder request" tabindex="-1">
       <div class="request-links">
         <a href="https://form.jotform.com/263476412312048" target="_blank" rel="noopener">Open form in a new tab</a>
