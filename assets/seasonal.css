@@ -1,9 +1,9 @@
 .site-header .nav { padding: 6px 0; }
 .site-header .nav-links {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   width: 100%;
-  max-width: 960px;
+  max-width: 1080px;
   gap: 4px;
 }
 .site-header .nav-links a {
@@ -54,8 +54,8 @@ html[data-season="new-year"] .seasonal-masthead {
 }
 html[data-season="new-year"] .site-header { border-bottom-color: #b68a38; }
 html[data-season="new-year"] .site-footer { border-top: 6px solid #b68a38; }
-@media (max-width: 860px) {
-  .site-header .nav-links { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; }
+@media (max-width: 960px) {
+  .site-header .nav-links { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; }
 }
 @media (max-width: 600px) {
   .site-header .nav-links a { font-size: .8rem; padding-inline: 0; }

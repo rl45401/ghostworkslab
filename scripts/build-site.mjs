@@ -13,7 +13,7 @@ const origin = 'https://ghostworkslab.com';
 const save = (file, text) => writeFile(new URL(file, output), text);
 const home = await readFile(new URL('index.html', root), 'utf8');
 const pages = new Map([['', home]]);
-for (const slug of ['about', 'privacy', 'shipping', 'returns']) {
+for (const slug of ['about', 'privacy', 'shipping', 'returns', 'support']) {
   pages.set(slug, await readFile(new URL(slug + '.html', root), 'utf8'));
 }
 for (const product of products) {
