@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { products, productPage } from './products.mjs';
 
@@ -18,13 +19,18 @@ for (const item of ['index.html', 'logo.png', 'version.json', 'manifest.json', '
   const path = support + 'updater/' + item;
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
 }
-// Existing download links should open the latest manual too.
-for (const path of [manual, 'assets/manuals/belt-gizmo-v2.pdf']) {
+// Give each PDF revision a fresh URL, even if the firmware version hasn't changed.
+const digest = createHash('sha256').update(await readFile(new URL(manual, root))).digest('hex').slice(0, 12);
+const revision = manual.replace('.pdf', `-${digest}.pdf`);
+for (const path of [revision, manual, 'assets/manuals/belt-gizmo-v2.pdf']) {
   await cp(new URL(manual, root), new URL(path, output));
 }
 
 const origin = 'https://ghostworkslab.com';
 const save = (file, text) => writeFile(new URL(file, output), text);
+await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf'].map(path =>
+  `/${path}\n  Cache-Control: no-cache, must-revalidate\n`
+).join('\n'));
 const home = await readFile(new URL('index.html', root), 'utf8');
 const pages = new Map([['', home]]);
 for (const slug of ['about', 'privacy', 'shipping', 'returns', 'support']) {
@@ -88,6 +94,7 @@ for (const [slug, source] of pages) {
   <script type="application/ld+json">${schema}</script>`;
   // Cloudflare Pages redirects .html requests to extensionless paths.
   const html = source.replace(/  <link rel="canonical"[^>]*>\n/, '')
+    .replaceAll(`href="/${manual}"`, `href="/${revision}"`)
     .replaceAll('href="index.html', 'href="/')
     .replace(/href="(about|privacy|shipping|returns)\.html/g, 'href="/$1')
     .replace('</head>', () => metadata + '\n</head>');
