@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { products, productPage } from './products.mjs';
+import { products, productPage, listingFor } from './products.mjs';
 
 // Cloudflare Pages: run node scripts/build-site.mjs and publish dist.
 const root = new URL('../', import.meta.url);
@@ -36,10 +36,13 @@ const pages = new Map([['', home]]);
 for (const slug of ['about', 'privacy', 'shipping', 'returns', 'support']) {
   pages.set(slug, await readFile(new URL(slug + '.html', root), 'utf8'));
 }
+const listings = new Map();
 for (const product of products) {
   await access(new URL('assets/' + product.image, root));
   if (!home.includes(`href="/${product.slug}"`)) throw new Error('Unlinked: ' + product.slug);
-  pages.set(product.slug, productPage(product, home));
+  const listing = await listingFor(product, home);
+  listings.set(product.slug, listing);
+  pages.set(product.slug, productPage(product, listing));
 }
 
 const lab = {
@@ -71,10 +74,18 @@ for (const [slug, source] of pages) {
       })),
     };
   } else if (product) {
-    page.mainEntity = {
-      '@type': 'Product', name: product.name, url, image, description: product.description,
-      manufacturer: { '@id': lab['@id'] },
-    };
+    const { href, price, stock } = listings.get(slug);
+    if (price) {
+      page.mainEntity = {
+        '@type': 'Product', name: product.name, url, image, description: product.description,
+        manufacturer: { '@id': lab['@id'] },
+        offers: {
+          '@type': 'Offer', url: origin + href, price, priceCurrency: 'USD',
+          availability: stock ? 'https://schema.org/' + stock : undefined,
+          seller: { '@id': lab['@id'] },
+        },
+      };
+    }
     page.breadcrumb = {
       '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: lab.name, item: lab.url },

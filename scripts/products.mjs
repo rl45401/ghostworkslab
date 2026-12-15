@@ -45,11 +45,45 @@ export const products = [
   },
 ];
 
-export function productPage(product, home) {
-  const { name, format, image, description, question, answer, related, id } = product;
-  const listing = [...home.matchAll(/href="(#!\/[^"]+\/p\/(\d+))"/g)]
-    .find(match => match[2] === id)?.[1];
-  if (!listing) throw new Error('Missing Ecwid link for ' + name);
+const stockLabels = {
+  InStock: 'In stock', OutOfStock: 'Out of stock', PreOrder: 'Preorder',
+  BackOrder: 'Backorder', LimitedAvailability: 'Limited availability',
+  Discontinued: 'Discontinued', SoldOut: 'Sold out',
+};
+
+export async function listingFor(product, home) {
+  const link = [...home.matchAll(/href="(#!\/([^"]+)\/p\/(\d+))"/g)]
+    .find(match => match[3] === product.id);
+  if (!link) throw new Error('Missing Ecwid link for ' + product.name);
+  const href = '/' + link[1];
+
+  // Ecwid publishes its own Offer on the public store page. Read it at build
+  // time so the HTML and Google markup agree without running storefront JS.
+  const url = 'https://store137811008.company.site/products/' + link[2].toLowerCase();
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error('Ecwid HTTP ' + response.status);
+    const html = await response.text();
+    const data = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>(.*?)<\/script>/gis)]
+      .map(match => JSON.parse(match[1]))
+      .find(item => item['@type'] === 'Product');
+    const offer = data?.offers;
+    if (!html.includes('/products/' + product.id + '/') || offer?.['@type'] !== 'Offer' ||
+        offer.priceCurrency !== 'USD' || !/^\d+(\.\d{1,2})?$/.test(offer.price)) {
+      throw new Error('Unverified product or USD price');
+    }
+    const stock = offer.availability?.split('/').pop();
+    return { href, price: Number(offer.price).toFixed(2), stock: Object.hasOwn(stockLabels, stock) ? stock : null };
+  } catch (error) {
+    // Keep the shop accessible during an Ecwid outage without fabricating an offer.
+    console.warn('No verified offer for ' + product.slug + ': ' + error.message);
+    return { href };
+  }
+}
+
+export function productPage(product, listing) {
+  const { name, format, image, description, question, answer, related } = product;
+  const { href, price, stock } = listing;
   const other = products.find(item => item.slug === related);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -76,7 +110,8 @@ export function productPage(product, home) {
       <div class="product-details">
         <img src="/assets/${image}" alt="${name} (finished example)">
         <div>
-          <a class="back-link" href="/${listing}">View price and order</a>
+          ${price ? `<p><strong>$${price} USD</strong>${stock ? ' · ' + stockLabels[stock] : ''}</p>` : ''}
+          <a class="back-link" href="${href}">${price ? 'View in shop' : 'View price and order'}</a>
           <h2>${question}</h2>
           <p>${answer}</p>
           ${other ? `<p>Compare: <a href="/${other.slug}">${other.name} (${other.format})</a></p>` : ''}
