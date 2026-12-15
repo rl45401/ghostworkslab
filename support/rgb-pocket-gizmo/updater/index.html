@@ -29,7 +29,7 @@
     <section class="card" aria-labelledby="latest-title">
       <h2 id="latest-title">Latest firmware</h2>
       <div class="ver"><b id="ver">—</b><small id="date"></small></div>
-      <p>New in 2.0.0: the <b>Frozen Empire Ring</b> pattern (pattern 21), smoother buttons, and fixes for patterns that could glitch after long wear. Your saved pattern and color are kept when you update.</p>
+      <p>New in 2.1.0: the movie’s <b>Frozen Empire Ring</b> is now pattern 1, the pattern a new gizmo starts on, and it follows the COLOR button (white by default). Single Dot Chase is retired. Your saved pattern and color are kept when you update.</p>
       <div class="check">
         <button class="btn quiet" id="check-btn" disabled>Check my gizmo’s version</button>
         <span id="installed" role="status"></span>
@@ -54,7 +54,7 @@
         <li>Choose the gizmo from the list. It’s usually called <code>FT232R USB UART</code>, <code>USB Serial</code> or <code>USB2.0-Serial</code> (<code>CH340</code>), or <code>cu.usbserial…</code> on a Mac. Click <b>Connect</b>.</li>
         <li>The update starts on its own and takes about 10 seconds. The gizmo’s lights go out while it updates. <b>Don’t unplug the gizmo or close this tab</b> until it says it’s done.</li>
       </ol>
-      <p class="note">When it finishes, the gizmo restarts and plays its startup sweep. Unplug it from the computer and plug it back into your power bank. Press PATTERN until you reach the all-white ring with one dark light circling: that’s the new pattern 21.</p>
+      <p class="note">When it finishes, the gizmo restarts and plays its startup sweep. Unplug it from the computer and plug it back into your power bank. To see the Frozen Empire Ring, press PATTERN (SW2) until the whole ring lights up with one dark light circling. It’s pattern 1.</p>
     </section>
 
     <section class="card" aria-labelledby="terms-title">
@@ -99,8 +99,8 @@
         <p>The updater talks to the gizmo during the first second after it restarts. Unplug the gizmo, plug it back in, wait for the startup sweep to finish, and click <b>Install firmware</b> again. Make sure the gizmo is unplugged from the power bank. If it still fails, try a different cable or USB port.</p></details>
       <details><summary>It stopped partway through</summary>
         <p>Don’t panic. The part of the controller that receives updates can’t be overwritten from this page, so an interrupted update can simply be run again. Unplug the gizmo, plug it back in, reload this page and start over. The lights may stay dark until the update completes.</p></details>
-      <details><summary>The new pattern isn’t there</summary>
-        <p>Click <b>Check my gizmo’s version</b> above. If it doesn’t say 2.0.0, run the update again. The Frozen Empire Ring is the last pattern (21), after Ecto Storm. It’s always white, so the COLOR button doesn’t change it.</p></details>
+      <details><summary>The Frozen Empire Ring isn’t there or won’t change color</summary>
+        <p>Click <b>Check my gizmo’s version</b> above. If it doesn’t say 2.1.0, run the update again. The Frozen Empire Ring is pattern 1, right after Ecto Storm. Press COLOR (SW1) to change its color. Before 2.1.0 it was always white.</p></details>
     </section>
 
     <p class="updater-footer-note">Runs in your browser with Web Serial; nothing is installed on your computer. Fan-made prop electronics, not affiliated with Sony Pictures.</p>

@@ -3,7 +3,7 @@ export const products = [
     slug: 'rgb-pocket-gizmo', id: '842159410',
     name: 'RGB Pocket Gizmo', format: 'Fully assembled',
     image: 'rgb-pocket-gizmo-main.jpeg',
-    description: 'This Frozen Empire-inspired Pocket Gizmo comes programmed and tested. Change the colors of 16 RGB LEDs and choose from 15 animations.',
+    description: 'This Frozen Empire-inspired Pocket Gizmo comes programmed and tested. Change the colors of 16 RGB LEDs and choose from 20 animations, starting with the movie’s Frozen Empire ring.',
     question: 'How do I power the RGB Pocket Gizmo?',
     answer: 'Use the included right-angle USB-C cable with a regulated 5V supply. Some phone power banks switch off at low current. You supply the jacket and pocket.',
     related: 'pocket-gizmo-kit',

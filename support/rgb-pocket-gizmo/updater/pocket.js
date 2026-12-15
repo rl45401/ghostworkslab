@@ -112,7 +112,7 @@ export async function check(port, release) {
       await sleep(100);
       found = io.text().match(/GWL RGB Pocket Gizmo v(\d+\.\d+\.\d+)/);
     }
-    if (!found) return 'Older firmware (before 2.0.0). The update adds the new pattern.';
+    if (!found) return 'Older firmware (before 2.0.0). The update adds the Frozen Empire Ring.';
     if (found[1] === release.version) return `v${found[1]} installed. You're up to date.`;
     return `v${found[1]} installed. Version v${release.version} is available.`;
   } finally {

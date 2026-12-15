@@ -23,7 +23,7 @@ The page must be served over **https://** (or localhost) for Web Serial.
 3. Copy it to `firmware/<version>/RGBPocketGizmo-<version>.hex`.
 4. Update `version.json`: `version`, `released`, `file`, `bytes` (program size Arduino reports), and `sha256` (`shasum -a 256 <file>`).
 5. Update the "New in…" line in `index.html` and the "New in firmware" section of `/support.html`. The version and date on both pages come from `version.json`.
-6. Keep new patterns at the **end** of the pattern table, so saved pattern numbers keep their meaning.
+6. Keep new patterns at the **end** of the pattern table, so saved pattern numbers keep their meaning. If the order has to change (2.1.0 moved the Frozen Empire Ring to pattern 1), bump `EEPROM_MAGIC_VALUE` and translate old numbers in `loadSavedSettings()`, as 2.1.0 does with `fromOldOrder()`.
 
 Only the release named in `version.json` is served. A Cloudflare Pages function (`functions/support/rgb-pocket-gizmo/updater/firmware/[[file]].js`) returns 404 for anything else.
 
