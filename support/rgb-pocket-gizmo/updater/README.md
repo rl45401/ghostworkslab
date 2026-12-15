@@ -5,7 +5,9 @@ A self-contained page in the Support section. Visitors plug in their Pocket Gizm
 The Pocket Gizmo runs on an Arduino Nano (ATmega328P), not an ESP32, so this updater doesn't use ESP Web Tools. `stk500.js` talks to the Nano's own serial bootloader (the STK500 v1 protocol used by Arduino IDE) over Web Serial:
 
 1. Downloads the HEX named in `version.json` and checks its SHA-256.
-2. Restarts the Nano with DTR/RTS and syncs with the bootloader, first at 115200 baud (Optiboot, "new bootloader"), then at 57600 (older Nanos).
+2. Restarts the Nano with DTR/RTS and syncs with the bootloader: first at 115200 baud (Optiboot, "new bootloader"), then 58824, then 57600 (older Nanos).
+   The older bootloader is nominally 57600 but its 16 MHz clock makes it really 58824. On the Ghostworks test gizmo (FTDI FT232R, older bootloader) 57600 sometimes lost up to 5 bytes per 128-byte reply, while 58824 never lost any.
+   If a reply still comes back short or garbled, the updater re-syncs and repeats that step (up to 8 tries), and the read-back check halves its read size (down to 16 bytes) for the rest of the check. Rewriting or re-reading a page is harmless, and the final read-back still catches anything wrong.
 3. Checks the chip signature is an ATmega328P/328.
 4. Writes every 128-byte flash page, reads every page back to verify, and leaves programming mode so the gizmo restarts.
 

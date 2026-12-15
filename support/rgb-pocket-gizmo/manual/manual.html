@@ -328,7 +328,7 @@
     <li><b>Plug the USB-C cable</b> into the controller on the back of the gizmo and into your computer.</li>
     <li>Open the <b>RGB Pocket Gizmo Firmware Updater</b> from the Support section of the Ghostworks Lab website, in Chrome or Edge.</li>
     <li><b>Read the terms</b>, tick the box to accept them, and click <b>INSTALL FIRMWARE</b>.</li>
-    <li>A window lists the connected devices. Pick the gizmo. It usually shows as <b>USB Serial</b>, <b>USB2.0-Serial</b> or <b>CH340</b> (or <b>cu.usbserial…</b> on a Mac). Click <b>Connect</b>.</li>
+    <li>A window lists the connected devices. Pick the gizmo. It usually shows as <b>FT232R USB UART</b>, <b>USB Serial</b>, <b>USB2.0-Serial</b> or <b>CH340</b> (or <b>cu.usbserial…</b> on a Mac). Click <b>Connect</b>.</li>
     <li>The update starts on its own. The lights go out while it writes and checks the new firmware, which takes about 10 seconds. <b>Don't unplug the gizmo or close the tab</b> until it says the update is complete.</li>
     <li>The gizmo restarts and plays its startup sweep. Unplug it and plug it back into your power bank.</li>
   </ol>
@@ -374,7 +374,7 @@
     <tr><td><b>COLOR doesn't change the pattern</b></td><td>Patterns 11 and 16–21 use their own colors. Switch to another pattern to use yours.</td></tr>
     <tr><td><b>Doesn't remember my setting</b></td><td>The gizmo saves about two seconds after your last button press. Wait a moment before unplugging.</td></tr>
     <tr><td><b>No Frozen Empire Ring</b></td><td>Your gizmo has older firmware. Update it from the website (section 07).</td></tr>
-    <tr><td><b>Updater can't find the gizmo</b></td><td>Use a data cable, plug straight into the computer, and close Arduino IDE and other serial apps. Older computers may need the CH340 USB driver.</td></tr>
+    <tr><td><b>Updater can't find the gizmo</b></td><td>Use a data cable, plug straight into the computer, and close Arduino IDE and other serial apps. Older computers may need the FTDI or CH340 USB driver.</td></tr>
     <tr><td><b>"Failed to open serial port"</b></td><td>Another program or tab is using the gizmo. Close it, unplug and replug the gizmo, reload the page.</td></tr>
     <tr><td><b>"The gizmo didn't answer"</b></td><td>Unplug and replug the gizmo, wait for the startup sweep, and click INSTALL FIRMWARE again.</td></tr>
   </table>

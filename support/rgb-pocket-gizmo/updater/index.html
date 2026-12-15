@@ -92,7 +92,7 @@
     <ol>
       <li>Plug the USB-C cable into the <b>controller on the back of the gizmo</b> and into your computer.</li>
       <li>Read and accept the terms below, then click <b>INSTALL FIRMWARE</b>.</li>
-      <li>Choose the gizmo from the list. It's usually called <code>USB Serial</code>, <code>USB2.0-Serial</code> or <code>CH340</code>, or <code>cu.usbserial…</code> on a Mac. Click <b>Connect</b>.</li>
+      <li>Choose the gizmo from the list. It's usually called <code>FT232R USB UART</code>, <code>USB Serial</code> or <code>USB2.0-Serial</code> (<code>CH340</code>), or <code>cu.usbserial…</code> on a Mac. Click <b>Connect</b>.</li>
       <li>The update starts on its own and takes about 10 seconds. The gizmo's lights go out while it updates. <b>Don't unplug the gizmo or close this tab</b> until it says it's done.</li>
     </ol>
     <p class="note">When it finishes, the gizmo restarts and plays its startup sweep. Unplug it from the computer and plug it back into your power bank. Press PATTERN until you reach the all-white ring with one dark light circling: that's the new pattern 21.</p>
@@ -134,7 +134,7 @@
         <li>Try a different USB-C cable. Charge-only cables are the most common cause.</li>
         <li>Plug straight into the computer, not through a hub, and try another USB port.</li>
         <li>Close Arduino IDE, any serial monitor, and other browser tabs that might be connected to the gizmo.</li>
-        <li>Most Pocket Gizmo controllers use a <b>CH340</b> USB chip. Current Mac, Windows 10/11 and Chromebook versions include its driver. On older systems, run your system updates, or install the CH340 driver from the chip maker, WCH, then try again.</li>
+        <li>Pocket Gizmo controllers use an <b>FTDI</b> (FT232R) or <b>CH340</b> USB chip. Current Mac, Windows 10/11 and Chromebook versions include drivers for both. On older systems, run your system updates, or install the driver from the chip maker (FTDI or WCH), then try again.</li>
       </ul></details>
     <details><summary>"The gizmo didn't answer"</summary>
       <p>The updater talks to the gizmo during the first second after it restarts. Unplug the gizmo, plug it back in, wait for the startup sweep to finish, and click INSTALL FIRMWARE again. Make sure the gizmo is unplugged from the power bank. If it still fails, try a different cable or USB port.</p></details>
@@ -151,7 +151,10 @@
 
   const $ = id => document.getElementById(id);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const BAUDS = [115200, 57600]; // newer Optiboot bootloader, then the older Nano bootloader
+  // Newer Optiboot bootloader first. The older Nano bootloader is nominally
+  // 57600 but really runs at 58824 (16 MHz clock), and some USB chips drop
+  // bytes unless they match it exactly, so try its true speed first.
+  const BAUDS = [115200, 58824, 57600];
 
   // Web Serial wrapped in the small read/write interface the updater core expects.
   class SerialIO {

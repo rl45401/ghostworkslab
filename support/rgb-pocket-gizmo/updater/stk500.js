@@ -60,6 +60,30 @@ export class Stk500 {
   constructor(io, { log = () => {} } = {}) {
     this.io = io;
     this.log = log;
+    this.retries = 0;
+    this.readSize = NANO.pageSize; // shrinks if long replies keep losing bytes
+  }
+
+  // Older Nano bootloaders, or a marginal USB link, can lose the odd byte of
+  // a reply. Writing or reading a page again is harmless, so on a short or
+  // garbled reply: drop what's left, re-sync with the bootloader, try again.
+  async retry(step, attempts = 8, onRetry = () => {}) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await step();
+      } catch (error) {
+        if (attempt >= attempts) {
+          if (error instanceof UpdaterError) throw error;
+          throw new UpdaterError('The connection to the gizmo kept dropping out.',
+            'Unplug it, plug it straight into the computer (not a hub) with another USB cable if you have one, reload the page and try again.');
+        }
+        this.retries++;
+        this.log(`Retrying after: ${error.message}`);
+        onRetry(error);
+        await this.io.drain();
+        if (!await this.sync(1500)) throw error;
+      }
+    }
   }
 
   async command(bytes, replyLength = 0, timeout = 1000) {
@@ -90,7 +114,7 @@ export class Stk500 {
   }
 
   async signature() {
-    const sig = await this.command([STK.READ_SIGN], 3);
+    const sig = await this.retry(() => this.command([STK.READ_SIGN], 3));
     return [...sig].map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
@@ -101,27 +125,40 @@ export class Stk500 {
 
   async write(image, { pageSize = NANO.pageSize, onProgress = () => {} } = {}) {
     const pages = Math.ceil(image.length / pageSize);
-    await this.command([STK.ENTER_PROGMODE]);
+    await this.retry(() => this.command([STK.ENTER_PROGMODE]));
     for (let p = 0; p < pages; p++) {
       const page = new Uint8Array(pageSize).fill(0xff);
       page.set(image.subarray(p * pageSize, (p + 1) * pageSize));
-      await this.loadAddress(p * pageSize);
-      await this.command([STK.PROG_PAGE, 0, pageSize, 0x46, ...page], 0, 2000);
+      await this.retry(async () => {
+        await this.loadAddress(p * pageSize);
+        await this.command([STK.PROG_PAGE, 0, pageSize, 0x46, ...page], 0, 2000);
+      });
       onProgress((p + 1) / pages);
     }
   }
 
   async verify(image, { pageSize = NANO.pageSize, onProgress = () => {} } = {}) {
     const pages = Math.ceil(image.length / pageSize);
+    // Short reads survive a lossy link far better than long ones, so a read
+    // that comes back short halves the read size (down to 16 bytes) from then on.
+    const shrink = () => { this.readSize = Math.max(16, this.readSize / 2); };
     for (let p = 0; p < pages; p++) {
-      const expected = image.subarray(p * pageSize, (p + 1) * pageSize);
-      await this.loadAddress(p * pageSize);
-      const got = await this.command([STK.READ_PAGE, 0, expected.length, 0x46], expected.length);
-      for (let i = 0; i < expected.length; i++) {
-        if (got[i] !== expected[i]) {
-          throw new UpdaterError(`Check failed at byte ${p * pageSize + i}.`,
-            'Run the update again. If it keeps failing, try another USB cable or port.');
-        }
+      const pageEnd = Math.min((p + 1) * pageSize, image.length);
+      for (let at = p * pageSize; at < pageEnd;) {
+        const start = at;
+        await this.retry(async () => {
+          const expected = image.subarray(start, Math.min(start + this.readSize, pageEnd));
+          await this.loadAddress(start);
+          const got = await this.command([STK.READ_PAGE, 0, expected.length, 0x46], expected.length, 250);
+          // A mismatch is re-read too, in case the reply was garbled on the way back.
+          for (let i = 0; i < expected.length; i++) {
+            if (got[i] !== expected[i]) {
+              throw new UpdaterError(`Check failed at byte ${start + i}.`,
+                'Run the update again. If it keeps failing, try another USB cable or port.');
+            }
+          }
+          at = start + expected.length;
+        }, 8, shrink);
       }
       onProgress((p + 1) / pages);
     }
