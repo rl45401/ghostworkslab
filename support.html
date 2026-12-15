@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read the Ghostworks Lab Belt Gizmo V2 manual, update firmware, choose a 9V battery, mount your gizmo and troubleshoot the GPStar connection.">
-  <title>V2 Belt Gizmo Support &amp; Manual | Ghostworks Lab</title>
+  <meta name="description" content="Manuals and firmware updates for the Ghostworks Lab Belt Gizmo V2 and RGB Pocket Gizmo: batteries, mounting, the GPStar connection, power and troubleshooting.">
+  <title>Support &amp; Manuals: Belt Gizmo V2 and RGB Pocket Gizmo | Ghostworks Lab</title>
   <link rel="icon" href="/logo.png">
   <link rel="stylesheet" href="/policy.css">
-  <link rel="stylesheet" href="/assets/support.css?v=2">
-  <script type="module" src="/assets/support.js?v=2"></script>
+  <link rel="stylesheet" href="/assets/support.css?v=4">
+  <script type="module" src="/assets/support.js?v=3"></script>
 </head>
 <body>
   <header class="policy-header">
@@ -28,7 +28,7 @@
         <a href="/support/belt-gizmo-v2/belt-gizmo-v2-manual.pdf" target="_blank" rel="noopener">
           <img src="/assets/player/external-link.svg" alt="">Manual v1.1.1 (PDF)
         </a>
-        <a href="/support/belt-gizmo-v2/belt-gizmo-v2-manual.pdf" download="belt-gizmo-v2-manual.pdf">
+        <a id="belt-pdf" href="/support/belt-gizmo-v2/belt-gizmo-v2-manual.pdf" download="belt-gizmo-v2-manual.pdf">
           <img src="/assets/player/download.svg" alt="">Download PDF
         </a>
         <a class="back-link" id="updater" href="/support/belt-gizmo-v2/updater/">Firmware updater</a>
@@ -40,10 +40,11 @@
       <a href="#mounting">Mounting</a>
       <a href="#gpstar">GPStar</a>
       <a href="#firmware">Update guide</a>
+      <a href="#rgb-pocket-gizmo">RGB Pocket Gizmo</a>
     </nav>
-    <div class="manual-layout" id="manual">
+    <div class="manual-layout" id="manual" data-pdf="#belt-pdf" data-hash="page">
       <aside>
-        <nav aria-label="Manual topics" id="topics">
+        <nav aria-label="Belt Gizmo V2 manual topics" class="topics">
           <h2>In this manual</h2>
           <a href="#page=1">Cover</a>
           <a href="#page=2">Contents</a>
@@ -63,21 +64,21 @@
           <a href="#page=21">Troubleshooting</a>
           <a href="#page=22">Specifications</a>
         </nav>
-        <select id="topic-select" aria-label="Jump to a manual topic" hidden></select>
+        <select class="topic-select" aria-label="Jump to a Belt Gizmo V2 manual topic" hidden></select>
       </aside>
       <section class="reader" aria-label="V2 Belt Gizmo PDF reader">
         <div class="reader-bar" hidden>
-          <button id="previous" title="Previous page" aria-label="Previous page"><img src="/assets/player/chevron-left.svg" alt=""></button>
-          <label><span>Page</span> <select id="page" aria-label="Page"></select> / <span id="count"></span></label>
-          <button id="next" title="Next page" aria-label="Next page"><img src="/assets/player/chevron-right.svg" alt=""></button>
-          <button id="smaller" title="Zoom out" aria-label="Zoom out"><img src="/assets/player/zoom-out.svg" alt=""></button>
-          <button id="fit" title="Fit to width" aria-label="Fit to width">100%</button>
-          <button id="larger" title="Zoom in" aria-label="Zoom in"><img src="/assets/player/zoom-in.svg" alt=""></button>
+          <button class="previous" title="Previous page" aria-label="Previous page"><img src="/assets/player/chevron-left.svg" alt=""></button>
+          <label><span>Page</span> <select class="page-select" aria-label="Page"></select> / <span class="count"></span></label>
+          <button class="next" title="Next page" aria-label="Next page"><img src="/assets/player/chevron-right.svg" alt=""></button>
+          <button class="smaller" title="Zoom out" aria-label="Zoom out"><img src="/assets/player/zoom-out.svg" alt=""></button>
+          <button class="fit" title="Fit to width" aria-label="Fit to width">100%</button>
+          <button class="larger" title="Zoom in" aria-label="Zoom in"><img src="/assets/player/zoom-in.svg" alt=""></button>
         </div>
-        <div id="viewport" tabindex="0" role="region" aria-label="Manual page">
-          <p id="status" role="status" hidden>Loading manual&hellip;</p>
+        <div class="viewport" tabindex="0" role="region" aria-label="Manual page">
+          <p class="status" role="status" hidden>Loading manual&hellip;</p>
           <noscript><a href="/support/belt-gizmo-v2/belt-gizmo-v2-manual.pdf">Read the PDF directly</a></noscript>
-          <div id="sheet"></div>
+          <div class="sheet"></div>
         </div>
       </section>
     </div>
@@ -119,7 +120,87 @@
         <a class="back-link" href="/support/belt-gizmo-v2/updater/">Open firmware updater</a>
       </section>
     </div>
-    <p class="contact">Still need help? <a href="mailto:Charlie@ghostworkslab.com?subject=V2%20Belt%20Gizmo%20support">Email Ghostworks Lab</a></p>
+    <div class="policy-document field-guide pocket-guide" id="rgb-pocket-gizmo">
+      <div class="manual-heading">
+        <div>
+          <p class="eyebrow">Product support</p>
+          <h2>RGB Pocket Gizmo</h2>
+          <p>Firmware v2.0.0 · Released 2026-12-15</p>
+        </div>
+        <nav class="manual-links" aria-label="RGB Pocket Gizmo downloads">
+          <a href="/support/rgb-pocket-gizmo/rgb-pocket-gizmo-manual.pdf" target="_blank" rel="noopener">
+            <img src="/assets/player/external-link.svg" alt="">Manual v2.0.0 (PDF)
+          </a>
+          <a id="pocket-pdf" href="/support/rgb-pocket-gizmo/rgb-pocket-gizmo-manual.pdf" download="rgb-pocket-gizmo-manual.pdf">
+            <img src="/assets/player/download.svg" alt="">Download PDF
+          </a>
+          <a class="back-link" href="/support/rgb-pocket-gizmo/updater/">Firmware updater</a>
+        </nav>
+      </div>
+      <div class="manual-layout pocket-reader" data-pdf="#pocket-pdf" data-hash="pocket-page">
+        <aside>
+          <nav aria-label="RGB Pocket Gizmo manual topics" class="topics">
+            <h2>In this manual</h2>
+            <a href="#pocket-page=1">Cover</a>
+            <a href="#pocket-page=2">Contents</a>
+            <a href="#pocket-page=3">Lights and buttons</a>
+            <a href="#pocket-page=4">Power and first start</a>
+            <a href="#pocket-page=5">Colors</a>
+            <a href="#pocket-page=6">Patterns</a>
+            <a href="#pocket-page=7">Frozen Empire Ring</a>
+            <a href="#pocket-page=8">Wearing and care</a>
+            <a href="#pocket-page=9">Updating the firmware</a>
+            <a href="#pocket-page=10">Update disclaimer</a>
+            <a href="#pocket-page=11">Troubleshooting</a>
+            <a href="#pocket-page=12">Specifications</a>
+          </nav>
+          <select class="topic-select" aria-label="Jump to an RGB Pocket Gizmo manual topic" hidden></select>
+        </aside>
+        <section class="reader" aria-label="RGB Pocket Gizmo PDF reader">
+          <div class="reader-bar" hidden>
+            <button class="previous" title="Previous page" aria-label="Previous page"><img src="/assets/player/chevron-left.svg" alt=""></button>
+            <label><span>Page</span> <select class="page-select" aria-label="Page"></select> / <span class="count"></span></label>
+            <button class="next" title="Next page" aria-label="Next page"><img src="/assets/player/chevron-right.svg" alt=""></button>
+            <button class="smaller" title="Zoom out" aria-label="Zoom out"><img src="/assets/player/zoom-out.svg" alt=""></button>
+            <button class="fit" title="Fit to width" aria-label="Fit to width">100%</button>
+            <button class="larger" title="Zoom in" aria-label="Zoom in"><img src="/assets/player/zoom-in.svg" alt=""></button>
+          </div>
+          <div class="viewport" tabindex="0" role="region" aria-label="Manual page">
+            <p class="status" role="status" hidden>Loading manual&hellip;</p>
+            <noscript><a href="/support/rgb-pocket-gizmo/rgb-pocket-gizmo-manual.pdf">Read the PDF directly</a></noscript>
+            <div class="sheet"></div>
+          </div>
+        </section>
+      </div>
+      <section>
+        <h3>New in firmware 2.0.0</h3>
+        <ul>
+          <li><strong>Frozen Empire Ring (pattern 21):</strong> every light glows white while one dark light travels around the ring, just like the movie. Press PATTERN until you reach it, right after Ecto Storm.</li>
+          <li>Cleaner button presses and a color preview that no longer pauses the gizmo.</li>
+          <li>Fixes for patterns that could glitch or go dark after long wear.</li>
+          <li>Brighter Green and Purple, and Ice Blue in place of the duplicate Aqua.</li>
+        </ul>
+        <p>Your saved pattern and color are kept when you update.</p>
+      </section>
+      <section>
+        <h3>Powering your Pocket Gizmo</h3>
+        <p>Use the included right-angle USB-C cable with a regulated 5V USB supply, such as a phone power bank. The gizmo draws up to about half an amp with every light on white, and much less on most patterns. <strong>Some power banks switch off at low current.</strong> If yours goes dark after a while, use its always-on or low-current mode.</p>
+        <p>Keep metal away from the back of the board. Snaps, zips and keys can short the electronics.</p>
+      </section>
+      <section>
+        <h3>Updating your firmware</h3>
+        <p>Updates are optional. Gizmos shipped before 2.0.0 can update for free to get the Frozen Empire Ring.</p>
+        <ol>
+          <li>Use <strong>Google Chrome or Microsoft Edge</strong> on a Windows, Mac, Linux or Chromebook computer. Phones, iPads, Safari and Firefox aren’t supported.</li>
+          <li><strong>Unplug the gizmo from its power bank</strong> and quit Arduino IDE. Connect the gizmo to the computer with a USB-C data cable.</li>
+          <li>Open the updater, accept the terms and click <strong>INSTALL FIRMWARE</strong>. Pick the gizmo (usually <strong>USB Serial</strong> or <strong>CH340</strong>) and click Connect.</li>
+          <li>The update takes about 10 seconds. Don’t unplug the gizmo until it says it’s done.</li>
+        </ol>
+        <p>The same firmware update disclaimer applies: updates are provided free and 'as is', and updating is done at your own risk. Read the full terms in the updater before you start.</p>
+        <a class="back-link" href="/support/rgb-pocket-gizmo/updater/">Open Pocket Gizmo updater</a>
+      </section>
+    </div>
+    <p class="contact">Still need help? <a href="mailto:Charlie@ghostworkslab.com?subject=Gizmo%20support">Email Ghostworks Lab</a></p>
     <p class="credit">Fan-made prop electronics, not affiliated with Sony Pictures or GPStar Technologies.</p>
   </main>
   <footer class="policy-footer">

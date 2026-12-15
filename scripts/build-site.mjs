@@ -19,16 +19,30 @@ for (const item of ['index.html', 'logo.png', 'version.json', 'manifest.json', '
   const path = support + 'updater/' + item;
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
 }
+// RGB Pocket Gizmo: Web Serial updater (HEX firmware) and manual. The manual's
+// HTML source and the updater README stay out of dist.
+const pocket = 'support/rgb-pocket-gizmo/';
+const pocketManual = pocket + 'rgb-pocket-gizmo-manual.pdf';
+await rm(new URL(pocket + 'updater/firmware/', output), { recursive: true, force: true });
+for (const item of ['index.html', 'logo.png', 'stk500.js', 'version.json', 'firmware']) {
+  const path = pocket + 'updater/' + item;
+  await cp(new URL(path, root), new URL(path, output), { recursive: true });
+}
+
 // Give each PDF revision a fresh URL, even if the firmware version hasn't changed.
-const digest = createHash('sha256').update(await readFile(new URL(manual, root))).digest('hex').slice(0, 12);
-const revision = manual.replace('.pdf', `-${digest}.pdf`);
-for (const path of [revision, manual, 'assets/manuals/belt-gizmo-v2.pdf']) {
-  await cp(new URL(manual, root), new URL(path, output));
+const revisions = new Map();
+for (const [pdf, alias] of [[manual, 'assets/manuals/belt-gizmo-v2.pdf'], [pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf']]) {
+  const digest = createHash('sha256').update(await readFile(new URL(pdf, root))).digest('hex').slice(0, 12);
+  const revision = pdf.replace('.pdf', `-${digest}.pdf`);
+  for (const path of [revision, pdf, alias]) {
+    await cp(new URL(pdf, root), new URL(path, output));
+  }
+  revisions.set(pdf, revision);
 }
 
 const origin = 'https://ghostworkslab.com';
 const save = (file, text) => writeFile(new URL(file, output), text);
-await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf'].map(path =>
+await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf'].map(path =>
   `/${path}\n  Cache-Control: no-cache, must-revalidate\n`
 ).join('\n'));
 const home = await readFile(new URL('index.html', root), 'utf8');
@@ -105,7 +119,8 @@ for (const [slug, source] of pages) {
   <script type="application/ld+json">${schema}</script>`;
   // Cloudflare Pages redirects .html requests to extensionless paths.
   const html = source.replace(/  <link rel="canonical"[^>]*>\n/, '')
-    .replaceAll(`href="/${manual}"`, `href="/${revision}"`)
+    .replaceAll(`href="/${manual}"`, `href="/${revisions.get(manual)}"`)
+    .replaceAll(`href="/${pocketManual}"`, `href="/${revisions.get(pocketManual)}"`)
     .replaceAll('href="index.html', 'href="/')
     .replace(/href="(about|privacy|shipping|returns)\.html/g, 'href="/$1')
     .replace('</head>', () => metadata + '\n</head>');

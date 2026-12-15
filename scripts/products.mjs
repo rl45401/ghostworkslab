@@ -7,6 +7,7 @@ export const products = [
     question: 'How do I power the RGB Pocket Gizmo?',
     answer: 'Use the included right-angle USB-C cable with a regulated 5V supply. Some phone power banks switch off at low current. You supply the jacket and pocket.',
     related: 'pocket-gizmo-kit',
+    support: '/support#rgb-pocket-gizmo',
   },
   {
     slug: 'pocket-gizmo-kit', id: '842156678',
@@ -82,7 +83,7 @@ export async function listingFor(product, home) {
 }
 
 export function productPage(product, listing) {
-  const { name, format, image, description, question, answer, related } = product;
+  const { name, format, image, description, question, answer, related, support } = product;
   const { href, price, stock } = listing;
   const other = products.find(item => item.slug === related);
   return `<!DOCTYPE html>
@@ -114,6 +115,7 @@ export function productPage(product, listing) {
           <a class="back-link" href="${href}">${price ? 'View in shop' : 'View price and order'}</a>
           <h2>${question}</h2>
           <p>${answer}</p>
+          ${support ? `<p><a href="${support}">Manual and firmware updates</a></p>` : ''}
           ${other ? `<p>Compare: <a href="/${other.slug}">${other.name} (${other.format})</a></p>` : ''}
         </div>
       </div>

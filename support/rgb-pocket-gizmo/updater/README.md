@@ -1,0 +1,30 @@
+# RGB Pocket Gizmo · Web Firmware Updater
+
+A self-contained page in the Support section. Visitors plug in their Pocket Gizmo, open the page in Chrome or Edge, and click INSTALL FIRMWARE.
+
+The Pocket Gizmo runs on an Arduino Nano (ATmega328P), not an ESP32, so this updater doesn't use ESP Web Tools. `stk500.js` talks to the Nano's own serial bootloader (the STK500 v1 protocol used by Arduino IDE) over Web Serial:
+
+1. Downloads the HEX named in `version.json` and checks its SHA-256.
+2. Restarts the Nano with DTR/RTS and syncs with the bootloader, first at 115200 baud (Optiboot, "new bootloader"), then at 57600 (older Nanos).
+3. Checks the chip signature is an ATmega328P/328.
+4. Writes every 128-byte flash page, reads every page back to verify, and leaves programming mode so the gizmo restarts.
+
+The bootloader and EEPROM are never touched, so the owner's saved pattern and color survive the update, and an interrupted update can always be re-run.
+
+The page must be served over **https://** (or localhost) for Web Serial.
+
+## Publish a new firmware release
+1. Bump `FW_VERSION` in the sketch (`~/Documents/Arduino/GWL_RGB_Pocket_Gizmo_V2`).
+2. In Arduino IDE (board **Arduino Nano**), choose **Sketch → Export Compiled Binary**. Use the `.ino.hex` file, **not** `.with_bootloader.hex`.
+3. Copy it to `firmware/<version>/RGBPocketGizmo-<version>.hex`.
+4. Update `version.json`: `version`, `released`, `file`, `bytes` (program size Arduino reports), and `sha256` (`shasum -a 256 <file>`).
+5. Update the version text in `index.html` (the "New in…" line) and in the Pocket Gizmo section of `/support.html`.
+6. Keep new patterns at the **end** of the pattern table, so saved pattern numbers keep their meaning.
+
+Only the release named in `version.json` is served. A Cloudflare Pages function (`functions/support/rgb-pocket-gizmo/updater/firmware/[[file]].js`) returns 404 for anything else.
+
+## Firmware version check
+Firmware 2.0.0 and later print `GWL RGB Pocket Gizmo v<version>` over USB serial (115200 baud) at startup. The updater's CHECK MY GIZMO'S VERSION button reads that line. Older firmware prints nothing and shows as "older firmware".
+
+## Manual
+The manual's source is `../manual/manual.html`. Rebuild the PDF with `node scripts/build-pocket-manual.mjs` (macOS with Google Chrome).
