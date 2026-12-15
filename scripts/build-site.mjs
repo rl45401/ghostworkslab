@@ -1,4 +1,4 @@
-import { access, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { products, productPage } from './products.mjs';
 
 // Cloudflare Pages: run node scripts/build-site.mjs and publish dist.
@@ -7,6 +7,20 @@ const output = new URL('dist/', root);
 await mkdir(output, { recursive: true });
 for (const name of ['policy.css', 'logo.png', 'assets']) {
   await cp(new URL(name, root), new URL(name, output), { recursive: true });
+}
+
+// Keep the standalone installer paths intact and the release README out of dist.
+const support = 'support/belt-gizmo-v2/';
+const manual = support + 'belt-gizmo-v2-manual.pdf';
+// Retired firmware must not survive a rebuild of an existing output directory.
+await rm(new URL(support + 'updater/firmware/', output), { recursive: true, force: true });
+for (const item of ['index.html', 'logo.png', 'version.json', 'manifest.json', 'firmware']) {
+  const path = support + 'updater/' + item;
+  await cp(new URL(path, root), new URL(path, output), { recursive: true });
+}
+// Existing download links should open the latest manual too.
+for (const path of [manual, 'assets/manuals/belt-gizmo-v2.pdf']) {
+  await cp(new URL(manual, root), new URL(path, output));
 }
 
 const origin = 'https://ghostworkslab.com';

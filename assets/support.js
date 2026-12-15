@@ -5,6 +5,13 @@ const status = byId('status');
 const pageMenu = byId('page');
 const topicMenu = byId('topic-select');
 const topics = [...document.querySelectorAll('#topics a')];
+fetch(new URL('version.json', byId('updater').href), { cache: 'no-store' })
+  .then(response => response.json())
+  .then(({ version, released }) => {
+    byId('release').textContent = `Firmware v${version} · Released ${released}`;
+  })
+  .catch(() => { byId('release').textContent = 'Check the updater for the latest version.'; });
+
 const zoomSteps = [0.75, 1, 1.25, 1.5, 2, 2.5, 3];
 let zoom = 1;
 let pageNumber;
@@ -59,6 +66,7 @@ async function render() {
 }
 
 function showPage() {
+  if (pageNumber && location.hash && !location.hash.startsWith('#page=')) return;
   const requested = Number(location.hash.match(/^#page=(\d+)$/)?.[1]);
   pageNumber = requested >= 1 && requested <= pdf.numPages ? requested : 1;
   pageMenu.value = pageNumber;

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read the Ghostworks Lab V2 Belt Gizmo operator's manual for setup, phone controls, Pattern Studio, the GPStar link and troubleshooting.">
+  <meta name="description" content="Read the Ghostworks Lab Belt Gizmo V2 manual, update firmware, choose a 9V battery, mount your gizmo and troubleshoot the GPStar connection.">
   <title>V2 Belt Gizmo Support &amp; Manual | Ghostworks Lab</title>
   <link rel="icon" href="/logo.png">
   <link rel="stylesheet" href="/policy.css">
-  <link rel="stylesheet" href="/assets/support.css">
-  <script type="module" src="/assets/support.js"></script>
+  <link rel="stylesheet" href="/assets/support.css?v=2">
+  <script type="module" src="/assets/support.js?v=2"></script>
 </head>
 <body>
   <header class="policy-header">
@@ -21,34 +21,47 @@
     <div class="manual-heading">
       <div>
         <p class="eyebrow">Product support</p>
-        <h1>V2 Belt Gizmo</h1>
-        <p>Operator's manual &middot; Firmware 1.1.0</p>
+        <h1>Belt Gizmo V2</h1>
+        <p id="release">Firmware available below</p>
       </div>
-      <div class="manual-links">
-        <a href="/assets/manuals/belt-gizmo-v2.pdf" target="_blank" rel="noopener">
-          <img src="/assets/player/external-link.svg" alt="">Open PDF
+      <nav class="manual-links" aria-label="Downloads">
+        <a href="/support/belt-gizmo-v2/belt-gizmo-v2-manual.pdf" target="_blank" rel="noopener">
+          <img src="/assets/player/external-link.svg" alt="">Operator’s manual (PDF)
         </a>
-        <a class="back-link" href="/assets/manuals/belt-gizmo-v2.pdf" download>
+        <a href="/support/belt-gizmo-v2/belt-gizmo-v2-manual.pdf" download>
           <img src="/assets/player/download.svg" alt="">Download PDF
         </a>
-      </div>
+        <a class="back-link" id="updater" href="/support/belt-gizmo-v2/updater/">Firmware updater</a>
+      </nav>
     </div>
-    <div class="manual-layout">
+    <nav class="guide-links" aria-label="Belt Gizmo V2 support topics">
+      <a href="#manual">Manual</a>
+      <a href="#batteries">Batteries</a>
+      <a href="#mounting">Mounting</a>
+      <a href="#gpstar">GPStar</a>
+      <a href="#firmware">Update guide</a>
+    </nav>
+    <div class="manual-layout" id="manual">
       <aside>
         <nav aria-label="Manual topics" id="topics">
           <h2>In this manual</h2>
           <a href="#page=1">Cover</a>
           <a href="#page=2">Contents</a>
           <a href="#page=3">Lights and buttons</a>
-          <a href="#page=4">Power and phone setup</a>
-          <a href="#page=6">Colors and patterns</a>
-          <a href="#page=8">Live Mix</a>
-          <a href="#page=9">Pattern Studio</a>
-          <a href="#page=11">E-box modes</a>
-          <a href="#page=12">Settings and backup</a>
-          <a href="#page=13">GPStar pack link</a>
-          <a href="#page=16">Troubleshooting</a>
-          <a href="#page=17">Specifications and firmware</a>
+          <a href="#page=4">Power and first start</a>
+          <a href="#page=5">Recommended batteries</a>
+          <a href="#page=6">Mounting and safety</a>
+          <a href="#page=7">Connect your phone</a>
+          <a href="#page=8">Colors and patterns</a>
+          <a href="#page=10">Live Mix</a>
+          <a href="#page=11">Pattern Studio</a>
+          <a href="#page=13">E-box modes</a>
+          <a href="#page=14">Settings and backup</a>
+          <a href="#page=15">GPStar pack link</a>
+          <a href="#page=18">Updating the firmware</a>
+          <a href="#page=20">Update disclaimer</a>
+          <a href="#page=21">Troubleshooting</a>
+          <a href="#page=22">Specifications</a>
         </nav>
         <select id="topic-select" aria-label="Jump to a manual topic" hidden></select>
       </aside>
@@ -63,12 +76,51 @@
         </div>
         <div id="viewport" tabindex="0" role="region" aria-label="Manual page">
           <p id="status" role="status" hidden>Loading manual&hellip;</p>
-          <noscript><a href="/assets/manuals/belt-gizmo-v2.pdf">Read the PDF directly</a></noscript>
+          <noscript><a href="/support/belt-gizmo-v2/belt-gizmo-v2-manual.pdf">Read the PDF directly</a></noscript>
           <div id="sheet"></div>
         </div>
       </section>
     </div>
+    <div class="policy-document field-guide">
+      <section id="batteries">
+        <h2>Recommended batteries</h2>
+        <p><strong>Ghostworks Lab does not supply a battery.</strong> You’ll need your own 9V. For brightness and runtime, we recommend a USB-C rechargeable lithium-ion 9V rated at <strong>4,500–5,400 mWh</strong>. Expect about 5–6 hours of typical animated use per charge. Brightness and patterns affect runtime.</p>
+        <ul>
+          <li><strong>Best overall:</strong> <a href="https://paleblueearth.com/pages/technical-specifications">Paleblue 9V USB-C</a> (4,500 mWh). Our everyday pick for easy recharging.</li>
+          <li><strong>Best value:</strong> <a href="https://www.eblofficial.com/products/rechargeable-9v-lithium-batteries-5400mwh">EBL 9V USB-C lithium-ion</a> (5,400 mWh). A two- or four-pack gives you spares for long convention days.</li>
+          <li><strong>Best disposable backup:</strong> <a href="https://data.energizer.com/pdfs/l522-1119.pdf">Energizer Ultimate Lithium 9V (L522)</a>. We estimate 7–10 hours or more per battery. Shelf life is up to 10 years. Do not recharge it.</li>
+        </ul>
+        <h3>Before a long convention day</h3>
+        <p><strong>Compare mWh, not just mAh.</strong> A 1,200–1,400 mAh rating may describe the internal 3.7V cell, not the 9V output. Be wary of claims like 6,000 mAh or more without a credible energy rating.</p>
+        <p>Alkaline and NiMH 9Vs can work at lower brightness, but voltage drop can shorten runtime. <strong>Carry a spare:</strong> regulated lithium-ion batteries can shut off without dimming first.</p>
+      </section>
+      <section id="mounting">
+        <h2>Mounting and safety</h2>
+        <p>The holster is sold separately. You’ll find several styles on Etsy. We recommend strong adhesive Velcro on the back of the main board’s carrier and the front of the holster.</p>
+        <p>Use the included controller cover to prevent contact with the holster’s metal snap or button. <strong>You’re responsible for covering or insulating every metal part on the back of the holster.</strong> Ghostworks Lab is not responsible for damage caused by shorts or contact with metal.</p>
+      </section>
+      <section id="gpstar">
+        <h2>GPStar Proton Pack connection</h2>
+        <p>In the gizmo app’s <strong>PACK</strong> tab, enter the pack’s Wi-Fi network name (SSID) exactly as it appears. Both the network name and password are case-sensitive. If either differs, even by one capital letter, the gizmo won’t connect.</p>
+        <p>The pack link is off when the gizmo ships. Turn it on in the app's <strong>PACK</strong> tab and enter your own pack's Wi-Fi name exactly as shown (it's case-sensitive).</p>
+      </section>
+      <section id="firmware">
+        <h2>Updating your firmware</h2>
+        <p>New firmware releases will be posted here. Updates are optional.</p>
+        <p>After updating to 1.1.1, your phone needs to join the gizmo's Wi-Fi under its new name, <strong>Ghostworks-BeltGizmo</strong>.</p>
+        <ol>
+          <li>Use <strong>Google Chrome or Microsoft Edge</strong> on a Windows, Mac, Linux or Chromebook computer. Phones, iPads, Safari and Firefox aren’t supported.</li>
+          <li>Back up your patterns in the gizmo app under <strong>SETTINGS → EXPORT CUSTOM PATTERNS</strong>.</li>
+          <li><strong>Switch off the 9V battery board before connecting USB.</strong> Use a USB-C data cable. A charge-only cable won’t detect the controller.</li>
+          <li>Follow the updater instructions. Leave <strong>“Erase device?” unticked</strong> to keep your saved patterns and settings.</li>
+        </ol>
+        <h3>Firmware update disclaimer</h3>
+        <p>Firmware updates are provided free and 'as is', without warranty of any kind. Updating is optional and done entirely at your own risk. Ghostworks Lab is not responsible for any loss or damage resulting from updating, attempting to update, or modifying your Belt Gizmo or its firmware, including but not limited to a controller that no longer starts ('bricked'), damaged electronics, lost custom patterns or settings, interrupted updates, wrong or unofficial firmware, modified or self-compiled code, faulty cables or power, misuse or mistakes, or effects on other equipment including GPStar Proton Pack electronics. Only use firmware from the official Ghostworks Lab website.</p>
+        <a class="back-link" href="/support/belt-gizmo-v2/updater/">Open firmware updater</a>
+      </section>
+    </div>
     <p class="contact">Still need help? <a href="mailto:Charlie@ghostworkslab.com?subject=V2%20Belt%20Gizmo%20support">Email Ghostworks Lab</a></p>
+    <p class="credit">Fan-made prop electronics, not affiliated with Sony Pictures or GPStar Technologies.</p>
   </main>
   <footer class="policy-footer">
     <div class="policy-footer-inner">
