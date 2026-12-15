@@ -18,6 +18,7 @@ const links = [
 
 // Which top-bar item a page belongs to.
 export function sectionFor(slug) {
+  if (!slug) return 'home';
   if (slug === 'support' || slug.startsWith('support/')) return 'support';
   if (slug === 'about') return 'about';
   return {
@@ -32,8 +33,10 @@ export function sectionFor(slug) {
 export function siteHeader(current) {
   const items = links.map(([key, href, label]) =>
     `        <a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('\n');
+  // The logo and the word Home are one link, so either one goes home.
   return `<header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
+      <a class="home-link" href="/"${current === 'home' ? ' aria-current="page"' : ''}><img src="/logo.png" alt="Ghostworks Lab" width="36" height="36"><span>Home</span></a>
       <div class="nav-links">
 ${items}
       </div>
@@ -55,7 +58,7 @@ export const siteFooter = `<footer class="policy-footer">
 export function withSiteHeader(html, slug) {
   if (!html.includes(HEADER_MARKER)) throw new Error('No site header marker in ' + (slug || 'home'));
   const head = [
-    '<link rel="stylesheet" href="/assets/site-header.css?v=1">',
+    '<link rel="stylesheet" href="/assets/site-header.css?v=2">',
     '<script src="/assets/seasonal.js?v=5" defer></script>',
   ].filter(tag => !html.includes(tag.match(/="\/([^"?]+)/)[1])); // already linked, e.g. by the home page
   return html

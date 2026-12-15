@@ -7,18 +7,36 @@ html { scroll-padding-top: 76px; }
   background: #fffdf4;
 }
 .site-header .nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   width: min(calc(100% - 40px), 1184px);
   margin-inline: auto;
   padding: 6px 0;
 }
 .site-header .nav-links {
   display: grid;
+  flex: 1;
   grid-template-columns: repeat(9, minmax(0, 1fr));
-  width: 100%;
-  max-width: 1080px;
-  margin: auto;
+  min-width: 0;
   gap: 4px;
 }
+/* Logo + Home: one link to the home page */
+.site-header .home-link {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 4px;
+  color: #163b30;
+  font: 850 .95rem/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+.site-header .home-link img { width: 36px; height: 36px; object-fit: contain; }
+.site-header .home-link:is(:hover, :focus-visible) { color: white; background: #194b38; }
+.site-header .home-link[aria-current] { box-shadow: inset 0 -3px #194b38; }
 .site-header .nav-links a {
   display: flex;
   align-items: center;
@@ -36,7 +54,9 @@ html { scroll-padding-top: 76px; }
 .site-header .nav-links a[aria-current] { box-shadow: inset 0 -3px #194b38; }
 
 @media (max-width: 960px) {
-  .site-header .nav-links { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; }
+  .site-header .nav { flex-direction: column; align-items: stretch; max-width: 560px; }
+  .site-header .home-link { justify-content: center; }
+  .site-header .nav-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .site-header { position: relative; }
@@ -54,7 +74,7 @@ html[data-season="holiday"] .site-header {
   border-bottom: 7px solid transparent;
   border-image: repeating-linear-gradient(-45deg, #c8261d 0 12px, #fffdf4 12px 24px, #1f5a3c 24px 36px, #fffdf4 36px 48px) 7;
 }
-html[data-season="holiday"] .site-header .nav-links a:is(:hover, :focus-visible) {
+html[data-season="holiday"] .site-header :is(.nav-links a, .home-link):is(:hover, :focus-visible) {
   background: #1f5a3c;
   box-shadow: 0 0 0 2px #f1d191 inset;
 }
