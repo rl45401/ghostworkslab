@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Belt Gizmo V2 by Ghostworks Lab: seven RGB light tubes, a glowing E-box, a phone app built in, and a live link to your GPStar proton pack. Preorders open.">
+  <title>Belt Gizmo V2 | Ghostworks Lab</title>
+  <link rel="canonical" href="https://ghostworkslab.com/belt-gizmo-v2">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="stylesheet" href="/policy.css">
+  <link rel="stylesheet" href="/assets/v2/v2.css?v=1">
+  <script src="/assets/v2/v2.js?v=1" defer></script>
+</head>
+<body class="v2">
+  <!-- site-header -->
+  <main>
+    <!-- Hero: the demo video, growing to full width as you scroll -->
+    <section class="hero" data-scroll="lead" aria-labelledby="v2-title">
+      <div class="hero-copy">
+        <p class="kicker">New from the lab · Preorders open</p>
+        <h1 id="v2-title">Belt Gizmo V2</h1>
+        <p class="hero-sub">Seven light tubes. A glowing E-box. In sync with your GPStar pack.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#preorder">Preorder · $159.99</a>
+          <a class="ghost-link" href="#story">See what it does</a>
+        </div>
+      </div>
+      <div class="film" id="film">
+        <video autoplay muted loop playsinline preload="auto" poster="/assets/v2/still-green.jpg" width="1920" height="1080"
+          aria-label="Belt Gizmo V2 demo: the seven light tubes and the E-box following a GPStar proton pack as it speeds up, slows down, changes color, overheats and comes back online. With music.">
+          <source src="/assets/v2/belt-v2-gpstar-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="/assets/v2/belt-v2-gpstar-1080.mp4" type="video/mp4">
+          <a href="/assets/v2/belt-v2-gpstar-1080.mp4">Watch the Belt Gizmo V2 demo</a>
+        </video>
+        <div class="film-controls" hidden>
+          <button type="button" class="film-sound">Play sound</button>
+          <button type="button" class="film-play" aria-label="Pause" title="Pause"></button>
+          <button type="button" class="film-expand" aria-label="Full screen" title="Full screen"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statement: words light up as you scroll -->
+    <section class="statement" id="story">
+      <p class="glow-text" data-scroll="pass" data-words>The Belt Gizmo V2 is a wearable prop computer. Seven RGB light tubes, five blinking indicators and a glowing E-box run together at 50 frames a second, and every pattern drives all three at once.</p>
+    </section>
+
+    <!-- Pinned zoom: the board grows into the foreground while captions change -->
+    <section class="pin zoom" data-scroll="pin" data-steps="4" aria-label="A closer look at the board">
+      <div class="stage">
+        <img class="zoom-img" src="/assets/v2/render-board.jpg" alt="Belt Gizmo V2 board with its seven light tubes, E-box display and battery daughterboard" width="1800" height="1012">
+        <div class="captions">
+          <p class="cap" data-step="0"><b>Seven RGB light tubes.</b> Each one can show any color.</p>
+          <p class="cap" data-step="1"><b>The E-box.</b> Steady, breathing, flickering or pulsing with the tubes.</p>
+          <p class="cap" data-step="2"><b>Two buttons. No phone needed.</b> SW1 changes the color theme, SW2 the pattern.</p>
+          <p class="cap" data-step="3"><b>The brain.</b> A Seeed XIAO ESP32-C6 with Wi-Fi 6.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colors: stills from the demo rise and grow as they arrive -->
+    <section class="colors">
+      <header class="section-head" data-scroll="enter">
+        <p class="kicker">Patterns</p>
+        <h2>Ten built-in patterns.<br><span>Eight color themes.</span></h2>
+        <p>Tap SW1 for the next theme and SW2 for the next pattern, or pick from the app. Add up to 24 patterns of your own.</p>
+      </header>
+      <div class="ribbon" aria-label="Built-in patterns">
+        <div class="ribbon-track">
+          <span>Classic GB1 Stantz Idle</span><span>GB2 Ecto-Scanner</span><span>PKE Energy Surge</span><span>Proton Stream Overdrive</span><span>Trap Containment Beam</span><span>Mood Slime Ripple</span><span>Frozen Empire Frost</span><span>Binary Lab Diagnostic</span><span>Stealth Standby</span><span>Full-Spectrum Ectoplasm</span>
+          <span aria-hidden="true">Classic GB1 Stantz Idle</span><span aria-hidden="true">GB2 Ecto-Scanner</span><span aria-hidden="true">PKE Energy Surge</span><span aria-hidden="true">Proton Stream Overdrive</span><span aria-hidden="true">Trap Containment Beam</span><span aria-hidden="true">Mood Slime Ripple</span><span aria-hidden="true">Frozen Empire Frost</span><span aria-hidden="true">Binary Lab Diagnostic</span><span aria-hidden="true">Stealth Standby</span><span aria-hidden="true">Full-Spectrum Ectoplasm</span>
+        </div>
+      </div>
+      <div class="still-grid">
+        <figure class="still wide" data-scroll="enter"><img src="/assets/v2/still-amber.jpg" alt="The tubes in an amber sweep" loading="lazy" width="1600" height="900"><figcaption>Amber sweep</figcaption></figure>
+        <figure class="still" data-scroll="enter"><img src="/assets/v2/still-red.jpg" alt="A single red light chasing across the tubes" loading="lazy" width="1600" height="900"><figcaption>Red chase</figcaption></figure>
+        <figure class="still" data-scroll="enter"><img src="/assets/v2/still-blue-full.jpg" alt="The tubes glowing blue" loading="lazy" width="1600" height="900"><figcaption>Blue</figcaption></figure>
+        <figure class="still wide" data-scroll="enter"><img src="/assets/v2/still-green.jpg" alt="The tubes glowing ecto green" loading="lazy" width="1600" height="900"><figcaption>Green</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- GPStar: pinned, the picture changes with each pack state -->
+    <section class="pin pack" data-scroll="pin" data-steps="5" aria-labelledby="pack-title">
+      <div class="stage">
+        <div class="pack-copy">
+          <p class="kicker">GPStar pack link</p>
+          <h2 id="pack-title">It follows your pack.</h2>
+          <ol class="pack-steps">
+            <li data-step="0"><b>Power level.</b> Brightness climbs from 30% at level 1 to full at level 5.</li>
+            <li data-step="1"><b>Firing.</b> The longer you hold the trigger, the faster it runs, up to 3× after 12 seconds.</li>
+            <li data-step="2"><b>Cyclotron warning.</b> Warning and Critical push the speed higher as the pack nears overheat.</li>
+            <li data-step="3"><b>Overheat.</b> Every light fades out to cool down while the pack vents.</li>
+            <li data-step="4"><b>Back online.</b> The lights fade back in once the pack recovers.</li>
+          </ol>
+        </div>
+        <div class="pack-pics">
+          <img data-step="0" src="/assets/v2/still-green.jpg" alt="Tubes lit green at full brightness" loading="lazy" width="1600" height="900">
+          <img data-step="1" src="/assets/v2/still-amber.jpg" alt="Tubes racing in amber" loading="lazy" width="1600" height="900">
+          <img data-step="2" src="/assets/v2/still-red.jpg" alt="A red chase across the tubes" loading="lazy" width="1600" height="900">
+          <img data-step="3" src="/assets/v2/still-cooldown.jpg" alt="The tubes faded out while the pack vents" loading="lazy" width="1600" height="900">
+          <img data-step="4" src="/assets/v2/still-relight.jpg" alt="The tubes lighting back up" loading="lazy" width="1600" height="900">
+        </div>
+      </div>
+    </section>
+    <p class="fine pack-fine">Works with a GPStar Attenuator, GPStar Wireless Adapter, or GPStar II pack or wand with Wi-Fi turned on. The pack link is off when the gizmo ships: turn it on in the app’s PACK tab. Needs Belt Gizmo firmware 1.1.1 or newer. Fan-made; not affiliated with GPStar Technologies.</p>
+
+    <!-- App: the lit render zooms in -->
+    <section class="app">
+      <div class="app-pic" data-scroll="pass"><img src="/assets/v2/render-lit.jpg" alt="Rendering of the Belt Gizmo V2 with all seven tubes lit in rainbow colors" loading="lazy" width="1024" height="754"></div>
+      <div class="app-copy" data-scroll="enter">
+        <p class="kicker">Phone app</p>
+        <h2>Your phone is the remote.</h2>
+        <p>The app lives on the gizmo. Join its Wi-Fi network and it opens in your browser. No app store and no internet needed.</p>
+        <ul class="features">
+          <li><b>Live digital twin.</b> Mirrors the real lights, frame by frame.</li>
+          <li><b>Live Mix.</b> Change color, speed and brightness on the fly.</li>
+          <li><b>Pattern Studio.</b> Build your own from 12 tube effects and 13 LED effects, or paint up to 16 steps by hand.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Specs -->
+    <section class="specs" aria-labelledby="specs-title">
+      <header class="section-head" data-scroll="enter">
+        <p class="kicker">Specifications</p>
+        <h2 id="specs-title">The details.</h2>
+      </header>
+      <div class="tiles">
+        <div class="tile" data-scroll="enter"><b>7 + 5 + 1</b><span>RGB tubes, status LEDs and E-box</span></div>
+        <div class="tile" data-scroll="enter"><b>50 fps</b><span>Smooth animation on every light</span></div>
+        <div class="tile" data-scroll="enter"><b>ESP32-C6</b><span>Seeed XIAO controller with Wi-Fi 6</span></div>
+        <div class="tile" data-scroll="enter"><b>9 V</b><span>Battery not included. About 5–6 hours on a recommended rechargeable.</span></div>
+        <div class="tile" data-scroll="enter"><b>24</b><span>Custom patterns saved on the gizmo</span></div>
+        <div class="tile" data-scroll="enter"><b>1 click</b><span>Firmware updates from Chrome or Edge</span></div>
+      </div>
+      <p class="spec-links"><a href="/support#belt-gizmo-v2">Manual and support</a> · <a href="/support/belt-gizmo-v2/updater/">Firmware updater</a> · <a href="/support#batteries">Recommended batteries</a></p>
+    </section>
+
+    <!-- Close-up: opens out from a smaller frame -->
+    <section class="closeup" data-scroll="pass">
+      <figure><img src="/assets/v2/photo-detail.jpg" alt="The Belt Gizmo V2 board and battery board on a dark table" loading="lazy" width="1800" height="1350">
+        <figcaption>Straight from our Salt Lake City workshop.</figcaption></figure>
+    </section>
+
+    <!-- Preorder -->
+    <section class="preorder" id="preorder" aria-labelledby="preorder-title">
+      <div class="preorder-card" data-scroll="enter">
+        <p class="kicker">Preorders open</p>
+        <h2 id="preorder-title">Reserve yours.</h2>
+        <p class="price"><b>$159.99</b> + $18 shipping</p>
+        <ul class="terms-list">
+          <li>Requesting a PayPal invoice is free. Payment reserves your gizmo.</li>
+          <li>Production begins once four preorders are received.</li>
+          <li>Estimated delivery within 12 weeks of your payment date.</li>
+          <li>9 V battery not included.</li>
+        </ul>
+        <a class="cta big" href="https://form.jotform.com/263476412312048" target="_blank" rel="noopener">Preorder the V2</a>
+        <p class="terms-link"><a href="/#v2-preorder">Read the full preorder terms</a></p>
+        <p class="fine">The renderings show the design in development. The finished gizmo may vary in color, finish, component placement and mounting details. An original, unofficial fan-made prop, not affiliated with Sony Pictures or GPStar Technologies.</p>
+      </div>
+    </section>
+  </main>
+  <!-- site-footer -->
+</body>
+</html>

@@ -21,6 +21,7 @@ export function sectionFor(slug) {
   if (!slug) return 'home';
   if (slug === 'support' || slug.startsWith('support/')) return 'support';
   if (slug === 'about') return 'about';
+  if (slug === 'belt-gizmo-v2') return 'belt';
   return {
     'rgb-pocket-gizmo': 'pocket-rgb',
     'pocket-gizmo-kit': 'pocket',

@@ -54,7 +54,7 @@ await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual
 ).join('\n'));
 const home = await readFile(new URL('index.html', root), 'utf8');
 const pages = new Map([['', home]]);
-for (const slug of ['about', 'privacy', 'shipping', 'returns', 'support']) {
+for (const slug of ['about', 'privacy', 'shipping', 'returns', 'support', 'belt-gizmo-v2']) {
   pages.set(slug, await readFile(new URL(slug + '.html', root), 'utf8'));
 }
 const listings = new Map();
@@ -80,7 +80,9 @@ const site = {
 for (const [slug, source] of pages) {
   const url = origin + '/' + slug;
   const product = products.find(item => item.slug === slug);
-  const image = product ? origin + '/assets/' + product.image : lab.logo;
+  // Pages with their own share picture; everything else uses the product photo or the logo.
+  const pageImages = { 'belt-gizmo-v2': 'assets/v2/still-green.jpg' };
+  const image = product ? origin + '/assets/' + product.image : pageImages[slug] ? origin + '/' + pageImages[slug] : lab.logo;
   const title = source.match(/<title>([^<]+)<\/title>/)[1];
   const description = source.match(/name="description" content="([^"]+)"/)[1];
   const page = {
@@ -122,7 +124,7 @@ for (const [slug, source] of pages) {
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${image}">
-  <meta name="twitter:card" content="${product ? 'summary_large_image' : 'summary'}">
+  <meta name="twitter:card" content="${product || pageImages[slug] ? 'summary_large_image' : 'summary'}">
   <script type="application/ld+json">${schema}</script>`;
   // Cloudflare Pages redirects .html requests to extensionless paths.
   const html = withSiteHeader(source, slug).replace(/  <link rel="canonical"[^>]*>\n/, '')
