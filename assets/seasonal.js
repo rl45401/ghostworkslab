@@ -164,14 +164,17 @@
     const remaining = newYearStarts - Date.now();
     const isNewYear = remaining <= 0;
     document.documentElement.dataset.season = isNewYear ? 'new-year' : 'holiday';
-    document.querySelector('[data-seasonal-kicker]').textContent = isNewYear
+    // The kicker and greeting only exist on the home page.
+    const kicker = document.querySelector('[data-seasonal-kicker]');
+    const greeting = document.querySelector('[data-seasonal-greeting]');
+    if (kicker) kicker.textContent = isNewYear
       ? 'Hello, 2027. Field gear ready.'
       : 'Holiday field operations';
     if (isNewYear) {
       stopHoliday();
-      document.querySelector('[data-seasonal-greeting]').textContent = 'New year. Same paranormal activity.';
+      if (greeting) greeting.textContent = 'New year. Same paranormal activity.';
     } else {
-      if (!greetingTimer) document.querySelector('[data-seasonal-greeting]').textContent = holidayGreetings[0];
+      if (!greetingTimer && greeting) greeting.textContent = holidayGreetings[0];
       startHoliday();
     }
 

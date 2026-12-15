@@ -1,0 +1,114 @@
+/* Firmware updater pages, shared by every gizmo. Builds on /policy.css. */
+.updater { --forest: #11382c; --max-width: 820px; }
+.updater .policy-shell { padding-top: 34px; }
+.updater-intro { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+.updater-intro img { width: 84px; height: 84px; object-fit: contain; flex: none; }
+.updater-intro h1 { margin: 2px 0 6px; font-size: 2.3rem; }
+.updater-intro p { margin: 0; font-weight: 650; }
+.updater-intro a { font-weight: 850; }
+
+.card {
+  margin-bottom: 18px;
+  padding: 22px clamp(18px, 4vw, 30px);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 8px 8px 0 rgba(17, 19, 19, 0.18);
+  background: rgba(255, 253, 244, 0.97);
+}
+.card h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.card ol, .card ul { margin: 0; padding-left: 22px; }
+.card li { margin-bottom: 8px; }
+.card li:last-child { margin-bottom: 0; }
+.card p:last-child { margin-bottom: 0; }
+code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #eadcbc;
+  font: .9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Latest firmware and the version check */
+.ver { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-bottom: 8px; }
+.ver b { font: 900 2rem/1.1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #28710e; }
+.ver small { font-weight: 750; color: #4d4d48; }
+.check { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 14px; }
+#installed { font-weight: 800; }
+
+.note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-left: 6px solid var(--slime);
+  border-radius: 0 6px 6px 0;
+  background: #f2e2bd;
+}
+
+/* Terms and options */
+.terms { font-size: .95rem; }
+.terms ul { margin-bottom: 12px; }
+.agree, .option {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #f2e2bd;
+  font-weight: 750;
+  cursor: pointer;
+}
+.agree input, .option input { flex: none; width: 22px; height: 22px; margin-top: 3px; accent-color: #2f7d12; }
+.option { margin: 0 auto 18px; max-width: 560px; text-align: left; font-weight: 650; background: transparent; border-style: dashed; }
+.option b { display: block; }
+
+/* Install button, progress and results */
+.install { text-align: center; }
+.btn {
+  min-height: 52px;
+  padding: 14px 34px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--slime);
+  box-shadow: 5px 5px 0 rgba(17, 19, 19, 0.25);
+  font: 900 1.05rem/1 system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn:enabled:is(:hover, :focus-visible) { color: var(--white); background: var(--ink); }
+.btn:disabled { color: #6b6a62; background: #ddd3bd; border-color: #8d8778; box-shadow: none; cursor: not-allowed; }
+.btn.quiet { min-height: 42px; padding: 9px 16px; font-size: .85rem; box-shadow: none; background: var(--white); }
+.btn.quiet:disabled { background: transparent; }
+.locked { margin: 12px 0 0; color: #4d4d48; font-weight: 650; }
+.progress { max-width: 480px; margin: 20px auto 0; text-align: left; }
+.bar { height: 16px; overflow: hidden; border: 2px solid var(--ink); border-radius: 99px; background: var(--white); }
+.bar i { display: block; width: 0; height: 100%; background: var(--slime); transition: width .15s; }
+.stage { margin-top: 6px; font-weight: 750; }
+.okbox, .warnbox {
+  display: block;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 2px solid;
+  border-radius: 6px;
+  text-align: left;
+}
+.okbox { border-color: #2f7d12; background: #e3f6cf; }
+.warnbox { border-color: var(--red); background: #fbe1d9; }
+
+/* Troubleshooting */
+details { border-top: 1px solid #d9c7a0; padding: 10px 0; }
+details:last-of-type { padding-bottom: 0; }
+summary { font-weight: 800; cursor: pointer; }
+details p, details ul { margin: 8px 0 0; }
+
+.updater-footer-note { margin: 4px 0 0; font-size: .85rem; text-align: center; color: #3b3a35; }
+[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  .updater-intro { align-items: flex-start; }
+  .updater-intro img { width: 56px; height: 56px; }
+  .updater-intro h1 { font-size: 1.7rem; }
+  .btn { width: 100%; }
+  .card { box-shadow: 5px 5px 0 rgba(17, 19, 19, 0.18); }
+}

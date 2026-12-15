@@ -97,12 +97,7 @@ export function productPage(product, listing) {
   <link rel="stylesheet" href="/policy.css">
 </head>
 <body>
-  <header class="policy-header">
-    <nav class="policy-nav">
-      <a class="policy-brand" href="/"><img src="/logo.png" alt="">Ghostworks Lab</a>
-      <a class="back-link" href="/#shop">Shop all gear</a>
-    </nav>
-  </header>
+  <!-- site-header -->
   <main class="policy-shell">
     <article class="policy-document product">
       <p class="eyebrow">${format}</p>
@@ -123,9 +118,7 @@ export function productPage(product, listing) {
       <a href="/shipping">Shipping and payment</a> · <a href="/returns">Returns and limited warranty</a>
     </article>
   </main>
-  <footer class="policy-footer"><div class="policy-footer-inner">
-    <a href="/about">About Ghostworks Lab</a><a href="/privacy">Privacy</a><a href="mailto:Charlie@ghostworkslab.com">Email the lab</a>
-  </div></footer>
+  <!-- site-footer -->
 </body>
 </html>`;
 }

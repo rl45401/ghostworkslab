@@ -2,13 +2,16 @@
 // holds one reader; its links use their own hash key (data-hash) so two
 // readers on one page don't move each other. The PDF comes from the
 // download link named by data-pdf.
-const byId = id => document.getElementById(id);
-fetch(new URL('version.json', byId('updater').href), { cache: 'no-store' })
-  .then(response => response.json())
-  .then(({ version, released }) => {
-    byId('release').textContent = `Firmware v${version} · Released ${released}`;
-  })
-  .catch(() => { byId('release').textContent = 'Check the updater for the latest version.'; });
+// Each product's release line reads that updater's version.json, so the page
+// always names the firmware the updater will install.
+for (const line of document.querySelectorAll('[data-release]')) {
+  fetch(line.dataset.release, { cache: 'no-store' })
+    .then(response => response.json())
+    .then(({ version, released }) => {
+      line.textContent = `Firmware v${version} · Released ${released}`;
+    })
+    .catch(() => { if (!/\d/.test(line.textContent)) line.textContent = 'Check the updater for the latest version.'; });
+}
 
 const zoomSteps = [0.75, 1, 1.25, 1.5, 2, 2.5, 3];
 let pdfjs;

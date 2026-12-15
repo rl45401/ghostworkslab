@@ -2,7 +2,9 @@
 
 A self-contained page in the Support section. Visitors plug in their Pocket Gizmo, open the page in Chrome or Edge, and click INSTALL FIRMWARE.
 
-The Pocket Gizmo runs on an Arduino Nano (ATmega328P), not an ESP32, so this updater doesn't use ESP Web Tools. `stk500.js` talks to the Nano's own serial bootloader (the STK500 v1 protocol used by Arduino IDE) over Web Serial:
+The page works the same way as the Belt Gizmo V2 updater: both use `/assets/updater.js` and `/assets/updater.css`, and the site build adds the site's top bar and footer. `pocket.js` is this product's part.
+
+The Pocket Gizmo runs on an Arduino Nano (ATmega328P), not an ESP32, so it can't use esptool. `stk500.js` talks to the Nano's own serial bootloader (the STK500 v1 protocol used by Arduino IDE) over Web Serial:
 
 1. Downloads the HEX named in `version.json` and checks its SHA-256.
 2. Restarts the Nano with DTR/RTS and syncs with the bootloader: first at 115200 baud (Optiboot, "new bootloader"), then 58824, then 57600 (older Nanos).
@@ -20,7 +22,7 @@ The page must be served over **https://** (or localhost) for Web Serial.
 2. In Arduino IDE (board **Arduino Nano**), choose **Sketch → Export Compiled Binary**. Use the `.ino.hex` file, **not** `.with_bootloader.hex`.
 3. Copy it to `firmware/<version>/RGBPocketGizmo-<version>.hex`.
 4. Update `version.json`: `version`, `released`, `file`, `bytes` (program size Arduino reports), and `sha256` (`shasum -a 256 <file>`).
-5. Update the version text in `index.html` (the "New in…" line) and in the Pocket Gizmo section of `/support.html`.
+5. Update the "New in…" line in `index.html` and the "New in firmware" section of `/support.html`. The version and date on both pages come from `version.json`.
 6. Keep new patterns at the **end** of the pattern table, so saved pattern numbers keep their meaning.
 
 Only the release named in `version.json` is served. A Cloudflare Pages function (`functions/support/rgb-pocket-gizmo/updater/firmware/[[file]].js`) returns 404 for anything else.

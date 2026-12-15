@@ -1,0 +1,60 @@
+/* The site's top bar, shared by every page (markup: scripts/site-chrome.mjs). */
+html { scroll-padding-top: 76px; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fffdf4;
+}
+.site-header .nav {
+  width: min(calc(100% - 40px), 1184px);
+  margin-inline: auto;
+  padding: 6px 0;
+}
+.site-header .nav-links {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  width: 100%;
+  max-width: 1080px;
+  margin: auto;
+  gap: 4px;
+}
+.site-header .nav-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  border-radius: 4px;
+  color: #163b30;
+  font: 750 .95rem/1.2 system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+.site-header .nav-links a:is(:hover, :focus-visible) { color: white; background: #194b38; }
+/* The page you're on */
+.site-header .nav-links a[aria-current] { box-shadow: inset 0 -3px #194b38; }
+
+@media (max-width: 960px) {
+  .site-header .nav-links { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; }
+}
+@media (max-width: 860px) {
+  .site-header { position: relative; }
+  html { scroll-padding-top: 12px; }
+}
+@media (max-width: 620px) {
+  .site-header .nav { width: calc(100% - 12px); }
+}
+@media (max-width: 600px) {
+  .site-header .nav-links a { font-size: .8rem; padding-inline: 0; }
+}
+
+/* Seasonal trim (data-season is set by assets/seasonal.js) */
+html[data-season="holiday"] .site-header {
+  border-bottom: 7px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, #c8261d 0 12px, #fffdf4 12px 24px, #1f5a3c 24px 36px, #fffdf4 36px 48px) 7;
+}
+html[data-season="holiday"] .site-header .nav-links a:is(:hover, :focus-visible) {
+  background: #1f5a3c;
+  box-shadow: 0 0 0 2px #f1d191 inset;
+}

@@ -2,11 +2,11 @@ PRIVACY POLICY
 
 Last Updated: December 14, 2026
 
-GhostWorks Lab respects your privacy. This page describes information handled for our website, direct orders, Etsy orders, and customer communications. Etsy's own Privacy Policy separately describes how Etsy handles information on its platform.
+Ghostworks Lab respects your privacy. This page describes information handled for our website, direct orders, Etsy orders, and customer communications. Etsy's own Privacy Policy separately describes how Etsy handles information on its platform.
 
 Business Information
 
-GhostWorks Lab is a fan-made prop electronics shop based in Salt Lake City, Utah.
+Ghostworks Lab is a fan-made prop electronics shop based in Salt Lake City, Utah.
 
 Website: www.ghostworkslab.com
 
@@ -26,9 +26,9 @@ If you email us or send messages, photos, or build details, we receive what you 
 
 Payment Information
 
-For V2 Belt Gizmo preorder requests, Jotform collects and stores your name, invoice email, quantity and shipping address for GhostWorks Lab. We use these details to follow up, calculate shipping, prepare your PayPal invoice and fulfill your order. PayPal processes invoice payments separately. Do not enter passwords or payment credentials on the request form.
+For V2 Belt Gizmo preorder requests, Jotform collects and stores your name, invoice email, quantity and shipping address for Ghostworks Lab. We use these details to follow up, calculate shipping, prepare your PayPal invoice and fulfill your order. PayPal processes invoice payments separately. Do not enter passwords or payment credentials on the request form.
 
-Regular store payments use Ecwid checkout and the selected payment provider, such as Stripe. Etsy handles marketplace payments separately. GhostWorks Lab does not directly store full payment-card numbers, bank account numbers, or complete payment credentials. We may receive order totals, payment status, and transaction information needed for fulfillment and records.
+Regular store payments use Ecwid checkout and the selected payment provider, such as Stripe. Etsy handles marketplace payments separately. Ghostworks Lab does not directly store full payment-card numbers, bank account numbers, or complete payment credentials. We may receive order totals, payment status, and transaction information needed for fulfillment and records.
 
 How We Use Your Information
 
@@ -58,7 +58,7 @@ We take reasonable steps to protect information we handle, but no online service
 
 Your Privacy Choices
 
-Contact Charlie@ghostworkslab.com to ask about access, correction, deletion, or use of information held by GhostWorks Lab. Depending on your location and applicable law, you may have additional rights. We may need to verify a request and retain information required for legal, transaction, or dispute purposes.
+Contact Charlie@ghostworkslab.com to ask about access, correction, deletion, or use of information held by Ghostworks Lab. Depending on your location and applicable law, you may have additional rights. We may need to verify a request and retain information required for legal, transaction, or dispute purposes.
 
 For Etsy account information, privacy settings, cookies, and data requests handled by Etsy, use Etsy's privacy tools. Changing those settings does not automatically delete records we must retain to support an order.
 
@@ -68,7 +68,7 @@ Our website and prop electronics are not directed to children under 13. We do no
 
 International Users
 
-GhostWorks Lab is based in the United States. Information shared with us may be handled in the United States, and Etsy and other providers may process information in other locations under their own policies and applicable requirements.
+Ghostworks Lab is based in the United States. Information shared with us may be handled in the United States, and Etsy and other providers may process information in other locations under their own policies and applicable requirements.
 
 Changes to This Privacy Policy
 
@@ -76,7 +76,7 @@ We will update this page and its revision date when our practices change. Change
 
 Contact Information
 
-GhostWorks Lab
+Ghostworks Lab
 Salt Lake City, Utah
 
 Website: www.ghostworkslab.com

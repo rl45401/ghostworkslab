@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { products, productPage, listingFor } from './products.mjs';
+import { withSiteHeader } from './site-chrome.mjs';
 
 // Cloudflare Pages: run node scripts/build-site.mjs and publish dist.
 const root = new URL('../', import.meta.url);
@@ -15,7 +16,7 @@ const support = 'support/belt-gizmo-v2/';
 const manual = support + 'belt-gizmo-v2-manual.pdf';
 // Retired firmware must not survive a rebuild of an existing output directory.
 await rm(new URL(support + 'updater/firmware/', output), { recursive: true, force: true });
-for (const item of ['index.html', 'logo.png', 'version.json', 'manifest.json', 'firmware']) {
+for (const item of ['index.html', 'logo.png', 'belt.js', 'md5.js', 'version.json', 'manifest.json', 'firmware']) {
   const path = support + 'updater/' + item;
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
 }
@@ -24,9 +25,15 @@ for (const item of ['index.html', 'logo.png', 'version.json', 'manifest.json', '
 const pocket = 'support/rgb-pocket-gizmo/';
 const pocketManual = pocket + 'rgb-pocket-gizmo-manual.pdf';
 await rm(new URL(pocket + 'updater/firmware/', output), { recursive: true, force: true });
-for (const item of ['index.html', 'logo.png', 'stk500.js', 'version.json', 'firmware']) {
+for (const item of ['index.html', 'logo.png', 'pocket.js', 'stk500.js', 'version.json', 'firmware']) {
   const path = pocket + 'updater/' + item;
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
+}
+
+// Both updaters share the site's top bar and footer.
+for (const page of [support + 'updater/index.html', pocket + 'updater/index.html']) {
+  const html = await readFile(new URL(page, root), 'utf8');
+  await writeFile(new URL(page, output), withSiteHeader(html, page.replace('/index.html', '')));
 }
 
 // Give each PDF revision a fresh URL, even if the firmware version hasn't changed.
@@ -118,7 +125,7 @@ for (const [slug, source] of pages) {
   <meta name="twitter:card" content="${product ? 'summary_large_image' : 'summary'}">
   <script type="application/ld+json">${schema}</script>`;
   // Cloudflare Pages redirects .html requests to extensionless paths.
-  const html = source.replace(/  <link rel="canonical"[^>]*>\n/, '')
+  const html = withSiteHeader(source, slug).replace(/  <link rel="canonical"[^>]*>\n/, '')
     .replaceAll(`href="/${manual}"`, `href="/${revisions.get(manual)}"`)
     .replaceAll(`href="/${pocketManual}"`, `href="/${revisions.get(pocketManual)}"`)
     .replaceAll('href="index.html', 'href="/')
@@ -134,11 +141,15 @@ ${entries.join('\n')}
 </urlset>
 `);
 await save('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
-await save('404.html', `<!DOCTYPE html>
+await save('404.html', withSiteHeader(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Ghostworks Lab</title><link rel="stylesheet" href="/policy.css"></head>
-<body><main class="policy-shell"><div class="policy-document">
+<body>
+  <!-- site-header -->
+<main class="policy-shell"><div class="policy-document">
 <p class="eyebrow">Ghostworks Lab · 404</p><h1>Page not found</h1>
 <p>That page has vanished. <a href="/">Return to the workshop</a> or <a href="/#shop">shop all gear</a>.</p>
-</div></main></body></html>`);
+</div></main>
+  <!-- site-footer -->
+</body></html>`, '404'));

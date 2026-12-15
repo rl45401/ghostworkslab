@@ -30,7 +30,7 @@ For multiple items, use the shopping bag and review the combined total. Contact 
 
 Delivery Times
 
-Delivery estimates depend on processing, destination, and carrier transit. They are not a separate delivery guarantee from GhostWorks Lab. Weather, holidays, and customs can affect delivery. If your order is late or missing, contact us by email so we can help.
+Delivery estimates depend on processing, destination, and carrier transit. They are not a separate delivery guarantee from Ghostworks Lab. Weather, holidays, and customs can affect delivery. If your order is late or missing, contact us by email so we can help.
 
 Address Accuracy
 
@@ -58,7 +58,7 @@ Complete regular store purchases in our Ecwid checkout. Available payment method
 
 Payment Security
 
-Card payments through Stripe are processed within the Ecwid checkout flow. Etsy processes its own marketplace payments separately. GhostWorks Lab does not directly store full card numbers or banking credentials. Do not send payment credentials in a message or email.
+Card payments through Stripe are processed within the Ecwid checkout flow. Etsy processes its own marketplace payments separately. Ghostworks Lab does not directly store full card numbers or banking credentials. Do not send payment credentials in a message or email.
 
 Sales Tax
 
@@ -72,7 +72,7 @@ Contact Information
 
 For direct order support, email us with your order number. For Etsy purchases, use Help with Order on Etsy.
 
-GhostWorks Lab
+Ghostworks Lab
 Salt Lake City, Utah
 
 Website: www.ghostworkslab.com

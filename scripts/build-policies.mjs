@@ -85,34 +85,24 @@ function renderPolicy(config, text) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${escapeHtml(config.label)} for GhostWorks Lab orders and website visitors.">
-  <title>${escapeHtml(config.label)} | GhostWorks Lab</title>
+  <meta name="description" content="${escapeHtml(config.label)} for Ghostworks Lab orders and website visitors.">
+  <title>${escapeHtml(config.label)} | Ghostworks Lab</title>
   <link rel="canonical" href="https://ghostworkslab.com/${config.output}">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="stylesheet" href="policy.css">
 </head>
 <body>
-  <header class="policy-header">
-    <nav class="policy-nav" aria-label="Policy navigation">
-      <a class="policy-brand" href="index.html"><img src="logo.png" alt=""><span>GhostWorks Lab</span></a>
-      <a class="back-link" href="index.html#shop">Back to products</a>
-    </nav>
-  </header>
+  <!-- site-header -->
   <main class="policy-shell">
     <article class="policy-document">
-      <p class="eyebrow">GhostWorks Lab policies</p>
+      <p class="eyebrow">Ghostworks Lab policies</p>
       <h1>${escapeHtml(title)}</h1>
       <p class="last-updated">${escapeHtml(updated)}</p>
       ${body}
     </article>
   </main>
-  <footer class="policy-footer">
-    <div class="policy-footer-inner">
-      <span>GhostWorks Lab · Salt Lake City, Utah</span>
-      <span><a href="about.html">About</a> · <a href="shipping.html">Shipping &amp; Payment</a> · <a href="returns.html">Returns &amp; Warranty</a> · <a href="privacy.html">Privacy</a> · <a href="index.html#shop">Shop direct</a></span>
-    </div>
-  </footer>
+  <!-- site-footer -->
 </body>
 </html>
 `;

@@ -1,20 +1,3 @@
-.site-header .nav { padding: 6px 0; }
-.site-header .nav-links {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  width: 100%;
-  max-width: 1080px;
-  gap: 4px;
-}
-.site-header .nav-links a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 6px 4px;
-  text-align: center;
-  border-radius: 4px;
-}
 .seasonal-masthead {
   --season-background: #183c32;
   --season-accent: #bd302b;
@@ -54,11 +37,7 @@ html[data-season="new-year"] .seasonal-masthead {
 }
 html[data-season="new-year"] .site-header { border-bottom-color: #b68a38; }
 html[data-season="new-year"] .site-footer { border-top: 6px solid #b68a38; }
-@media (max-width: 960px) {
-  .site-header .nav-links { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; }
-}
 @media (max-width: 600px) {
-  .site-header .nav-links a { font-size: .8rem; padding-inline: 0; }
   html[data-season] .seasonal-masthead { padding: 24px; }
   html[data-season] .seasonal-masthead h1 { font-size: 2rem; }
   .seasonal-logo { width: 72px; height: 72px; }
@@ -75,18 +54,9 @@ html[data-season="holiday"] {
 }
 
 /* Candy-cane hazard tape on the header and footer */
-html[data-season="holiday"] .site-header {
-  border-bottom: 7px solid transparent;
-  border-image: repeating-linear-gradient(-45deg, var(--berry) 0 12px, var(--snow) 12px 24px, var(--holly) 24px 36px, var(--snow) 36px 48px) 7;
-}
 html[data-season="holiday"] .site-footer {
   border-top: 8px solid transparent;
   border-image: repeating-linear-gradient(-45deg, var(--berry) 0 12px, var(--snow) 12px 24px, var(--holly) 24px 36px, var(--snow) 36px 48px) 8;
-}
-html[data-season="holiday"] .nav-links a:hover,
-html[data-season="holiday"] .nav-links a:focus-visible {
-  background: var(--holly);
-  box-shadow: 0 0 0 2px var(--tinsel) inset;
 }
 
 /* Masthead: night shift at the firehouse, with an ectoplasmic glow */

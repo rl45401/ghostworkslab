@@ -38,39 +38,10 @@ a {
   color: inherit;
 }
 
-.policy-header {
-  border-bottom: 3px solid var(--ink);
-  background: rgba(234, 212, 164, 0.94);
-}
-
-.policy-nav,
 .policy-shell,
 .policy-footer-inner {
   width: min(100% - 32px, var(--max-width));
   margin: 0 auto;
-}
-
-.policy-nav {
-  min-height: 74px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.policy-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 900;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.policy-brand img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
 }
 
 .back-link {
@@ -232,18 +203,6 @@ p {
 @media (max-width: 600px) {
   h1 { font-size: 1.9rem; }
   h2 { font-size: 1.3rem; }
-  .policy-nav {
-    min-height: 0;
-    padding: 12px 0;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .policy-brand img {
-    width: 42px;
-    height: 42px;
-  }
-
   .back-link {
     width: 100%;
     text-align: center;
