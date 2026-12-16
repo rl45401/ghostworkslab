@@ -1,6 +1,6 @@
 // RGB Pocket Gizmo (Arduino Nano, ATmega328P): flashes the release HEX over
 // the Nano's STK500 bootloader. The page itself is /assets/updater.js.
-import { parseHex, Stk500, flashImage, sha256, UpdaterError } from './stk500.js?v=2';
+import { parseHex, Stk500, flashImage, sha256, UpdaterError } from './stk500.js?v=3';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Newer Optiboot bootloader first. The older Nano bootloader is nominally
@@ -67,34 +67,80 @@ async function loadFirmware(release) {
   return parseHex(text);
 }
 
+// USB chips Pocket Gizmo controllers use, for the support details.
+const CHIPS = { 0x0403: 'FTDI', 0x1a86: 'CH340 (WCH)', 0x10c4: 'CP210x (Silicon Labs)', 0x2341: 'Arduino' };
+const hex4 = n => n === undefined ? '?' : n.toString(16).padStart(4, '0');
+
+// A plain-text record of the attempt, so a failed update can be diagnosed
+// from what the visitor copies. No personal information goes in it.
+function startLog(port, release) {
+  const t0 = performance.now();
+  const lines = [];
+  const note = text => {
+    if (lines.length < 400) lines.push(`${((performance.now() - t0) / 1000).toFixed(1)}s ${text}`);
+  };
+  const info = port.getInfo?.() || {};
+  const platform = navigator.userAgentData?.platform || navigator.platform || '?';
+  const browser = (navigator.userAgentData?.brands || []).map(b => `${b.brand} ${b.version}`).join(', ') || navigator.userAgent;
+  note(`RGB Pocket Gizmo updater, firmware ${release.version}`);
+  note(`${platform}; ${browser}`);
+  note(`USB ${hex4(info.usbVendorId)}:${hex4(info.usbProductId)} ${CHIPS[info.usbVendorId] || ''}`.trim());
+  return { note, text: () => lines.join('\n') };
+}
+
 export async function flash(port, release, { progress }) {
   progress(0, 'Downloading firmware');
   const image = await loadFirmware(release);
+  const log = startLog(port, release);
   let io;
+  let answered = false;
+  let failure;
   try {
-    let stk;
+    // Try each bootloader speed. If the gizmo answers at one but the update
+    // keeps dropping out, carry on to the next: a USB chip that can't match
+    // one speed exactly may manage another.
     for (const baud of BAUDS) {
-      progress(0, 'Connecting to the gizmo');
+      progress(0, answered ? 'Trying again at another speed' : 'Connecting to the gizmo');
       io = new SerialIO(port);
       await io.open(baud);
       await io.reset();
-      stk = new Stk500(io);
-      if (await stk.sync()) break;
-      await io.close();
-      io = null;
-      stk = null;
+      const stk = new Stk500(io, { log: log.note });
+      if (!await stk.sync()) {
+        log.note(`No answer at ${baud} baud`);
+        await io.close();
+        io = null;
+        continue;
+      }
+      answered = true;
+      log.note(`Bootloader answered at ${baud} baud`);
+      try {
+        await flashImage(stk, image, {
+          onStage: stage => { log.note(stage); progress(stage === 'Checking what was written' ? 0.5 : 0, stage); },
+          onProgress: (part, f) => progress(part === 'write' ? f / 2 : 0.5 + f / 2),
+        });
+        await io.close();
+        io = null;
+        return 'The gizmo is restarting. Unplug it from the computer and plug it back into your power bank.';
+      } catch (error) {
+        log.note(`Stopped at ${baud} baud: ${error.message} (retries ${stk.retries}, restarts ${stk.restarts})`);
+        failure = error;
+        await io.close().catch(() => {});
+        io = null;
+        if (error.final || !(error instanceof UpdaterError)) break;
+      }
     }
-    if (!stk) {
-      throw new UpdaterError('The gizmo didn’t answer.',
+    if (!answered) {
+      failure = new UpdaterError('The gizmo didn’t answer.',
         'Unplug it, plug it back in, wait for the startup sweep, then try again. Check you chose the right device, and try another cable or USB port.');
     }
-    await flashImage(stk, image, {
-      onStage: stage => progress(stage === 'Checking what was written' ? 0.5 : 0, stage),
-      onProgress: (part, f) => progress(part === 'write' ? f / 2 : 0.5 + f / 2),
-    });
-    await io.close();
-    io = null;
-    return 'The gizmo is restarting. Unplug it from the computer and plug it back into your power bank.';
+    failure.details = log.text();
+    throw failure;
+  } catch (error) {
+    if (!error.details) {
+      log.note(`Error: ${error.message}`);
+      error.details = log.text();
+    }
+    throw error;
   } finally {
     if (io) await io.close().catch(() => {});
   }

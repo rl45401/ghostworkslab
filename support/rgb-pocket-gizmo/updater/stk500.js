@@ -17,7 +17,7 @@ export const NANO = {
 };
 
 export class UpdaterError extends Error {
-  constructor(message, hint) { super(message); this.hint = hint; }
+  constructor(message, hint, { final = false } = {}) { super(message); this.hint = hint; this.final = final; }
 }
 
 function dropout(error) {
@@ -70,6 +70,7 @@ export class Stk500 {
     this.readSize = NANO.pageSize; // shrinks if long replies keep losing bytes
     this.restarts = 0;    // restarts into the bootloader, for the log
     this.stuck = 0;       // restarts since the last step that worked
+    this.where = '';      // what's being done, for the log
   }
 
   // Older Nano bootloaders, or a marginal USB link, can lose the odd byte of
@@ -88,7 +89,7 @@ export class Stk500 {
       } catch (error) {
         if (attempt >= attempts) throw dropout(error);
         this.retries++;
-        this.log(`Retrying after: ${error.message}`);
+        this.log(`Retrying ${this.where} after: ${error.message}`);
         onRetry(error);
         await this.io.drain();
         if (!await this.sync(1500) && !await this.restart()) throw dropout(error);
@@ -140,6 +141,7 @@ export class Stk500 {
   }
 
   async signature() {
+    this.where = 'signature';
     const sig = await this.retry(() => this.command([STK.READ_SIGN], 3));
     return [...sig].map(b => b.toString(16).padStart(2, '0')).join('');
   }
@@ -155,6 +157,7 @@ export class Stk500 {
     for (let p = 0; p < pages; p++) {
       const page = new Uint8Array(pageSize).fill(0xff);
       page.set(image.subarray(p * pageSize, (p + 1) * pageSize));
+      this.where = `write page ${p + 1}/${pages}`;
       await this.retry(async () => {
         await this.loadAddress(p * pageSize);
         await this.command([STK.PROG_PAGE, 0, pageSize, 0x46, ...page], 0, 2000);
@@ -172,6 +175,7 @@ export class Stk500 {
       const pageEnd = Math.min((p + 1) * pageSize, image.length);
       for (let at = p * pageSize; at < pageEnd;) {
         const start = at;
+        this.where = `check page ${p + 1}/${pages}`;
         await this.retry(async () => {
           const expected = image.subarray(start, Math.min(start + this.readSize, pageEnd));
           await this.loadAddress(start);
@@ -197,12 +201,12 @@ export class Stk500 {
 
 // Flash a HEX image: check the chip, write, read back, restart.
 export async function flashImage(stk, image, { onStage = () => {}, onProgress = () => {} } = {}) {
-  if (image.length > NANO.maxBytes) throw new UpdaterError('This firmware is too large for the gizmo.');
+  if (image.length > NANO.maxBytes) throw new UpdaterError('This firmware is too large for the gizmo.', '', { final: true });
   onStage('Checking the controller');
   const sig = await stk.signature();
   if (!NANO.signatures.includes(sig)) {
     throw new UpdaterError(`This doesn't look like a Pocket Gizmo controller (chip ${sig}).`,
-      'Make sure you picked the right device in the list.');
+      'Make sure you picked the right device in the list.', { final: true });
   }
   onStage('Writing firmware');
   await stk.write(image, { onProgress: f => onProgress('write', f) });

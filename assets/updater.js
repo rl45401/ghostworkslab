@@ -5,7 +5,8 @@
 //   check(port, release)                       -> text describing what's installed
 //
 // progress(fraction, stage) moves the bar; stage is optional. An error with a
-// `hint` is already written for visitors and is shown as is.
+// `hint` is already written for visitors and is shown as is. An error with
+// `details` (plain text) also gets a box the visitor can copy for support.
 
 const $ = id => document.getElementById(id);
 
@@ -65,7 +66,34 @@ export function startUpdater(adapter) {
     const title = document.createElement('b');
     title.textContent = message;
     box.append(title, document.createElement('br'), hint);
+    if (error?.details) box.append(detailsBox(error.details));
     box.hidden = false;
+  }
+
+  function detailsBox(text) {
+    const wrap = document.createElement('details');
+    wrap.className = 'support-log';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Details for Ghostworks Lab support';
+    const note = document.createElement('p');
+    note.textContent = 'Still stuck? Copy this and email it to Charlie@ghostworkslab.com. It only describes the connection and the update, nothing personal.';
+    const pre = document.createElement('pre');
+    pre.textContent = text;
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'btn quiet';
+    copy.textContent = 'Copy details';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = 'Copied';
+      } catch {
+        getSelection().selectAllChildren(pre);
+        copy.textContent = 'Press Ctrl+C or ⌘C to copy';
+      }
+    });
+    wrap.append(summary, note, pre, copy);
+    return wrap;
   }
 
   // Ask the visitor to pick the gizmo, then run one job with the page locked.
