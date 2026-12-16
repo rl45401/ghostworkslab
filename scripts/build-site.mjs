@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
 import { products, productPage, listingFor } from './products.mjs';
 import { withSiteHeader } from './site-chrome.mjs';
 
@@ -30,6 +31,26 @@ for (const item of ['index.html', 'logo.png', 'pocket.js', 'stk500.js', 'version
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
 }
 
+// Belt Gizmo V2 app demo: the exact web app built into the current release,
+// unpacked from its firmware image, so the demo always matches what customers
+// get. Away from a real gizmo the app runs its own built-in simulator.
+const demo = support + 'app/index.html';
+{
+  const { builds } = JSON.parse(await readFile(new URL(support + 'updater/manifest.json', root), 'utf8'));
+  const image = builds[0].parts.find(part => !/(bootloader|partitions|boot_app0)\.bin$/.test(part.path));
+  const bin = await readFile(new URL(support + 'updater/' + image.path, root));
+  const gzip = Buffer.from([0x1f, 0x8b, 0x08]);
+  const apps = [];
+  for (let at = bin.indexOf(gzip); at >= 0; at = bin.indexOf(gzip, at + 1)) {
+    let html;
+    try { html = gunzipSync(bin.subarray(at)); } catch { continue; }
+    if (html.includes('SIMULATED PROTON PACK')) apps.push(html);
+  }
+  if (apps.length !== 1) throw new Error(`Expected one web app in ${image.path}, found ${apps.length}`);
+  await mkdir(new URL(support + 'app/', output), { recursive: true });
+  await writeFile(new URL(demo, output), apps[0]);
+}
+
 // Both updaters share the site's top bar and footer.
 for (const page of [support + 'updater/index.html', pocket + 'updater/index.html']) {
   const html = await readFile(new URL(page, root), 'utf8');
@@ -51,7 +72,7 @@ const origin = 'https://ghostworkslab.com';
 const save = (file, text) => writeFile(new URL(file, output), text);
 await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf'].map(path =>
   `/${path}\n  Cache-Control: no-cache, must-revalidate\n`
-).join('\n'));
+).concat(`/${support}app/*\n  Cache-Control: no-cache, must-revalidate\n  X-Robots-Tag: noindex\n`).join('\n'));
 const home = await readFile(new URL('index.html', root), 'utf8');
 const pages = new Map([['', home]]);
 for (const slug of ['about', 'privacy', 'shipping', 'returns', 'support', 'belt-gizmo-v2']) {

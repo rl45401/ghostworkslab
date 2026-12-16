@@ -295,3 +295,61 @@
 @media (max-width: 600px) {
   .motion .zoom-img { transform: scale(calc(.6 + var(--p, 1) * 1.15)); }
 }
+
+/* ---------- Try it: the real app in a phone frame ---------- */
+.try { padding: clamp(60px, 9vw, 120px) 0 clamp(40px, 6vw, 80px); }
+.try-stage { display: grid; grid-template-columns: auto minmax(0, 420px); gap: clamp(32px, 6vw, 90px); align-items: center; justify-content: center; width: min(100% - 40px, 1100px); margin: 0 auto; }
+.phone {
+  position: relative;
+  width: min(390px, 100vw - 56px);
+  height: min(780px, 82vh);
+  height: min(780px, 82svh);
+  padding: 12px;
+  border-radius: 54px;
+  background: linear-gradient(150deg, #2b3430, #0d1110 60%);
+  box-shadow: 0 0 0 1px #3a4a42, 0 40px 120px rgba(120, 212, 35, .22), inset 0 0 0 2px #050706;
+}
+.phone iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 42px; background: #0a0d0c; }
+.phone-cover {
+  position: absolute;
+  inset: 12px;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 36px;
+  border: 0;
+  border-radius: 42px;
+  background: linear-gradient(180deg, transparent 55%, rgba(9, 12, 11, .78));
+  cursor: pointer;
+}
+.phone-cover span {
+  padding: 14px 28px;
+  border-radius: 999px;
+  color: #0b1a06;
+  background: var(--ecto);
+  box-shadow: 0 0 34px rgba(157, 248, 90, .45);
+  font: 850 1.05rem system-ui, sans-serif;
+}
+.phone-cover:is(:hover, :focus-visible) span { background: #c3ff99; }
+.phone.live .phone-cover { display: none; }
+.try-tips { margin: 0; padding: 0; list-style: none; counter-reset: tip; }
+.try-tips li { position: relative; padding: 16px 0 16px 56px; border-top: 1px solid #1f2c26; color: var(--dim); counter-increment: tip; }
+.try-tips li::before {
+  content: counter(tip);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #2e5a40;
+  border-radius: 50%;
+  color: var(--ecto);
+  font-weight: 850;
+}
+.try-tips b { color: var(--white); }
+.try-links { margin-top: 40px; text-align: center; }
+.try-fine { width: min(100% - 40px, 620px); margin: 18px auto 0; text-align: center; }
+@media (max-width: 900px) {
+  .try-stage { grid-template-columns: 1fr; justify-items: center; }
+}

@@ -65,6 +65,16 @@
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
 
+  // The app demo starts behind a cover, so scrolling the page past it doesn't
+  // get caught inside the app. One tap hands it over.
+  for (const cover of document.querySelectorAll('.phone-cover')) {
+    cover.addEventListener('click', () => {
+      const phone = cover.closest('.phone');
+      phone.classList.add('live');
+      phone.querySelector('iframe').focus();
+    });
+  }
+
   // ---------------------------------------------------------------- video
   const film = document.getElementById('film');
   if (!film) return;

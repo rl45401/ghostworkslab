@@ -9,8 +9,8 @@
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
   <link rel="stylesheet" href="/policy.css">
-  <link rel="stylesheet" href="/assets/v2/v2.css?v=1">
-  <script src="/assets/v2/v2.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/v2/v2.css?v=2">
+  <script src="/assets/v2/v2.js?v=2" defer></script>
 </head>
 <body class="v2">
   <!-- site-header -->
@@ -24,6 +24,7 @@
         <div class="hero-actions">
           <a class="cta" href="#preorder">Preorder · $159.99</a>
           <a class="ghost-link" href="#story">See what it does</a>
+          <a class="ghost-link" href="#try-it">Try the app</a>
         </div>
       </div>
       <div class="film" id="film">
@@ -118,6 +119,29 @@
           <li><b>Pattern Studio.</b> Build your own from 12 tube effects and 13 LED effects, or paint up to 16 steps by hand.</li>
         </ul>
       </div>
+    </section>
+
+    <!-- Try it: the real app from the firmware, running its built-in simulator -->
+    <section class="try" id="try-it" aria-labelledby="try-title">
+      <header class="section-head" data-scroll="enter">
+        <p class="kicker">Try it now</p>
+        <h2 id="try-title">Take it for a spin.</h2>
+        <p>This is the actual app from the gizmo’s firmware, running a simulated gizmo right here in your browser. Press the buttons, mix colors, build a pattern, or fire a simulated proton pack.</p>
+      </header>
+      <div class="try-stage">
+        <div class="phone" data-scroll="enter">
+          <iframe src="/support/belt-gizmo-v2/app/" title="Belt Gizmo V2 app running in simulator mode" loading="lazy"></iframe>
+          <button type="button" class="phone-cover"><span>Tap to try it</span></button>
+        </div>
+        <ol class="try-tips" data-scroll="enter">
+          <li><b>Press SW1 and SW2.</b> Open the Dev Hardware Bar, or tap the buttons on the board drawing. SW1 changes the color theme, SW2 the pattern.</li>
+          <li><b>MIX.</b> Change the tubes’ color, speed and brightness on the fly.</li>
+          <li><b>STUDIO.</b> Tap + NEW, then paint the tubes right on the board.</li>
+          <li><b>PACK.</b> Pick a power level and hold to fire. Keep holding to push the pack into overheat.</li>
+        </ol>
+      </div>
+      <p class="try-links"><a class="cta" href="/support/belt-gizmo-v2/app/" target="_blank" rel="noopener">Open it full screen</a></p>
+      <p class="fine try-fine">Simulator only: it doesn’t connect to a gizmo or a pack. Patterns you save stay in this browser.</p>
     </section>
 
     <!-- Specs -->
