@@ -1,6 +1,6 @@
 // RGB Pocket Gizmo (Arduino Nano, ATmega328P): flashes the release HEX over
 // the Nano's STK500 bootloader. The page itself is /assets/updater.js.
-import { parseHex, Stk500, flashImage, sha256, UpdaterError } from './stk500.js';
+import { parseHex, Stk500, flashImage, sha256, UpdaterError } from './stk500.js?v=2';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Newer Optiboot bootloader first. The older Nano bootloader is nominally

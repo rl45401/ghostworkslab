@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/assets/updater.css?v=1">
   <script type="module">
     import { startUpdater } from '/assets/updater.js?v=1';
-    import * as pocket from './pocket.js?v=1';
+    import * as pocket from './pocket.js?v=2';
     startUpdater(pocket);
   </script>
 </head>
@@ -99,6 +99,8 @@
         <p>The updater talks to the gizmo during the first second after it restarts. Unplug the gizmo, plug it back in, wait for the startup sweep to finish, and click <b>Install firmware</b> again. Make sure the gizmo is unplugged from the power bank. If it still fails, try a different cable or USB port.</p></details>
       <details><summary>It stopped partway through</summary>
         <p>Don’t panic. The part of the controller that receives updates can’t be overwritten from this page, so an interrupted update can simply be run again. Unplug the gizmo, plug it back in, reload this page and start over. The lights may stay dark until the update completes.</p></details>
+      <details><summary>“The connection to the gizmo kept dropping out” or “The update didn’t finish”</summary>
+        <p>The USB link is losing data. The updater retries and restarts the gizmo on its own, so this only shows when the link is very unreliable. Plug the gizmo straight into the computer, not a hub, dock, keyboard or adapter, and try a different USB port. Use a short USB data cable (some cables only charge). Then reload the page and run the update again.</p></details>
       <details><summary>The Frozen Empire Ring isn’t there or won’t change color</summary>
         <p>Click <b>Check my gizmo’s version</b> above. If it doesn’t say 2.1.1, run the update again. The Frozen Empire Ring is pattern 1, right after Ecto Storm. Press COLOR (SW1) to change its color. Before 2.1.0 it was always white.</p></details>
     </section>

@@ -20,6 +20,12 @@ export class UpdaterError extends Error {
   constructor(message, hint) { super(message); this.hint = hint; }
 }
 
+function dropout(error) {
+  if (error instanceof UpdaterError) return error;
+  return new UpdaterError('The connection to the gizmo kept dropping out.',
+    'Plug the gizmo straight into the computer, not a hub, dock or adapter, using a short USB data cable. Then reload the page and try again. Nothing is harmed: an interrupted update can always be run again.');
+}
+
 // Parse Intel HEX into a flat image starting at address 0.
 export function parseHex(text) {
   const bytes = new Map();
@@ -62,28 +68,48 @@ export class Stk500 {
     this.log = log;
     this.retries = 0;
     this.readSize = NANO.pageSize; // shrinks if long replies keep losing bytes
+    this.restarts = 0;    // restarts into the bootloader, for the log
+    this.stuck = 0;       // restarts since the last step that worked
   }
 
   // Older Nano bootloaders, or a marginal USB link, can lose the odd byte of
   // a reply. Writing or reading a page again is harmless, so on a short or
   // garbled reply: drop what's left, re-sync with the bootloader, try again.
+  // Both bootloaders give up and start the gizmo's program when a command
+  // arrives garbled (Optiboot within 16 ms, the older one after 5 bad bytes),
+  // so if re-syncing fails, restart the gizmo into its bootloader and carry on
+  // from the same page.
   async retry(step, attempts = 8, onRetry = () => {}) {
     for (let attempt = 1; ; attempt++) {
       try {
-        return await step();
+        const result = await step();
+        this.stuck = 0;
+        return result;
       } catch (error) {
-        if (attempt >= attempts) {
-          if (error instanceof UpdaterError) throw error;
-          throw new UpdaterError('The connection to the gizmo kept dropping out.',
-            'Unplug it, plug it straight into the computer (not a hub) with another USB cable if you have one, reload the page and try again.');
-        }
+        if (attempt >= attempts) throw dropout(error);
         this.retries++;
         this.log(`Retrying after: ${error.message}`);
         onRetry(error);
         await this.io.drain();
-        if (!await this.sync(1500)) throw error;
+        if (!await this.sync(1500) && !await this.restart()) throw dropout(error);
       }
     }
+  }
+
+  // Gives up after 8 restarts in a row that don't get the update moving again.
+  async restart() {
+    while (this.io.reset && this.stuck < 8) {
+      this.stuck++;
+      this.restarts++;
+      this.log('Restarting the gizmo into its bootloader');
+      await this.io.reset();
+      if (!await this.sync()) continue;
+      try {
+        await this.command([STK.ENTER_PROGMODE]);
+        return true;
+      } catch { /* garbled again: restart again */ }
+    }
+    return false;
   }
 
   async command(bytes, replyLength = 0, timeout = 1000) {
@@ -182,7 +208,9 @@ export async function flashImage(stk, image, { onStage = () => {}, onProgress = 
   await stk.write(image, { onProgress: f => onProgress('write', f) });
   onStage('Checking what was written');
   await stk.verify(image, { onProgress: f => onProgress('verify', f) });
-  await stk.finish();
+  // Everything is written and checked. If the goodbye gets lost, the
+  // bootloader starts the new firmware on its own anyway.
+  await stk.finish().catch(() => {});
 }
 
 export async function sha256(text) {
