@@ -7,7 +7,7 @@ export const HEADER_MARKER = '<!-- site-header -->';
 const links = [
   ['shop', '/#shop', 'Shop'],
   ['pocket-rgb', '/#pocket-rgb', 'RGB Pocket'],
-  ['pocket', '/#pocket', 'Pocket Kit'],
+  ['pocket', '/#pocket', 'Pocket Gizmo'],
   ['belt', '/#belt', 'Belt'],
   ['lifegard-ii', '/#lifegard-ii', 'Lifegard II'],
   ['gallery', '/#gallery', 'Gallery'],

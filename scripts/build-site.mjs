@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-import { products, productPage, listingFor } from './products.mjs';
+import { products, productPage, listingFor, priceText } from './products.mjs';
 import { withSiteHeader } from './site-chrome.mjs';
 
 // Cloudflare Pages: run node scripts/build-site.mjs and publish dist.
@@ -86,6 +86,13 @@ for (const product of products) {
   listings.set(product.slug, listing);
   pages.set(product.slug, productPage(product, listing));
 }
+pages.set('', home.replace(/<!-- price:([\w-]+)(?:,([\w-]+))? -->/g, (_, slug, assembledSlug) => {
+  const listing = listings.get(slug);
+  const assembled = assembledSlug && listings.get(assembledSlug);
+  if (assembledSlug && !assembled.price) return '';
+  const prices = priceText(assembled ? { ...listing, assembledPrice: assembled.price } : listing);
+  return prices ? `<p>${prices}</p>` : '';
+}));
 
 const lab = {
   '@type': 'OnlineStore', '@id': origin + '/#lab', name: 'Ghostworks Lab',

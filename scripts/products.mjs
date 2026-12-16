@@ -11,11 +11,11 @@ export const products = [
   },
   {
     slug: 'pocket-gizmo-kit', id: '842156678',
-    name: 'Pocket Gizmo DIY Kit', format: 'Unassembled electronics',
+    name: 'Single-Color Pocket Gizmo', format: 'DIY kit or fully assembled',
     image: 'pocket-gizmo-white-board.jpeg',
-    description: 'Build a Frozen Empire-inspired Pocket Gizmo with a black V1 or white V2 board. Choose one of six colors for all 16 LEDs and cycle through 10 patterns.',
-    question: 'Is the Pocket Gizmo kit ready to install?',
-    answer: 'No. You solder, wire and test the board. The Arduino Nano ships preprogrammed, so no firmware upload is required. Supply your own tools, power source, costume pocket and mounting hardware.',
+    description: 'Choose a DIY kit or a fully assembled Frozen Empire-inspired Pocket Gizmo. Both offer a black V1 or white V2 board, 16 LEDs in one of six colors and 10 patterns.',
+    question: 'What changes with assembly?',
+    answer: 'With the DIY kit, you solder, wire and test the board. Choose fully assembled and we do that for you. Both include a preprogrammed Arduino Nano, backing plate and controller cover. You supply the power source, costume pocket and mounting hardware.',
     related: 'rgb-pocket-gizmo',
   },
   {
@@ -74,12 +74,27 @@ export async function listingFor(product, home) {
       throw new Error('Unverified product or USD price');
     }
     const stock = offer.availability?.split('/').pop();
-    return { href, price: Number(offer.price).toFixed(2), stock: Object.hasOwn(stockLabels, stock) ? stock : null };
+    const listing = { href, price: Number(offer.price).toFixed(2), stock: Object.hasOwn(stockLabels, stock) ? stock : null };
+    // Ecwid's Offer covers the kit. Only add the fixed USD charge shown on the assembly choice.
+    if (product.slug === 'pocket-gizmo-kit') {
+      const label = html.match(/<label\b[^>]*>\s*Fully assembled\s*([\s\S]*?)<\/label>/i)?.[1];
+      const extra = label?.match(/class="option-surcharge__value">\+\$(\d+(?:\.\d{1,2})?)<\/span>/)?.[1];
+      listing.assembledPrice = extra ? (Number(offer.price) + Number(extra)).toFixed(2) : null;
+      if (!extra) console.warn('No verified Pocket Gizmo assembly surcharge; showing the starting price only.');
+    }
+    return listing;
   } catch (error) {
     // Keep the shop accessible during an Ecwid outage without fabricating an offer.
     console.warn('No verified offer for ' + product.slug + ': ' + error.message);
     return { href };
   }
+}
+
+export function priceText({ price, assembledPrice }) {
+  if (!price) return '';
+  if (assembledPrice === undefined) return `<strong>$${price} USD</strong>`;
+  if (assembledPrice === null) return `From <strong>$${price} USD</strong>`;
+  return `DIY kit <strong>$${price}</strong><br>Fully assembled <strong>$${assembledPrice}</strong>`;
 }
 
 export function productPage(product, listing) {
@@ -106,7 +121,7 @@ export function productPage(product, listing) {
       <div class="product-details">
         <img src="/assets/${image}" alt="${name} (finished example)">
         <div>
-          ${price ? `<p><strong>$${price} USD</strong>${stock ? ' · ' + stockLabels[stock] : ''}</p>` : ''}
+          ${price ? `<p>${priceText(listing)}${stock ? ' · ' + stockLabels[stock] : ''}</p>` : ''}
           <a class="back-link" href="${href}">${price ? 'View in shop' : 'View price and order'}</a>
           <h2>${question}</h2>
           <p>${answer}</p>
