@@ -1,7 +1,7 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "released": "2026-12-15",
-  "file": "firmware/2.1.0/RGBPocketGizmo-2.1.0.hex",
-  "bytes": 12370,
-  "sha256": "938919ffcf8362ee1330aaf666b6f6033349fdcd43b81670255d1cc6191794ec"
+  "file": "firmware/2.1.1/RGBPocketGizmo-2.1.1.hex",
+  "bytes": 12564,
+  "sha256": "9fd81d70fdebee4cb41d0e76ceb42dc19529e771079a55103d02a7e44a4fb1f5"
 }

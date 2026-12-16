@@ -22,8 +22,13 @@ The page must be served over **https://** (or localhost) for Web Serial.
 2. In Arduino IDE (board **Arduino Nano**), choose **Sketch → Export Compiled Binary**. Use the `.ino.hex` file, **not** `.with_bootloader.hex`.
 3. Copy it to `firmware/<version>/RGBPocketGizmo-<version>.hex`.
 4. Update `version.json`: `version`, `released`, `file`, `bytes` (program size Arduino reports), and `sha256` (`shasum -a 256 <file>`).
-5. Update the "New in…" line in `index.html` and the "New in firmware" section of `/support.html`. The version and date on both pages come from `version.json`.
-6. Keep new patterns at the **end** of the pattern table, so saved pattern numbers keep their meaning. If the order has to change (2.1.0 moved the Frozen Empire Ring to pattern 1), bump `EEPROM_MAGIC_VALUE` and translate old numbers in `loadSavedSettings()`, as 2.1.0 does with `fromOldOrder()`.
+5. Update the "New in…" line and the troubleshooting answers in `index.html`, and the "New in firmware" section and the Firmware and Manual version labels in `/support.html`. The version and date on both pages are also filled in from `version.json`.
+6. Update the manual (`../manual/manual.html`): the version in the header, every page footer and the specifications, the "What's new" note, and every page the change touches. Rebuild the PDF (see Manual below) and check nothing spills off a page.
+7. Build the site, commit, push, and check the live updater installs the new version and the live manual shows it.
+
+Every firmware change goes through all of these steps. The website, the manual and the support page always describe the firmware the updater installs.
+
+Keep new patterns at the **end** of the pattern table, so saved pattern numbers keep their meaning. If the order has to change (2.1.0 moved the Frozen Empire Ring to pattern 1), bump `EEPROM_MAGIC_VALUE` and translate old numbers in `loadSavedSettings()`, as 2.1.0 does with `fromOldOrder()`.
 
 Only the release named in `version.json` is served. A Cloudflare Pages function (`functions/support/rgb-pocket-gizmo/updater/firmware/[[file]].js`) returns 404 for anything else.
 
