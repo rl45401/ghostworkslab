@@ -1,6 +1,6 @@
 // RGB Pocket Gizmo (Arduino Nano, ATmega328P): flashes the release HEX over
 // the Nano's STK500 bootloader. The page itself is /assets/updater.js.
-import { parseHex, Stk500, flashImage, sha256, UpdaterError } from './stk500.js?v=3';
+import { parseHex, Stk500, flashImage, sha256, UpdaterError } from './stk500.js?v=4';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Newer Optiboot bootloader first. The older Nano bootloader is nominally
@@ -32,20 +32,27 @@ class SerialIO {
     const until = Date.now() + timeout;
     while (this.buffer.length < count) {
       const left = until - Date.now();
-      if (left <= 0) throw new Error('timeout');
+      if (left <= 0) {
+        const got = this.buffer.slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join(' ');
+        throw new Error(this.buffer.length ? `timeout (got ${this.buffer.length} of ${count}: ${got})` : 'timeout (no reply)');
+      }
       await new Promise(resolve => { this.wake = resolve; setTimeout(resolve, left); });
       this.wake = null;
     }
     return Uint8Array.from(this.buffer.splice(0, count));
   }
-  async drain() { await sleep(15); this.buffer = []; }
+  async drain(ms = 15) { await sleep(ms); this.buffer = []; }
   text() { return String.fromCharCode(...this.buffer); }
   // Toggling DTR/RTS restarts the Nano, which starts its bootloader.
-  async reset() {
+  // Optiboot (the "new bootloader") blinks the LED for about 0.4 s before it
+  // reads anything, and anything sent meanwhile piles up and gets cut short,
+  // so wait that out. It still listens for most of a second afterwards, and
+  // the older bootloader waits longer still.
+  async reset(settleMs = 450) {
     await this.port.setSignals({ dataTerminalReady: false, requestToSend: false });
     await sleep(250);
     await this.port.setSignals({ dataTerminalReady: true, requestToSend: true });
-    await sleep(50);
+    await sleep(settleMs);
     this.buffer = [];
   }
   async close() {

@@ -98,12 +98,16 @@ export class Stk500 {
   }
 
   // Gives up after 8 restarts in a row that don't get the update moving again.
+  // Each restart waits a different time before saying hello, in case a
+  // bootloader starts up slower or faster than expected.
   async restart() {
+    const settle = [450, 650, 300];
     while (this.io.reset && this.stuck < 8) {
+      const wait = settle[this.stuck % settle.length];
       this.stuck++;
       this.restarts++;
-      this.log('Restarting the gizmo into its bootloader');
-      await this.io.reset();
+      this.log(`Restarting the gizmo into its bootloader (wait ${wait} ms)`);
+      await this.io.reset(wait);
       if (!await this.sync()) continue;
       try {
         await this.command([STK.ENTER_PROGMODE]);
@@ -123,16 +127,19 @@ export class Stk500 {
     return reply.slice(1, 1 + replyLength);
   }
 
-  // The bootloader only listens for about a second after a reset.
+  // Say hello until the bootloader answers. One hello at a time, with time
+  // for a slow USB link to answer: if hellos pile up while the bootloader
+  // isn't reading, it can be left holding half of one, and Optiboot quits as
+  // soon as the next command doesn't fit (see SerialIO.reset in pocket.js).
   async sync(windowMs = 2000) {
     const until = Date.now() + windowMs;
     while (Date.now() < until) {
       await this.io.drain();
       await this.io.write(Uint8Array.of(STK.GET_SYNC, STK.EOP));
       try {
-        const reply = await this.io.read(2, 150);
+        const reply = await this.io.read(2, 300);
         if (reply[0] === STK.INSYNC && reply[1] === STK.OK) {
-          await this.io.drain();
+          await this.io.drain(60); // any late answer to an earlier hello
           return true;
         }
       } catch { /* no answer yet */ }
