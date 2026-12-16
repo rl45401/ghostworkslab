@@ -29,7 +29,7 @@
     <section class="card" aria-labelledby="latest-title">
       <h2 id="latest-title">Latest firmware</h2>
       <div class="ver"><b id="ver">—</b><small id="date"></small></div>
-      <p>Your saved patterns and settings are kept when you update.</p>
+      <p>New in 1.2.0: a <b>Slow Blink</b> mode for the E-box (one second on, one second off). In the app, the drawing of the gizmo stays in view while you scroll, and zooms in on the tubes, the static LEDs or the E-box while you edit them. Your saved patterns and settings are kept when you update.</p>
       <div class="check">
         <button class="btn quiet" id="check-btn" disabled>Check my gizmo’s version</button>
         <span id="installed" role="status"></span>
@@ -102,6 +102,8 @@
         <p>Put the controller into download mode by hand. Unplug it, then hold the tiny <b>B</b> (BOOT) button on the XIAO controller (you may need to take its cover off) while you plug the cable back in. Release the button and click <b>Install firmware</b> again. When the update finishes, unplug and replug the gizmo to restart it.</p></details>
       <details><summary>It stopped partway through</summary>
         <p>Don’t panic. In most cases an interrupted update can simply be run again. Unplug the gizmo, plug it back in, reload this page and start over. If the computer can’t find it any more, use the download-mode steps above.</p></details>
+      <details><summary>The app doesn’t show what’s new</summary>
+        <p>The app is built into the firmware, so it updates with it. Switch the gizmo off and on, join its Wi-Fi again and reload <b>http://192.168.4.1</b>. Slow Blink is in the E-box <b>MODE</b> list in MIX and STUDIO. If the app still looks the same, click <b>Check my gizmo’s version</b> above: the update may not have finished, so run it again.</p></details>
       <details><summary>After updating, the gizmo won’t start or acts strangely</summary>
         <p>Run the update again with <b>Repair: erase everything first</b> ticked. That wipes the controller clean and reinstalls everything. Your custom patterns and settings will be erased, but you can re-import your backup from <b>SETTINGS → IMPORT JSON</b>. You’ll also need to re-enter your GPStar pack’s Wi-Fi name and password in the <b>PACK</b> tab.</p></details>
     </section>
