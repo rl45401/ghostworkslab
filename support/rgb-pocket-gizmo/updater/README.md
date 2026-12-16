@@ -2,7 +2,7 @@
 
 A self-contained page in the Support section. Visitors plug in their Pocket Gizmo, open the page in Chrome or Edge, and click INSTALL FIRMWARE.
 
-The page works the same way as the Belt Gizmo V2 updater: both use `/assets/updater.js` and `/assets/updater.css`, and the site build adds the site's top bar and footer. `pocket.js` is this product's part.
+The page works the same way as the Belt Gizmo V2 updater: both use `/assets/updater.js` and `/assets/updater.css`, and the site build adds the site's top bar and footer. `pocket.js` is this product's small part. The Nano flashing code is shared with the Single-Color Pocket Gizmo updater (`../../pocket-gizmo/updater/`): `/assets/nano-updater.js` holds the serial connection, bootloader speeds, retries and support details, and `/assets/stk500.js` the bootloader protocol. A fix there fixes both updaters.
 
 The Pocket Gizmo runs on an Arduino Nano (ATmega328P), not an ESP32, so it can't use esptool. `stk500.js` talks to the Nano's own serial bootloader (the STK500 v1 protocol used by Arduino IDE) over Web Serial:
 

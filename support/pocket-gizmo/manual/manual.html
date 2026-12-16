@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Single-Color Pocket Gizmo Operator's Manual · Ghostworks Lab</title>
+<!--
+  Source for support/pocket-gizmo/pocket-gizmo-manual.pdf.
+  Rebuild with: node scripts/build-pocket-manual.mjs pocket-gizmo
+-->
+<style>
+  @page { size: Letter; margin: 0; }
+  :root {
+    --ink: #15201b; --dim: #5d6a64; --rule: #dfe5e2; --green: #1f9e4c; --ecto: #5dff94; --amber: #ff9a1f;
+    --dark: #0a0f0d; --display: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --body: "Avenir Next", "Helvetica Neue", Arial, sans-serif; --mono: Menlo, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font: 10.5pt/1.5 var(--body); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 8.5in; height: 11in; position: relative; overflow: hidden; page-break-after: always; padding: 0.95in 0.75in 0.8in; }
+  .page:last-child { page-break-after: auto; }
+
+  /* running header and footer */
+  .head { position: absolute; top: 0.35in; left: 0.75in; right: 0.75in; display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--rule); padding-bottom: 8px; font: 7.5pt var(--mono); color: var(--dim); letter-spacing: .04em; }
+  .head img { width: 22px; }
+  .head b { font: 700 9pt var(--body); color: var(--ink); letter-spacing: 0; }
+  .foot { position: absolute; bottom: 0.4in; left: 0.75in; right: 0.75in; display: flex; justify-content: space-between; font: 7.5pt var(--mono); color: var(--dim); }
+
+  .section { font: 700 8pt var(--mono); color: var(--green); letter-spacing: .1em; margin: 0 0 2px; }
+  h1 { font: 800 30pt/1.05 var(--display); letter-spacing: -.02em; margin: 0; }
+  .lede-sub { color: var(--dim); margin: 2px 0 10px; font-size: 11pt; }
+  .rule { height: 3px; width: 60px; background: var(--ink); margin: 0 0 18px; box-shadow: 60px 1px 0 -1px var(--rule); position: relative; }
+  .rule::after { content: ""; position: absolute; left: 66px; right: -6.2in; top: 1px; height: 1px; background: var(--rule); }
+  h2 { font: 700 13pt var(--display); margin: 18px 0 6px; }
+  h3 { font: 700 10.5pt var(--display); margin: 12px 0 3px; }
+  p { margin: 0 0 8px; }
+  .lede { font-size: 12pt; line-height: 1.45; }
+  ul, ol { margin: 0 0 8px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 9.5pt; }
+  th { text-align: left; font: 700 7.5pt var(--mono); color: var(--dim); letter-spacing: .06em; padding: 6px 8px; border-bottom: 2px solid var(--ink); }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:nth-child(even) td { background: #f6f8f7; }
+  td.n { font: 700 9pt var(--mono); color: var(--green); width: 30px; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid #0002; }
+  .fine { font-size: 8.5pt; color: var(--dim); }
+  .callout { border-left: 3px solid var(--amber); background: #fff6ea; padding: 9px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 9.5pt; }
+  .callout.green { border-color: var(--green); background: #ecf8f0; }
+  .two { display: grid; grid-template-columns: 1fr 2.6in; gap: 22px; align-items: start; }
+  .photo { width: 100%; border-radius: 6px; display: block; }
+  .caption { font-size: 8pt; color: var(--dim); font-style: italic; margin-top: 4px; text-align: center; }
+  b, strong { font-weight: 700; }
+  .key { font: 700 8.5pt var(--mono); background: #eef2f0; border: 1px solid #cfd8d4; border-radius: 4px; padding: 0 5px; }
+
+  /* contents */
+  .toc { list-style: none; padding: 0; margin: 10px 0 0; }
+  .toc li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--rule); margin: 0; font-size: 11pt; }
+  .toc .num { font: 700 8.5pt var(--mono); color: var(--green); width: 26px; }
+  .toc .dots { flex: 1; }
+  .toc .pg { font: 9pt var(--mono); color: var(--dim); }
+
+  /* ring diagram */
+  .ringrow { display: flex; gap: 14px; align-items: center; margin: 10px 0; }
+  .ringrow .arrow { font: 700 16pt var(--mono); color: var(--dim); }
+
+  /* cover */
+  .cover { background: var(--dark); color: #e6efeb; padding: 0.7in 0.75in;
+    background-image: linear-gradient(#18221e 1px, transparent 1px), linear-gradient(90deg, #18221e 1px, transparent 1px); background-size: 28px 28px; }
+  .cover .brandrow { display: flex; align-items: center; gap: 20px; }
+  .cover .brandrow img { width: 1.6in; }
+  .cover .brand { font: 700 13pt var(--body); color: var(--ecto); }
+  .cover .meta { font: 8.5pt var(--mono); color: #8c9a94; letter-spacing: .08em; margin-top: 2px; }
+  .cover h1 { font: 800 42pt/1 var(--display); color: #fff; margin-top: 0.45in; }
+  .cover h1 span { color: var(--amber); display: block; }
+  .cover .tag { font-size: 12.5pt; color: #c9d4cf; max-width: 3.1in; margin-top: 18px; line-height: 1.5; }
+  .cover .hero2 { position: absolute; right: 0.75in; top: 7.2in; width: 2.2in; border-radius: 6px; border: 1px solid #26332d; }
+  .cover .hero { position: absolute; right: 0.75in; top: 4.55in; width: 3.2in; border-radius: 6px; border: 1px solid #26332d; }
+  .cover .facts { position: absolute; left: 0.75in; bottom: 1.15in; font-size: 9.5pt; }
+  .cover .facts div { margin-bottom: 8px; }
+  .cover .facts small { display: block; font: 700 7pt var(--mono); color: var(--ecto); letter-spacing: .1em; }
+  .cover .facts b { color: #fff; }
+  .cover .legal { position: absolute; left: 0.75in; bottom: 0.5in; font: 7pt var(--mono); color: #5f6d67; }
+  table.patterns td { padding: 3.5px 8px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="page cover">
+  <div class="brandrow">
+    <img src="img/logo.png" alt="Ghostworks Lab">
+    <div><div class="brand">Ghostworks Lab</div><div class="meta">OPERATOR'S MANUAL &nbsp;·&nbsp; FIRMWARE 2.0.0</div></div>
+  </div>
+  <h1>Single-Color<span>Pocket Gizmo</span></h1>
+  <p class="tag">One button and 20 patterns, including the movie-accurate Frozen Empire Ring. Power, wearing, and updating from your web browser. For the black V1 and white V2 boards.</p>
+  <img class="hero" src="img/board-white.jpg" alt="White V2 Pocket Gizmo board with all 16 white LEDs lit">
+  <img class="hero2" src="img/board-black.jpg" alt="Black V1 Pocket Gizmo board with all 16 white LEDs lit">
+  <div class="facts">
+    <div><small>LIGHTS</small><b>16 LEDs</b>, one color</div>
+    <div><small>CONTROL</small><b>PATTERN</b> button</div>
+    <div><small>PATTERNS</small><b>20</b>, Frozen Empire Ring first</div>
+    <div><small>POWER</small><b>5 V</b></div>
+  </div>
+  <div class="legal">Fan-made prop electronics. Not affiliated with Sony Pictures.</div>
+</section>
+
+<!-- 2 · Contents -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">CONTENTS</p>
+  <h1>In this manual</h1>
+  <p class="lede-sub">Everything you need to run, wear and update your gizmo</p>
+  <div class="rule"></div>
+  <ul class="toc">
+    <li><span class="num">01</span><span class="dots">Meet your Pocket Gizmo</span><span class="pg">3</span></li>
+    <li><span class="num">02</span><span class="dots">Power and first start</span><span class="pg">4</span></li>
+    <li><span class="num">03</span><span class="dots">Patterns</span><span class="pg">5</span></li>
+    <li><span class="num">04</span><span class="dots">The Frozen Empire Ring</span><span class="pg">6</span></li>
+    <li><span class="num">05</span><span class="dots">Wearing and care</span><span class="pg">7</span></li>
+    <li><span class="num">06</span><span class="dots">Updating the firmware</span><span class="pg">8</span></li>
+    <li><span class="num">07</span><span class="dots">Update disclaimer</span><span class="pg">9</span></li>
+    <li><span class="num">08</span><span class="dots">Troubleshooting</span><span class="pg">10</span></li>
+    <li><span class="num">09</span><span class="dots">Specifications</span><span class="pg">11</span></li>
+  </ul>
+  <div class="callout green" style="margin-top:26px"><b>What's new in firmware 2.0.0:</b> <b>20 patterns</b>, up from 10. Pattern 1, the one a new gizmo starts on, is the movie's <b>Frozen Empire Ring</b>. Patterns 11 to 20 are new Ghostbusters patterns. Every light can now dim smoothly, so chases leave fading tails and the new patterns glow, flicker and fade. Hold PATTERN for a second to jump back to pattern 1. Single Dot Chase was retired: the Frozen Empire Ring is its movie-accurate opposite. Updating keeps the pattern you had.</div>
+  <div class="foot"><span>Firmware 2.0.0</span><span>2</span></div>
+</section>
+
+<!-- 3 · Meet -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 01</p>
+  <h1>Meet your Pocket Gizmo</h1>
+  <p class="lede-sub">The lights, the button and the brain</p>
+  <div class="rule"></div>
+  <div class="two">
+    <div>
+      <p class="lede">The Single-Color Pocket Gizmo is a wearable prop light, inspired by the gizmo in <i>Ghostbusters: Frozen Empire</i>. It slips into a jacket pocket and glows through the pocket window.</p>
+      <p><b>The lights.</b> Sixteen LEDs of one color, the color you chose when you ordered, run around the edge of the board. Together they play the animations.</p>
+      <p><b>One button.</b> <b>SW1</b> is the <b>PATTERN</b> button (labelled PATTERN on the white V2 board). It changes the animation.</p>
+      <p><b>The brain.</b> An Arduino Nano runs the lights. Its USB port can power the gizmo, and it's also how you update the firmware.</p>
+      <p><b>Memory.</b> The gizmo remembers your pattern. Unplug it and it comes back on the same one.</p>
+      <p><b>Two boards, one gizmo.</b> The black V1 and white V2 boards work exactly the same way and run the same firmware.</p>
+    </div>
+    <div>
+      <img class="photo" src="img/board-white.jpg" alt="">
+      <p class="caption">White V2: the lights, the Ghostworks Lab logo, PATTERN (SW1), the J1 power terminal and the Nano.</p>
+      <img class="photo" src="img/board-black.jpg" alt="" style="margin-top:10px">
+      <p class="caption">Black V1: the same controls in a different layout.</p>
+    </div>
+  </div>
+  <h2>The button at a glance</h2>
+  <table>
+    <tr><th>DO THIS</th><th>WHAT HAPPENS</th></tr>
+    <tr><td><b>Press and let go</b></td><td>Next pattern. It changes when you let go. After pattern 20 it goes back to pattern 1.</td></tr>
+    <tr><td><b>Hold for 1 second</b></td><td>All the lights flash once and the gizmo jumps straight back to <b>pattern 1</b>, the Frozen Empire Ring.</td></tr>
+  </table>
+  <p class="fine">Your pattern is saved about two seconds after your last press. If you unplug the gizmo the instant you press the button, it may come back on the previous pattern.</p>
+  <div class="foot"><span>Firmware 2.0.0</span><span>3</span></div>
+</section>
+
+<!-- 4 · Power -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 02</p>
+  <h1>Power and first start</h1>
+  <p class="lede-sub">5 V in, lights on</p>
+  <div class="rule"></div>
+  <p class="lede">The gizmo runs on <b>5 volts</b>. There's no power switch: it turns on when power is connected and off when it's disconnected.</p>
+  <h2>Two ways to power it</h2>
+  <ul>
+    <li><b>The Nano's USB port</b> (both boards). Use a USB cable from a USB power bank, a phone charger, or a computer on the bench.</li>
+    <li><b>The J1 screw terminal</b> (white V2 board). Wire a <b>regulated 5 V</b> supply to it, plus to <b>+</b> and minus to <b>&minus;</b>. J1 feeds the Nano's 5 V line directly, with no regulator in between.</li>
+  </ul>
+  <div class="callout"><b>Never more than 5 volts on J1.</b> A 9 V battery, a 12 V supply or four fresh AA cells (about 6 V) can destroy the Nano and the lights. Use a USB power bank with a USB-to-wire lead, or a 5 V regulator. Check the polarity before you connect. Don't power J1 and the USB port at the same time.</div>
+  <h2>Choosing a power bank</h2>
+  <p>The gizmo draws little current. The firmware limits it to about nine lights' worth at once, even when every light is on. Almost any phone power bank will run it all day.</p>
+  <p><b>Watch out for auto-off.</b> Some power banks switch themselves off when the device plugged in draws only a little current. If your gizmo goes dark after a few seconds or minutes, use a power bank with an <b>always-on</b> or <b>low-current</b> mode.</p>
+  <h2>First start: the self-test</h2>
+  <p>Each time it powers up, the gizmo plays a self-test of about four seconds. The lights sweep on one by one around the board, the whole board flashes, the lights fill outward from the middle, odd and even lights blink in turn, and a final flash. <b>Every light should take part.</b> Then it starts your saved pattern. A new gizmo starts on <b>pattern 1, the Frozen Empire Ring</b>.</p>
+  <div class="foot"><span>Firmware 2.0.0</span><span>4</span></div>
+</section>
+
+<!-- 5 · Patterns -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 03</p>
+  <h1>Patterns</h1>
+  <p class="lede-sub">20 animations on the PATTERN button</p>
+  <div class="rule" style="margin-bottom:10px"></div>
+  <table class="patterns" style="font-size:9pt">
+    <tr><th>#</th><th>PATTERN</th><th>WHAT IT DOES</th></tr>
+    <tr><td class="n">1</td><td><b>Frozen Empire Ring</b> <span class="fine">MOVIE</span></td><td>Every light on, with one dark light gliding around the board, as seen in the movie. The pattern a new gizmo starts on</td></tr>
+    <tr><td class="n">2</td><td><b>Long Tail Chase</b> </td><td>A light races around the board with a long fading tail</td></tr>
+    <tr><td class="n">3</td><td><b>Opposite Double Chase</b> </td><td>Two lights chase on opposite sides of the board</td></tr>
+    <tr><td class="n">4</td><td><b>Bounce With Tail</b> </td><td>A light with a short tail bounces from end to end</td></tr>
+    <tr><td class="n">5</td><td><b>Fill And Drain</b> </td><td>The board fills one light at a time, then empties</td></tr>
+    <tr><td class="n">6</td><td><b>Scanner Sweep</b> </td><td>A fast scanner sweeps back and forth</td></tr>
+    <tr><td class="n">7</td><td><b>Random Sparkle</b> </td><td>Random twinkles that fade away</td></tr>
+    <tr><td class="n">8</td><td><b>Alternating Halves</b> </td><td>Each half of the board blinks in turn</td></tr>
+    <tr><td class="n">9</td><td><b>Center Split</b> </td><td>Two lights split from the middle and run outward</td></tr>
+    <tr><td class="n">10</td><td><b>Pulse Wave</b> </td><td>Every fourth light steps around the board</td></tr>
+    <tr><td class="n">11</td><td><b>PKE Meter</b> <span class="fine">NEW</span></td><td>A reading climbs both sides of the board, wavers, and spikes to the top when it finds something</td></tr>
+    <tr><td class="n">12</td><td><b>Proton Stream</b> <span class="fine">NEW</span></td><td>A white-hot head whips around the board trailing a crackling, flickering stream</td></tr>
+    <tr><td class="n">13</td><td><b>Cyclotron &rsquo;84</b> <span class="fine">NEW</span></td><td>The four corners glow up and fade in turn, like the 1984 proton pack</td></tr>
+    <tr><td class="n">14</td><td><b>Afterlife Cyclotron</b> <span class="fine">NEW</span></td><td>Spins up from a slow turn to a blur, holds, then winds down and rests</td></tr>
+    <tr><td class="n">15</td><td><b>Cross the Streams</b> <span class="fine">NEW</span></td><td>Two streams race up both sides and meet at the top: strobe, sparks, darkness, repeat</td></tr>
+    <tr><td class="n">16</td><td><b>Ghost Trap</b> <span class="fine">NEW</span></td><td>A ghost drifts around, the trap opens below, pulls it in and snaps shut, then its light blinks</td></tr>
+    <tr><td class="n">17</td><td><b>Ecto-1 Lightbar</b> <span class="fine">NEW</span></td><td>Two beams sweep around like the roof beacon, with a double strobe</td></tr>
+    <tr><td class="n">18</td><td><b>Pack Overheat</b> <span class="fine">NEW</span></td><td>The heartbeat races and burns brighter, the warning strobe kicks in, then it vents and steams out</td></tr>
+    <tr><td class="n">19</td><td><b>Frozen Empire Freeze</b> <span class="fine">NEW</span></td><td>Ice creeps down both sides and glints, then cracks and shatters light by light</td></tr>
+    <tr><td class="n">20</td><td><b>Spectral Apparition</b> <span class="fine">NEW</span></td><td>Two ghosts drift around the board, fading in and out, with the odd possessed flicker</td></tr>
+    </table>
+  <p class="fine">Patterns 2 to 10 are the gizmo's original patterns, at their original speeds, now with fading tails. Every pattern starts fresh each time you select it. After pattern 20, PATTERN goes back to pattern 1. Hold PATTERN for a second to jump straight to pattern 1.</p>
+  <div class="foot"><span>Firmware 2.0.0</span><span>5</span></div>
+</section>
+
+<!-- 6 · Frozen Empire Ring -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 04</p>
+  <h1>The Frozen Empire Ring</h1>
+  <p class="lede-sub">Pattern 1, the look from the movie</p>
+  <div class="rule"></div>
+  <p class="lede">Every light glows, and a single light goes dark. That dark spot glides around the board, and each light fades back in smoothly behind it.</p>
+  <div class="ringrow"><svg class="ring" width="140" height="140" viewBox="0 0 150 150"><rect width="150" height="150" rx="10" fill="#0a0f0d"/><circle cx="19" cy="19" r="10" fill="#1d2421"/><circle cx="47" cy="19" r="10" fill="#ffffff"/><circle cx="75" cy="19" r="10" fill="#ffffff"/><circle cx="103" cy="19" r="10" fill="#ffffff"/><circle cx="131" cy="19" r="10" fill="#ffffff"/><circle cx="131" cy="47" r="10" fill="#ffffff"/><circle cx="131" cy="75" r="10" fill="#ffffff"/><circle cx="131" cy="103" r="10" fill="#ffffff"/><circle cx="131" cy="131" r="10" fill="#ffffff"/><circle cx="103" cy="131" r="10" fill="#ffffff"/><circle cx="75" cy="131" r="10" fill="#ffffff"/><circle cx="47" cy="131" r="10" fill="#ffffff"/><circle cx="19" cy="131" r="10" fill="#ffffff"/><circle cx="19" cy="103" r="10" fill="#ffffff"/><circle cx="19" cy="75" r="10" fill="#ffffff"/><circle cx="19" cy="47" r="10" fill="#6f7572"/></svg><span class="arrow">→</span><svg class="ring" width="140" height="140" viewBox="0 0 150 150"><rect width="150" height="150" rx="10" fill="#0a0f0d"/><circle cx="19" cy="19" r="10" fill="#6f7572"/><circle cx="47" cy="19" r="10" fill="#1d2421"/><circle cx="75" cy="19" r="10" fill="#ffffff"/><circle cx="103" cy="19" r="10" fill="#ffffff"/><circle cx="131" cy="19" r="10" fill="#ffffff"/><circle cx="131" cy="47" r="10" fill="#ffffff"/><circle cx="131" cy="75" r="10" fill="#ffffff"/><circle cx="131" cy="103" r="10" fill="#ffffff"/><circle cx="131" cy="131" r="10" fill="#ffffff"/><circle cx="103" cy="131" r="10" fill="#ffffff"/><circle cx="75" cy="131" r="10" fill="#ffffff"/><circle cx="47" cy="131" r="10" fill="#ffffff"/><circle cx="19" cy="131" r="10" fill="#ffffff"/><circle cx="19" cy="103" r="10" fill="#ffffff"/><circle cx="19" cy="75" r="10" fill="#ffffff"/><circle cx="19" cy="47" r="10" fill="#ffffff"/></svg><span class="arrow">→</span><svg class="ring" width="140" height="140" viewBox="0 0 150 150"><rect width="150" height="150" rx="10" fill="#0a0f0d"/><circle cx="19" cy="19" r="10" fill="#ffffff"/><circle cx="47" cy="19" r="10" fill="#6f7572"/><circle cx="75" cy="19" r="10" fill="#1d2421"/><circle cx="103" cy="19" r="10" fill="#ffffff"/><circle cx="131" cy="19" r="10" fill="#ffffff"/><circle cx="131" cy="47" r="10" fill="#ffffff"/><circle cx="131" cy="75" r="10" fill="#ffffff"/><circle cx="131" cy="103" r="10" fill="#ffffff"/><circle cx="131" cy="131" r="10" fill="#ffffff"/><circle cx="103" cy="131" r="10" fill="#ffffff"/><circle cx="75" cy="131" r="10" fill="#ffffff"/><circle cx="47" cy="131" r="10" fill="#ffffff"/><circle cx="19" cy="131" r="10" fill="#ffffff"/><circle cx="19" cy="103" r="10" fill="#ffffff"/><circle cx="19" cy="75" r="10" fill="#ffffff"/><circle cx="19" cy="47" r="10" fill="#ffffff"/></svg></div>
+  <p class="fine">Illustration of the white V2 board: the dark light moves about 14 places a second, all the way around the board in just over a second.</p>
+  <h2>How to select it</h2>
+  <ol>
+    <li>It's <b>pattern 1</b>, the one a new gizmo starts on.</li>
+    <li>From any other pattern, <b>hold PATTERN for a second</b>. The lights flash once and the ring starts. Or press PATTERN until every light is on with one dark light circling. It comes right after Spectral Apparition.</li>
+    <li>That's it. The gizmo remembers it, so it comes back on this pattern next time you power it up.</li>
+  </ol>
+  <div class="callout">With 15 of its 16 lights on, the ring runs each light a little softer, so it's no brighter than the other patterns.</div>
+  <div class="callout green"><b>Don't see it?</b> The Frozen Empire Ring needs firmware 2.0.0 or later. If your gizmo has only 10 patterns, update it from the Ghostworks Lab website (section 06). It's free and takes about a minute.</div>
+  <div class="foot"><span>Firmware 2.0.0</span><span>6</span></div>
+</section>
+
+<!-- 7 · Wearing -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 05</p>
+  <h1>Wearing and care</h1>
+  <p class="lede-sub">Pocket, cable and power</p>
+  <div class="rule"></div>
+  <div class="two">
+    <div>
+      <h2 style="margin-top:0">In the pocket</h2>
+      <ul>
+        <li>Slide the gizmo into the pocket with the lights facing out, so they show through the pocket window.</li>
+        <li>Connect the power lead before it goes into the pocket, and point it toward wherever your power bank rides.</li>
+        <li>Route the lead inside the jacket to the power bank, in an inside pocket or on your belt. Leave a little slack so nothing is pulled when you move.</li>
+        <li>Choose your pattern before you suit up. Pressing the button through fabric works, but it's easier on the bench. Holding the button for a second always gets you back to the movie pattern.</li>
+      </ul>
+      <h2>Protect the back</h2>
+      <p>The back of the gizmo has bare solder joints and the Nano. Keep metal away from it: snaps, zips, keys, coins and metal pocket linings can short the electronics. Use the backing plate and controller cover that came with your gizmo.</p>
+      <p class="fine">Ghostworks Lab is not responsible for damage caused by shorts or contact with metal.</p>
+    </div>
+    <div>
+      <img class="photo" src="img/in-pocket.jpg" alt="">
+      <p class="caption">A black V1 Pocket Gizmo glowing through a jacket pocket window.</p>
+    </div>
+  </div>
+  <h2>Care</h2>
+  <ul>
+    <li>Keep it dry. The gizmo isn't waterproof: take it out of the jacket before washing, and keep it away from rain, drinks and fog machines.</li>
+    <li>Don't bend the board or press hard on the LEDs or the Nano's USB port.</li>
+    <li>Unplug cables by the plug, not the wire.</li>
+    <li>Store it somewhere cool and dry, away from loose metal.</li>
+  </ul>
+  <div class="foot"><span>Firmware 2.0.0</span><span>7</span></div>
+</section>
+
+<!-- 8 · Updating -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 06</p>
+  <h1>Updating the firmware</h1>
+  <p class="lede-sub">One click from your web browser</p>
+  <div class="rule"></div>
+  <p class="lede">Ghostworks Lab posts firmware updates with new patterns and fixes in the <b>Support</b> section of the <b>Ghostworks Lab website</b>, with a one-click <b>Firmware Updater</b> page. It runs right in your web browser, so there's nothing to install and no settings to choose. It works with both kinds of Arduino Nano, with the older or the newer bootloader.</p>
+  <h3>Check which version you have</h3>
+  <p>On the Firmware Updater page, click <b>CHECK MY GIZMO'S VERSION</b> with the gizmo plugged into your computer. The original 10-pattern firmware shows as "original firmware". Your saved pattern is kept when you update. (If you were on Single Dot Chase, you come back on the Frozen Empire Ring.)</p>
+  <h2>What you need</h2>
+  <ul>
+    <li>A <b>Windows, Mac, Linux or Chromebook computer</b> with <b>Google Chrome</b> or <b>Microsoft Edge</b>. Phones, iPads, Safari and Firefox can't do this.</li>
+    <li>A <b>USB data cable</b> that fits your Nano. Some cables only charge and can't carry data.</li>
+    <li>About five minutes.</li>
+  </ul>
+  <h2>Step by step</h2>
+  <ol>
+    <li><b>Disconnect the gizmo's battery or power supply.</b> The computer powers it during the update.</li>
+    <li><b>Quit Arduino IDE</b> and any other program that might use the gizmo's USB connection.</li>
+    <li><b>Plug the USB cable</b> into the Nano and into your computer.</li>
+    <li>Open the <b>Single-Color Pocket Gizmo Firmware Updater</b> from the Support section of the Ghostworks Lab website, in Chrome or Edge. (The RGB Pocket Gizmo has its own updater. If you pick the wrong one, the updater checks and stops before changing anything.)</li>
+    <li><b>Read the terms</b>, tick the box to accept them, and click <b>INSTALL FIRMWARE</b>.</li>
+    <li>A window lists the connected devices. Pick the gizmo. It usually shows as <b>USB Serial</b>, <b>USB2.0-Serial</b> or <b>CH340</b>, <b>FT232R USB UART</b>, or <b>cu.usbserial…</b> on a Mac. Click <b>Connect</b>.</li>
+    <li>The update starts on its own and takes about 15 seconds. The lights go out while it writes and checks the new firmware. <b>Don't unplug the gizmo or close the tab</b> until it says the update is complete.</li>
+    <li>The gizmo restarts and plays its self-test. Unplug it and reconnect its power.</li>
+  </ol>
+  <div class="foot"><span>Firmware 2.0.0</span><span>8</span></div>
+</section>
+
+<!-- 9 · Disclaimer -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 07</p>
+  <h1>Update disclaimer</h1>
+  <p class="lede-sub">Please read before you update</p>
+  <div class="rule"></div>
+  <p>Firmware updates are provided free and "as is", without warranty of any kind. Updating is optional and done entirely at your own risk.</p>
+  <p>Ghostworks Lab is not responsible for any loss or damage resulting from updating, attempting to update, or modifying your Pocket Gizmo or its firmware. This includes, but is not limited to:</p>
+  <ul>
+    <li>a controller that no longer starts ("bricked"), or damaged electronics</li>
+    <li>lost settings</li>
+    <li>interrupted updates, wrong or unofficial firmware, firmware installed on any other board, or modified or self-compiled code</li>
+    <li>faulty cables or power, misuse or mistakes, or not following these instructions</li>
+  </ul>
+  <p>Only use firmware from the official Ghostworks Lab website.</p>
+  <h2>If an update is interrupted</h2>
+  <p>The part of the Nano that receives updates (its bootloader) can't be overwritten by the updater. In almost every case an interrupted update can simply be run again: unplug the gizmo, plug it back in, reload the updater page and start over. The lights may stay dark until the update completes.</p>
+  <h2>Building the firmware yourself</h2>
+  <p>Makers who build their own firmware in Arduino IDE should choose the board <b>Arduino Nano</b> with the processor <b>ATmega328P</b>. If upload fails, try <b>ATmega328P (Old Bootloader)</b>. The firmware needs no extra libraries. Changes you make to the code aren't covered by Ghostworks Lab support.</p>
+  <div class="foot"><span>Firmware 2.0.0</span><span>9</span></div>
+</section>
+
+<!-- 10 · Troubleshooting -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 08</p>
+  <h1>Troubleshooting</h1>
+  <p class="lede-sub">Quick fixes for common problems</p>
+  <div class="rule"></div>
+  <table>
+    <tr><th style="width:34%">PROBLEM</th><th>TRY THIS</th></tr>
+    <tr><td><b>Nothing lights up</b></td><td>Check the power: both ends of the cable, that the power bank is on and charged, and on J1 the polarity. Try a phone charger on the Nano's USB port to rule out the power source.</td></tr>
+    <tr><td><b>Goes dark after a while</b></td><td>The power bank has probably switched itself off. Use its always-on or low-current mode, or try a different power bank.</td></tr>
+    <tr><td><b>One light never lights</b></td><td>Watch the self-test at power-up: every light should take part. If one stays dark, check that LED's direction (the longer leg goes to the + side), its resistor, and their solder joints. Kit builders: see the pin list in section 09.</td></tr>
+    <tr><td><b>The button does nothing</b></td><td>The pattern changes when you <b>let go</b>. Press firmly and release. If it still does nothing, check the button's solder joints.</td></tr>
+    <tr><td><b>Doesn't remember my pattern</b></td><td>The gizmo saves about two seconds after your last button press. Wait a moment before unplugging.</td></tr>
+    <tr><td><b>Only 10 patterns, no Frozen Empire Ring</b></td><td>Your gizmo has the original firmware. Update it from the website (section 06).</td></tr>
+    <tr><td><b>Updater can't find the gizmo</b></td><td>Use a data cable, plug straight into the computer, and close Arduino IDE and other serial apps. Older computers may need the CH340 or FTDI USB driver.</td></tr>
+    <tr><td><b>"Failed to open serial port"</b></td><td>Another program or tab is using the gizmo. Close it, unplug and replug the gizmo, reload the page.</td></tr>
+    <tr><td><b>"The gizmo didn't answer"</b></td><td>Unplug and replug the gizmo, wait for the self-test, and click INSTALL FIRMWARE again.</td></tr>
+    <tr><td><b>"This is an RGB Pocket Gizmo"</b></td><td>You're on the wrong updater. Use the RGB Pocket Gizmo updater.</td></tr>
+  </table>
+  <div class="callout green">Still stuck? Email <b>Charlie@ghostworkslab.com</b> and tell us what you see. A short video of the gizmo helps.</div>
+  <div class="foot"><span>Firmware 2.0.0</span><span>10</span></div>
+</section>
+
+<!-- 11 · Specs -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> SINGLE-COLOR POCKET GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 09</p>
+  <h1>Specifications</h1>
+  <p class="lede-sub">The numbers</p>
+  <div class="rule"></div>
+  <table>
+    <tr><th style="width:34%">ITEM</th><th>DETAIL</th></tr>
+    <tr><td><b>Boards</b></td><td>Black V1 or white V2, same functions</td></tr>
+    <tr><td><b>Lights</b></td><td>16 LEDs in one color, each with its own resistor, dimmed by the firmware</td></tr>
+    <tr><td><b>Controller</b></td><td>Arduino Nano (ATmega328P), older or newer bootloader</td></tr>
+    <tr><td><b>Control</b></td><td>PATTERN push button (SW1)</td></tr>
+    <tr><td><b>Patterns</b></td><td>20, starting with the Frozen Empire Ring</td></tr>
+    <tr><td><b>Memory</b></td><td>Saves the pattern through power-off</td></tr>
+    <tr><td><b>Power</b></td><td>5 V through the Nano's USB port, or regulated 5 V on J1 (white V2)</td></tr>
+    <tr><td><b>Firmware</b></td><td>2.0.0, updatable from Chrome or Edge on a computer</td></tr>
+    <tr><td><b>Included</b></td><td>Board (DIY kit or assembled), preprogrammed Arduino Nano, backing plate and controller cover</td></tr>
+    <tr><td><b>Not included</b></td><td>Power source, costume pocket and mounting hardware</td></tr>
+  </table>
+  <h2>Nano pins</h2>
+  <p class="fine" style="margin-bottom:4px">For kit builders and makers. Light 1 is the top-left corner of the white V2 board, and the numbers run clockwise.</p>
+  <table style="font-size:9pt">
+    <tr><th>LIGHTS 1&ndash;6</th><th>LIGHTS 7&ndash;12</th><th>LIGHTS 13&ndash;16</th><th>BUTTON</th></tr>
+    <tr><td>D2 to D7</td><td>D8 to D13</td><td>A0 to A3</td><td>A5 to GND (A4 also works)</td></tr>
+  </table>
+  <p style="margin-top:22px">Ghostworks Lab · Salt Lake City, Utah<br>ghostworkslab.com · Charlie@ghostworkslab.com</p>
+  <p class="fine">Fan-made prop electronics, not affiliated with Sony Pictures. Ghostbusters is a trademark of its respective owner.</p>
+  <div class="foot"><span>Firmware 2.0.0</span><span>11</span></div>
+</section>
+
+</body>
+</html>

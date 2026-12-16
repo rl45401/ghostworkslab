@@ -1,4 +1,4 @@
-// Ghostworks Lab · RGB Pocket Gizmo web updater core.
+// Ghostworks Lab · Pocket Gizmo web updaters (RGB and single-color) core.
 // Talks to the Arduino Nano's serial bootloader (Optiboot or the older
 // ATmegaBOOT) with the STK500 v1 protocol. Transport-agnostic: `io` provides
 // write(Uint8Array), read(count, timeoutMs) and drain().
@@ -130,7 +130,7 @@ export class Stk500 {
   // Say hello until the bootloader answers. One hello at a time, with time
   // for a slow USB link to answer: if hellos pile up while the bootloader
   // isn't reading, it can be left holding half of one, and Optiboot quits as
-  // soon as the next command doesn't fit (see SerialIO.reset in pocket.js).
+  // soon as the next command doesn't fit (see SerialIO.reset in nano-updater.js).
   async sync(windowMs = 2000) {
     const until = Date.now() + windowMs;
     while (Date.now() < until) {

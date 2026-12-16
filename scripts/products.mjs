@@ -21,10 +21,11 @@ export const products = [
       alt: 'Black V1 single-color Pocket Gizmo with white LEDs',
       caption: 'Black V1 board. Both board options are shown here with white LEDs.',
     },
-    description: 'Choose a DIY kit or a fully assembled Frozen Empire-inspired Pocket Gizmo. Both offer a black V1 or white V2 board, 16 LEDs in one of six colors and 10 patterns.',
+    description: 'Choose a DIY kit or a fully assembled Frozen Empire-inspired Pocket Gizmo. Both offer a black V1 or white V2 board, 16 LEDs in one of six colors and 20 patterns, starting with the movie’s Frozen Empire Ring.',
     question: 'What changes with assembly?',
     answer: 'With the DIY kit, you solder, wire and test the board. Choose fully assembled and we do that for you. Both include a preprogrammed Arduino Nano, backing plate and controller cover. You supply the power source, costume pocket and mounting hardware.',
     related: 'rgb-pocket-gizmo',
+    support: '/support#pocket-gizmo',
   },
   {
     slug: 'belt-gizmo-assembled', id: '842167811',

@@ -26,8 +26,17 @@ for (const item of ['index.html', 'logo.png', 'belt.js', 'md5.js', 'version.json
 const pocket = 'support/rgb-pocket-gizmo/';
 const pocketManual = pocket + 'rgb-pocket-gizmo-manual.pdf';
 await rm(new URL(pocket + 'updater/firmware/', output), { recursive: true, force: true });
-for (const item of ['index.html', 'logo.png', 'pocket.js', 'stk500.js', 'version.json', 'firmware']) {
+for (const item of ['index.html', 'logo.png', 'pocket.js', 'version.json', 'firmware']) {
   const path = pocket + 'updater/' + item;
+  await cp(new URL(path, root), new URL(path, output), { recursive: true });
+}
+// Single-Color Pocket Gizmo (black V1 / white V2 boards): same kind of
+// updater and manual. The Nano updater code both use lives in /assets.
+const single = 'support/pocket-gizmo/';
+const singleManual = single + 'pocket-gizmo-manual.pdf';
+await rm(new URL(single + 'updater/firmware/', output), { recursive: true, force: true });
+for (const item of ['index.html', 'logo.png', 'pocket.js', 'version.json', 'firmware']) {
+  const path = single + 'updater/' + item;
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
 }
 
@@ -51,15 +60,15 @@ const demo = support + 'app/index.html';
   await writeFile(new URL(demo, output), apps[0]);
 }
 
-// Both updaters share the site's top bar and footer.
-for (const page of [support + 'updater/index.html', pocket + 'updater/index.html']) {
+// The updaters share the site's top bar and footer.
+for (const page of [support + 'updater/index.html', pocket + 'updater/index.html', single + 'updater/index.html']) {
   const html = await readFile(new URL(page, root), 'utf8');
   await writeFile(new URL(page, output), withSiteHeader(html, page.replace('/index.html', '')));
 }
 
 // Give each PDF revision a fresh URL, even if the firmware version hasn't changed.
 const revisions = new Map();
-for (const [pdf, alias] of [[manual, 'assets/manuals/belt-gizmo-v2.pdf'], [pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf']]) {
+for (const [pdf, alias] of [[manual, 'assets/manuals/belt-gizmo-v2.pdf'], [pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf'], [singleManual, 'assets/manuals/pocket-gizmo.pdf']]) {
   const digest = createHash('sha256').update(await readFile(new URL(pdf, root))).digest('hex').slice(0, 12);
   const revision = pdf.replace('.pdf', `-${digest}.pdf`);
   for (const path of [revision, pdf, alias]) {
@@ -70,7 +79,7 @@ for (const [pdf, alias] of [[manual, 'assets/manuals/belt-gizmo-v2.pdf'], [pocke
 
 const origin = 'https://ghostworkslab.com';
 const save = (file, text) => writeFile(new URL(file, output), text);
-await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf'].map(path =>
+await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf', singleManual, 'assets/manuals/pocket-gizmo.pdf'].map(path =>
   `/${path}\n  Cache-Control: no-cache, must-revalidate\n`
 ).concat(`/${support}app/*\n  Cache-Control: no-cache, must-revalidate\n  X-Robots-Tag: noindex\n`).join('\n'));
 const home = await readFile(new URL('index.html', root), 'utf8');
@@ -159,6 +168,7 @@ for (const [slug, source] of pages) {
   const html = withSiteHeader(source, slug).replace(/  <link rel="canonical"[^>]*>\n/, '')
     .replaceAll(`href="/${manual}"`, `href="/${revisions.get(manual)}"`)
     .replaceAll(`href="/${pocketManual}"`, `href="/${revisions.get(pocketManual)}"`)
+    .replaceAll(`href="/${singleManual}"`, `href="/${revisions.get(singleManual)}"`)
     .replaceAll('href="index.html', 'href="/')
     .replace(/href="(about|privacy|shipping|returns)\.html/g, 'href="/$1')
     .replace('</head>', () => metadata + '\n</head>');
