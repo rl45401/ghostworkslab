@@ -353,3 +353,4 @@
 @media (max-width: 900px) {
   .try-stage { grid-template-columns: 1fr; justify-items: center; }
 }
+.fine a { color: var(--ecto); }
