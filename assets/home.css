@@ -71,10 +71,8 @@ h2 { font-size: 2rem; }
   box-shadow: 0 3px 10px #30240924;
 }
 .showcase-image { background: #20222a; border-radius: 8px 8px 0 0; overflow: hidden; }
-.showcase-image img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-#pocket-rgb img { object-position: center 83%; }
-#belt img { object-position: 42% center; }
-#lifegard-ii img { object-position: right center; }
+.showcase-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.showcase-copy p a { color: #1c573e; text-decoration: underline; }
 .showcase-copy { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 20px; }
 .showcase-copy h2 { font-size: 1.3rem; }
 .eyebrow { font-weight: 800; color: #216142; text-transform: uppercase; font-size: .8rem; }

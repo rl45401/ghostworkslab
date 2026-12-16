@@ -2,7 +2,8 @@ export const products = [
   {
     slug: 'rgb-pocket-gizmo', id: '842159410',
     name: 'RGB Pocket Gizmo', format: 'Fully assembled',
-    image: 'rgb-pocket-gizmo-main.jpeg',
+    image: 'rgb-pocket-gizmo.jpeg',
+    alt: 'RGB Pocket Gizmo with 16 multicolor LEDs surrounding the Ghostworks Lab logo',
     description: 'The assembled RGB Pocket Gizmo has 16 RGB LEDs, 20 patterns and 13 color choices, including Rainbow. The first pattern is the Frozen Empire Ring. Patterns 11 and 16–20 use their own colors.',
     question: 'How do I power the RGB Pocket Gizmo?',
     answer: 'Use the included right-angle USB-C cable with a regulated 5V supply. Some phone power banks switch off at low current. You supply the jacket and pocket.',
@@ -12,7 +13,14 @@ export const products = [
   {
     slug: 'pocket-gizmo-kit', id: '842156678',
     name: 'Single-Color Pocket Gizmo', format: 'DIY kit or fully assembled',
-    image: 'pocket-gizmo-white-board.jpeg',
+    image: 'pocket-gizmo-v2-white.jpeg',
+    alt: 'White V2 single-color Pocket Gizmo with white LEDs',
+    caption: 'White V2 board. Choose one board and select your LED color separately.',
+    secondary: {
+      id: 'black-v1', image: 'pocket-gizmo-v1-black.jpeg',
+      alt: 'Black V1 single-color Pocket Gizmo with white LEDs',
+      caption: 'Black V1 board. Both board options are shown here with white LEDs.',
+    },
     description: 'Choose a DIY kit or a fully assembled Frozen Empire-inspired Pocket Gizmo. Both offer a black V1 or white V2 board, 16 LEDs in one of six colors and 10 patterns.',
     question: 'What changes with assembly?',
     answer: 'With the DIY kit, you solder, wire and test the board. Choose fully assembled and we do that for you. Both include a preprogrammed Arduino Nano, backing plate and controller cover. You supply the power source, costume pocket and mounting hardware.',
@@ -21,7 +29,8 @@ export const products = [
   {
     slug: 'belt-gizmo-assembled', id: '842167811',
     name: 'Ghostbusters II-Inspired Belt Gizmo', format: 'Fully assembled',
-    image: 'ghostbusters-ii-inspired-belt-gizmo-main.jpeg',
+    image: 'gbii-belt-gizmo.jpeg',
+    alt: 'Assembled GBII Belt Gizmo with green top LEDs, red boards and black coiled cable',
     description: 'The assembled Belt Gizmo arrives programmed and tested, with two LED banks and 10 paired patterns. Choose one of five colors for the top seven LEDs.',
     question: 'What do I need to mount the Belt Gizmo?',
     answer: 'You supply the belt, holster and mounting hardware. The electronics set includes the main board, daughter board and black coiled cable.',
@@ -30,7 +39,9 @@ export const products = [
   {
     slug: 'belt-gizmo-kit', id: '842172784',
     name: 'Ghostbusters II-Inspired Belt Gizmo DIY Kit', format: 'Unassembled electronics',
-    image: 'ghostbusters-ii-inspired-belt-gizmo-main.jpeg',
+    image: 'gbii-belt-gizmo.jpeg',
+    alt: 'Finished GBII Belt Gizmo with red boards connected by the coiled power cable',
+    caption: 'Completed build shown. The DIY kit ships unassembled.',
     description: 'Build a Belt Gizmo with two LED banks and 10 paired patterns. The DIY kit includes a main board, a daughter board and the parts to make the power cable.',
     question: 'What skills do I need for the Belt Gizmo kit?',
     answer: 'You solder, wire and test the electronics and build the power cable from the supplied black coiled cord and parts. Programming may also be required. Choose one of five colors for the top seven LEDs. The belt, holster and mounting hardware are not included.',
@@ -39,10 +50,17 @@ export const products = [
   {
     slug: 'lifegard-ii-kit', id: '842722303',
     name: 'Lifegard II DIY Electronics Kit', format: 'Unassembled electronics',
-    image: 'lifegard-ii-assembled-1.jpg',
+    image: 'lifegard-ii-electronics.jpeg',
+    alt: 'Lifegard II electronics board after assembly with the green LED lit',
+    caption: 'Assembled example. The kit ships as unassembled electronics.',
+    secondary: {
+      id: 'example-shell', image: 'lifegard-ii-shell-example.jpeg',
+      alt: 'Example of a Lifegard II board fitted into an open white shell, not included',
+      caption: 'Example installation only. No shell or battery is included. You supply your own shell and may need to modify it to fit the board.',
+    },
     description: 'Build a vintage-inspired prop with Safe, Armed and Alarm/Test modes. In Armed mode, the red LED and buzzer activate after the prop stays still for a preset delay. Electronics only. No shell or enclosure included.',
     question: 'Will the electronics fit my shell?',
-    answer: 'Fit depends on your enclosure. You solder, wire and test the board, follow the programming instructions and adapt your shell as needed. This is not original hardware or equipment for fire, rescue or life safety.',
+    answer: 'This kit is for builders. You supply your own shell and may need to modify it to fit the electronics. You also solder, wire and test the board and follow the programming instructions. This is not original hardware or equipment for fire, rescue or life safety.',
   },
 ];
 
@@ -97,8 +115,15 @@ export function priceText({ price, assembledPrice }) {
   return `DIY kit <strong>$${price}</strong><br>Fully assembled <strong>$${assembledPrice}</strong>`;
 }
 
+function productPhoto({ image, alt, caption }, anchor) {
+  return `<figure${anchor ? ` id="${anchor}"` : ''}>
+          <a href="/assets/${image}" target="_blank" rel="noopener"><img src="/assets/${image}" alt="${alt}"></a>
+          ${caption ? `<figcaption>${caption}</figcaption>` : ''}
+        </figure>`;
+}
+
 export function productPage(product, listing) {
-  const { name, format, image, description, question, answer, related, support } = product;
+  const { name, format, secondary, description, question, answer, related, support } = product;
   const { href, price, stock } = listing;
   const other = products.find(item => item.slug === related);
   return `<!DOCTYPE html>
@@ -119,7 +144,7 @@ export function productPage(product, listing) {
       <h1>${name}</h1>
       <p class="about-lede">${description}</p>
       <div class="product-details">
-        <img src="/assets/${image}" alt="${name} (finished example)">
+        ${productPhoto(product)}
         <div>
           ${price ? `<p>${priceText(listing)}${stock ? ' · ' + stockLabels[stock] : ''}</p>` : ''}
           <a class="back-link" href="${href}">${price ? 'View in shop' : 'View price and order'}</a>
@@ -128,6 +153,7 @@ export function productPage(product, listing) {
           ${support ? `<p><a href="${support}">Manual and firmware updates</a></p>` : ''}
           ${other ? `<p>Compare: <a href="/${other.slug}">${other.name} (${other.format})</a></p>` : ''}
         </div>
+        ${secondary ? productPhoto(secondary, secondary.id) : ''}
       </div>
       <p>Ghostworks Lab makes fan-made props for cosplay and display in Salt Lake City, Utah. Photos show finished examples. DIY kits ship unassembled.</p>
       <a href="/shipping">Shipping and payment</a> · <a href="/returns">Returns and limited warranty</a>

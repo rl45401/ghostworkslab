@@ -81,6 +81,7 @@ for (const slug of ['about', 'privacy', 'shipping', 'returns', 'support', 'belt-
 const listings = new Map();
 for (const product of products) {
   await access(new URL('assets/' + product.image, root));
+  if (product.secondary) await access(new URL('assets/' + product.secondary.image, root));
   if (!home.includes(`href="/${product.slug}"`)) throw new Error('Unlinked: ' + product.slug);
   const listing = await listingFor(product, home);
   listings.set(product.slug, listing);
