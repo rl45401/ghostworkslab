@@ -1,6 +1,9 @@
+// Fixed per-item U.S. rates from Ecwid's Shipping & Pickup tab, not the store default.
 export const products = [
   {
     slug: 'rgb-pocket-gizmo', id: '842159410',
+    usShipping: 18,
+    summary: 'Light up your parka with the assembled RGB Pocket Gizmo: 16 LEDs, 13 color choices and 20 patterns including the Frozen Empire Ring.',
     name: 'RGB Pocket Gizmo', format: 'Fully assembled',
     image: 'rgb-pocket-gizmo.jpeg',
     alt: 'RGB Pocket Gizmo with 16 multicolor LEDs surrounding the Ghostworks Lab logo',
@@ -12,6 +15,8 @@ export const products = [
   },
   {
     slug: 'pocket-gizmo-kit', id: '842156678',
+    usShipping: 10,
+    summary: 'Choose a DIY or assembled single-color Pocket Gizmo with a black V1 or white V2 board, 16 LEDs and 20 patterns including the Frozen Empire Ring.',
     name: 'Single-Color Pocket Gizmo', format: 'DIY kit or fully assembled',
     image: 'pocket-gizmo-v2-white.jpeg',
     alt: 'White V2 single-color Pocket Gizmo with white LEDs',
@@ -29,6 +34,7 @@ export const products = [
   },
   {
     slug: 'belt-gizmo-assembled', id: '842167811',
+    usShipping: 18,
     name: 'Ghostbusters II-Inspired Belt Gizmo', format: 'Fully assembled',
     image: 'gbii-belt-gizmo.jpeg',
     alt: 'Assembled GBII Belt Gizmo with green top LEDs, red boards and black coiled cable',
@@ -39,6 +45,7 @@ export const products = [
   },
   {
     slug: 'belt-gizmo-kit', id: '842172784',
+    usShipping: 18,
     name: 'Ghostbusters II-Inspired Belt Gizmo DIY Kit', format: 'Unassembled electronics',
     image: 'gbii-belt-gizmo.jpeg',
     alt: 'Finished GBII Belt Gizmo with red boards connected by the coiled power cable',
@@ -50,6 +57,8 @@ export const products = [
   },
   {
     slug: 'lifegard-ii-kit', id: '842722303',
+    usShipping: 18,
+    summary: 'Build a Lifegard II prop with Safe, Armed and Alarm/Test modes. This DIY kit includes electronics only. Supply your own shell and adapt it as needed.',
     name: 'Lifegard II DIY Electronics Kit', format: 'Unassembled electronics',
     image: 'lifegard-ii-electronics.jpeg',
     alt: 'Lifegard II electronics board after assembly with the green LED lit',
@@ -133,7 +142,7 @@ export function productPage(product, listing) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${name}${format === 'Fully assembled' ? ' (Assembled)' : ''} | Ghostworks Lab</title>
-  <meta name="description" content="${description}">
+  <meta name="description" content="${product.summary || description}">
   <link rel="icon" href="/logo.png">
   <link rel="stylesheet" href="/policy.css">
 </head>
@@ -149,6 +158,8 @@ export function productPage(product, listing) {
         <div>
           ${price ? `<p>${priceText(listing)}${stock ? ' · ' + stockLabels[stock] : ''}</p>` : ''}
           <a class="back-link" href="${href}">${price ? 'View in shop' : 'View price and order'}</a>
+          <p>Standard U.S. shipping: $${product.usShipping} per item. Allow about two weeks for handling, plus transit time for the service selected at checkout.</p>
+          <p>No returns or exchanges for a change of mind. See our <a href="/returns">90-day limited warranty and help with order issues</a>.</p>
           <h2>${question}</h2>
           <p>${answer}</p>
           ${support ? `<p><a href="${support}">Manual and firmware updates</a></p>` : ''}

@@ -7,8 +7,9 @@ import { withSiteHeader } from './site-chrome.mjs';
 // Cloudflare Pages: run node scripts/build-site.mjs and publish dist.
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
+const origin = 'https://ghostworkslab.com';
 await mkdir(output, { recursive: true });
-for (const name of ['policy.css', 'logo.png', 'assets']) {
+for (const name of ['policy.css', 'logo.png', 'favicon.ico', 'assets']) {
   await cp(new URL(name, root), new URL(name, output), { recursive: true });
 }
 
@@ -61,9 +62,12 @@ const demo = support + 'app/index.html';
 }
 
 // The updaters share the site's top bar and footer.
-for (const page of [support + 'updater/index.html', pocket + 'updater/index.html', single + 'updater/index.html']) {
+const updaterPaths = [support, pocket, single].map(path => path + 'updater/');
+for (const path of updaterPaths) {
+  const page = path + 'index.html';
   const html = await readFile(new URL(page, root), 'utf8');
-  await writeFile(new URL(page, output), withSiteHeader(html, page.replace('/index.html', '')));
+  await writeFile(new URL(page, output), withSiteHeader(html, path)
+    .replace('</head>', `  <link rel="canonical" href="${origin}/${path}">\n</head>`));
 }
 
 // Give each PDF revision a fresh URL, even if the firmware version hasn't changed.
@@ -77,7 +81,6 @@ for (const [pdf, alias] of [[manual, 'assets/manuals/belt-gizmo-v2.pdf'], [pocke
   revisions.set(pdf, revision);
 }
 
-const origin = 'https://ghostworkslab.com';
 const save = (file, text) => writeFile(new URL(file, output), text);
 await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf', singleManual, 'assets/manuals/pocket-gizmo.pdf'].map(path =>
   `/${path}\n  Cache-Control: no-cache, must-revalidate\n`
@@ -135,14 +138,30 @@ for (const [slug, source] of pages) {
       })),
     };
   } else if (product) {
-    const { href, price, stock } = listings.get(slug);
+    const { price, stock } = listings.get(slug);
     if (price) {
       page.mainEntity = {
         '@type': 'Product', name: product.name, url, image, description: product.description,
+        brand: { '@type': 'Brand', name: lab.name },
         manufacturer: { '@id': lab['@id'] },
         offers: {
-          '@type': 'Offer', url: origin + href, price, priceCurrency: 'USD',
+          '@type': 'Offer', url, price, priceCurrency: 'USD',
           availability: stock ? 'https://schema.org/' + stock : undefined,
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+            shippingRate: { '@type': 'MonetaryAmount', value: product.usShipping, currency: 'USD' },
+            deliveryTime: {
+              '@type': 'ShippingDeliveryTime',
+              // About two working weeks before dispatch. Transit depends on checkout.
+              handlingTime: { '@type': 'QuantitativeValue', minValue: 10, maxValue: 10, unitCode: 'DAY' },
+            },
+          },
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy', applicableCountry: 'US',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+            merchantReturnLink: origin + '/returns',
+          },
           seller: { '@id': lab['@id'] },
         },
       };
@@ -175,13 +194,14 @@ for (const [slug, source] of pages) {
   await save((slug || 'index') + '.html', html);
 }
 
-const entries = [...pages.keys()].map(slug => `  <url><loc>${origin}/${slug}</loc></url>`);
+const entries = [...pages.keys(), ...updaterPaths].map(slug => `  <url><loc>${origin}/${slug}</loc></url>`);
 await save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join('\n')}
 </urlset>
 `);
-await save('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+// Cloudflare rewrites mailto links to this internal endpoint until its decoder runs.
+await save('robots.txt', `User-agent: *\nAllow: /\nDisallow: /cdn-cgi/l/email-protection\n\nSitemap: ${origin}/sitemap.xml\n`);
 await save('404.html', withSiteHeader(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
