@@ -60,9 +60,9 @@ export const products = [
     usShipping: 18,
     summary: 'Build a Lifegard II prop with Safe, Armed and Alarm/Test modes. This DIY kit includes electronics only. Supply your own shell and adapt it as needed.',
     name: 'Lifegard II DIY Electronics Kit', format: 'Unassembled electronics',
-    image: 'lifegard-ii-electronics.jpeg',
-    alt: 'Lifegard II electronics board after assembly with the green LED lit',
-    caption: 'Assembled example. The kit ships as unassembled electronics.',
+    image: 'lifegard-ii-modern-2026.jpeg',
+    alt: 'Assembled Lifegard II board with a green LED lit, toggle switch, rotary knob and 9V battery',
+    caption: 'Assembled example. The DIY kit ships unassembled. The 9V battery shown is not included.',
     secondary: {
       id: 'example-shell', image: 'lifegard-ii-shell-example.jpeg',
       alt: 'Example of a Lifegard II board fitted into an open white shell, not included',
