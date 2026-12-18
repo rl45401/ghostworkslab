@@ -136,7 +136,7 @@
       <p class="lede">The RGB Pocket Gizmo is a wearable prop light, inspired by the gizmo in <i>Ghostbusters: Frozen Empire</i>. It slips into a jacket pocket and glows through the pocket window.</p>
       <p><b>The ring.</b> Sixteen full-color LEDs run around the edge of the board. Each one can show any color, and together they play the animations.</p>
       <p><b>Two buttons.</b> <b>SW1 is COLOR</b> and <b>SW2 is PATTERN</b> (the labels are printed on the board). Press COLOR and the whole ring flashes your new color three times. Press PATTERN and the animation changes straight away.</p>
-      <p><b>The brain.</b> An Arduino Nano controller on the back runs the lights. Its USB-C port powers the gizmo, and is also how you update the firmware.</p>
+      <p><b>The brain.</b> The Arduino Nano controller, next to the buttons, runs the lights. Its USB-C port powers the gizmo, and is also how you update the firmware.</p>
       <p><b>Memory.</b> The gizmo remembers your pattern and color. Unplug it and it comes back exactly as you left it.</p>
     </div>
     <div>
@@ -172,7 +172,7 @@
   <div class="callout"><b>Watch out for auto-off.</b> Some power banks switch themselves off when the device plugged in draws only a little current, because they think it has finished charging. If your gizmo goes dark after a few seconds or minutes, use a power bank with an <b>always-on</b> or <b>low-current</b> mode, often turned on by pressing or double-pressing its button.</div>
   <h2>First start</h2>
   <ol>
-    <li>Plug the USB-C cable into the controller on the back of the gizmo.</li>
+    <li>Plug the USB-C cable into the Nano controller, next to the buttons.</li>
     <li>Plug the other end into your power bank or charger.</li>
     <li>The gizmo plays its <b>startup sweep</b>: three rainbow sweeps around the ring and three quick rainbow pulses.</li>
     <li>It then starts your saved pattern and color. A brand-new gizmo starts on <b>pattern 1 (Frozen Empire Ring)</b> in <b>White</b>.</li>
@@ -286,7 +286,7 @@
         <li>Set your pattern and color before you suit up. Pressing the buttons through fabric works, but it's easier on the bench.</li>
       </ul>
       <h2>Protect the back</h2>
-      <p>The back of the gizmo has bare solder joints and the controller. Keep metal away from it: snaps, zips, keys, coins and metal pocket linings can short the electronics. A backing plate or a piece of insulating tape over the back is a good idea.</p>
+      <p>The back of the gizmo has bare solder joints. Keep metal away from it: snaps, zips, keys, coins and metal pocket linings can short the electronics. A backing plate or a piece of insulating tape over the back is a good idea.</p>
       <p class="fine">Ghostworks Lab is not responsible for damage caused by shorts or contact with metal.</p>
     </div>
     <div>
@@ -324,7 +324,7 @@
   <ol>
     <li><b>Unplug the gizmo from its power bank.</b> The computer powers it during the update.</li>
     <li><b>Quit Arduino IDE</b> and any other program that might use the gizmo's USB connection.</li>
-    <li><b>Plug the USB-C cable</b> into the controller on the back of the gizmo and into your computer.</li>
+    <li><b>Plug the USB-C cable</b> into the Nano controller, next to the buttons, and into your computer.</li>
     <li>Open the <b>RGB Pocket Gizmo Firmware Updater</b> from the Support section of the Ghostworks Lab website, in Chrome or Edge.</li>
     <li><b>Read the terms</b>, tick the box to accept them, and click <b>INSTALL FIRMWARE</b>.</li>
     <li>A window lists the connected devices. Pick the gizmo. It usually shows as <b>FT232R USB UART</b>, <b>USB Serial</b>, <b>USB2.0-Serial</b> or <b>CH340</b> (or <b>cu.usbserial…</b> on a Mac). Click <b>Connect</b>.</li>
