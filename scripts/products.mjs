@@ -38,11 +38,13 @@ export const products = [
     name: 'Ghostbusters II-Inspired Belt Gizmo', format: 'Fully assembled',
     image: 'gbii-belt-gizmo.jpeg',
     alt: 'Assembled GBII Belt Gizmo with green top LEDs, red boards and black coiled cable',
-    description: 'The assembled Belt Gizmo arrives programmed and tested, with two LED banks and 18 paired patterns. Choose one of five colors for the top seven LEDs.',
+    summary: 'An assembled, tested Belt Gizmo with two LED banks and 18 paired patterns, plus room for five you design in the free online Pattern Maker.',
+    description: 'The assembled Belt Gizmo arrives programmed and tested, with two LED banks and 18 paired patterns. Choose one of five colors for the top seven LEDs. You can also design your own patterns in the free online Pattern Maker and store up to five on the gizmo.',
     question: 'What do I need to mount the Belt Gizmo?',
     answer: 'You supply the belt, holster and mounting hardware. The electronics set includes the main board, daughter board and black coiled cable.',
     related: 'belt-gizmo-kit',
     support: '/support#gbii-belt-gizmo',
+    maker: '/support/gbii-belt-gizmo/pattern-maker/',
   },
   {
     slug: 'belt-gizmo-kit', id: '842172784',
@@ -51,11 +53,13 @@ export const products = [
     image: 'gbii-belt-gizmo.jpeg',
     alt: 'Finished GBII Belt Gizmo with red boards connected by the coiled power cable',
     caption: 'Completed build shown. The DIY kit ships unassembled.',
-    description: 'Build a Belt Gizmo with two LED banks and 18 paired patterns. The DIY kit includes a main board, a daughter board and the parts to make the power cable.',
+    summary: 'Build a Belt Gizmo with two LED banks and 18 paired patterns, plus room for five you design in the free online Pattern Maker. DIY electronics kit.',
+    description: 'Build a Belt Gizmo with two LED banks and 18 paired patterns. The DIY kit includes a main board, a daughter board and the parts to make the power cable. Once it’s built, you can design your own patterns in the free online Pattern Maker and store up to five on the gizmo.',
     question: 'What skills do I need for the Belt Gizmo kit?',
     answer: 'You solder, wire and test the electronics and build the power cable from the supplied black coiled cord and parts. Programming may also be required. Choose one of five colors for the top seven LEDs. The belt, holster and mounting hardware are not included.',
     related: 'belt-gizmo-assembled',
     support: '/support#gbii-belt-gizmo',
+    maker: '/support/gbii-belt-gizmo/pattern-maker/',
   },
   {
     slug: 'lifegard-ii-kit', id: '842722303',
@@ -135,7 +139,7 @@ function productPhoto({ image, alt, caption }, anchor) {
 }
 
 export function productPage(product, listing) {
-  const { name, format, secondary, description, question, answer, related, support } = product;
+  const { name, format, secondary, description, question, answer, related, support, maker } = product;
   const { href, price, stock } = listing;
   const other = products.find(item => item.slug === related);
   return `<!DOCTYPE html>
@@ -164,6 +168,7 @@ export function productPage(product, listing) {
           <p>No returns or exchanges for a change of mind. See our <a href="/returns">90-day limited warranty and help with order issues</a>.</p>
           <h2>${question}</h2>
           <p>${answer}</p>
+          ${maker ? `<p><a href="${maker}">Try the Pattern Maker</a>. You don’t need a gizmo to design a pattern. Sending it to one takes a USB data cable and a computer with Chrome or Edge.</p>` : ''}
           ${support ? `<p><a href="${support}">Manual and firmware updates</a></p>` : ''}
           ${other ? `<p>Compare: <a href="/${other.slug}">${other.name} (${other.format})</a></p>` : ''}
         </div>
