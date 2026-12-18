@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GBII Belt Gizmo Firmware Updater | Ghostworks Lab</title>
+  <meta name="description" content="Update the firmware on your Ghostworks Lab GBII Belt Gizmo (Arduino Nano, older or newer) from your web browser. No software to install.">
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/policy.css">
+  <link rel="stylesheet" href="/assets/updater.css?v=2">
+  <script type="module">
+    import { startUpdater } from '/assets/updater.js?v=2';
+    import * as belt from './belt.js?v=1';
+    startUpdater(belt);
+  </script>
+</head>
+<body class="updater">
+  <!-- site-header -->
+  <main class="policy-shell">
+    <header class="updater-intro">
+      <img src="logo.png" alt="Ghostworks Lab logo with a ghost scientist holding a green flask">
+      <div>
+        <p class="eyebrow">Firmware updater</p>
+        <h1>GBII Belt Gizmo</h1>
+        <p>For the Ghostbusters II-inspired Belt Gizmo with an Arduino Nano, older or newer. Update straight from this page. No software to install. <a href="/support#gbii-belt-gizmo">Manual and support</a></p>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest firmware</h2>
+      <div class="ver"><b id="ver">—</b><small id="date"></small></div>
+      <p>New in 2.0.0: <b>18 patterns</b>, up from 10. Patterns 11–18 are new, from a Proton Pack power cell and cyclotron to the Ghost Trap and Pack Overheat. Every light now dims smoothly, so patterns glow and fade, and the five small lights move the way they really sit on the board. Hold PATTERN for 1 second to jump back to pattern 1. Your saved pattern is kept when you update.</p>
+      <div class="check">
+        <button class="btn quiet" id="check-btn" disabled>Check my gizmo’s version</button>
+        <span id="installed" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="before-title">
+      <h2 id="before-title">Before you start</h2>
+      <ol>
+        <li><b>This updater is only for the GBII Belt Gizmo</b>: seven large lights across the top, five small ones at the bottom left, and an Arduino Nano in the middle. The <b>Belt Gizmo V2</b> with Wi-Fi and a phone app has its own <a href="/support/belt-gizmo-v2/updater/">Belt Gizmo V2 updater</a>.</li>
+        <li>Use <b>Google Chrome</b> or <b>Microsoft Edge</b> on a <b>Windows, Mac, Linux or Chromebook computer</b>. Phones, iPads, Safari and Firefox can’t do this.</li>
+        <li>Have a <b>USB data cable</b> that fits the Arduino Nano on your board (USB-C on newer Nanos, Mini-USB on many older ones). Some cables only charge. If the gizmo never shows up in the list, try a different cable.</li>
+        <li><b>Switch the gizmo off at the daughter board</b> and unclip its 9 V battery. The computer’s USB port powers everything the update needs.</li>
+        <li>Quit <b>Arduino IDE</b> and any other program that might be using the gizmo’s USB connection.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="steps-title">
+      <h2 id="steps-title">Update in 4 steps</h2>
+      <ol>
+        <li>Plug the USB cable into the <b>Arduino Nano</b> in the middle of the main board and into your computer. The USB port faces the gold edge of the board. If the Nano’s black cover is in the way, lift it off.</li>
+        <li>Read and accept the terms below, then click <b>Install firmware</b>.</li>
+        <li>Choose the gizmo from the list. It’s usually called <code>USB Serial</code> or <code>USB2.0-Serial</code> (<code>CH340</code>), <code>FT232R USB UART</code>, or <code>cu.usbserial…</code> on a Mac. Click <b>Connect</b>.</li>
+        <li>The updater first checks which gizmo it’s talking to, then installs. It takes about 15 seconds, and works with both the older and the newer Nano bootloader. The lights go out while it updates. <b>Don’t unplug the gizmo or close this tab</b> until it says it’s done.</li>
+      </ol>
+      <p class="note">When it finishes, the gizmo restarts and plays its startup self-test. Then it runs the pattern you had before, or pattern 1, the PKE Sweep. Press PATTERN (SW1) for the next pattern, or hold it for 1 second to come back to pattern 1.</p>
+    </section>
+
+    <section class="card" aria-labelledby="terms-title">
+      <h2 id="terms-title">Terms: please read</h2>
+      <div class="terms">
+        <p>Firmware updates are provided free and <b>“as is”</b>, without warranty of any kind. Updating is optional and done entirely at your own risk.</p>
+        <p>Ghostworks Lab is <b>not responsible</b> for any loss or damage from updating, attempting to update, or modifying your Belt Gizmo or its firmware. This includes, but is not limited to:</p>
+        <ul>
+          <li>a controller that no longer starts (“bricked”), or damaged electronics</li>
+          <li>lost settings</li>
+          <li>damage from interrupted updates, the wrong firmware, unofficial or modified firmware, installing this firmware on any other board, faulty cables, power problems, or not following these instructions</li>
+        </ul>
+        <p>Only use firmware downloaded from the official Ghostworks Lab website.</p>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree"><span>I have read and accept these terms, and I understand I’m updating my gizmo at my own risk.</span></label>
+    </section>
+
+    <section class="card install" id="installer" aria-label="Install">
+      <button class="btn" id="install-btn" disabled>Install firmware</button>
+      <p class="locked" id="locked-msg">Tick the box above to accept the terms and unlock the installer.</p>
+      <div class="progress" id="progress" role="progressbar" aria-label="Update progress" aria-valuemin="0" aria-valuemax="100" hidden>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="stage" id="stage"></div>
+      </div>
+      <div class="okbox" id="done" role="status" hidden></div>
+      <div class="warnbox" id="error" role="alert" hidden></div>
+      <p class="warnbox" id="unsupported" hidden>This browser can’t update the gizmo. Open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.</p>
+    </section>
+
+    <section class="card" aria-labelledby="trouble-title">
+      <h2 id="trouble-title">Having trouble?</h2>
+      <details><summary>“Failed to open serial port”</summary>
+        <p>Another program is already using the gizmo’s USB connection. Only one program can use it at a time. Quit <b>Arduino IDE</b> (or close its Serial Monitor), along with any other serial or terminal app and any other browser tab connected to the gizmo. Then unplug the gizmo, plug it back in, reload this page and try again.</p></details>
+      <details><summary>The gizmo isn’t in the list</summary>
+        <ul>
+          <li>Try a different USB cable. Charge-only cables are the most common cause.</li>
+          <li>Plug straight into the computer, not through a hub, and try another USB port.</li>
+          <li>Close Arduino IDE, any serial monitor, and other browser tabs that might be connected to the gizmo.</li>
+          <li>Belt Gizmo Nanos use a <b>CH340</b> or <b>FTDI</b> (FT232R) USB chip. Current Mac, Windows 10/11 and Chromebook versions include drivers for both. On older systems, run your system updates, or install the driver from the chip maker (WCH or FTDI), then try again.</li>
+        </ul></details>
+      <details><summary>“The gizmo didn’t answer”</summary>
+        <p>The updater talks to the gizmo during the first second after it restarts. Unplug the gizmo, plug it back in, wait for the startup self-test to finish, and click <b>Install firmware</b> again. Make sure the gizmo is switched off at the daughter board. If it still fails, try a different cable or USB port.</p></details>
+      <details><summary>“This is a Pocket Gizmo”</summary>
+        <p>The updater found Pocket Gizmo firmware on this gizmo and stopped before changing anything. This firmware is only for the GBII Belt Gizmo. Pick your gizmo on the <a href="/support">support page</a> to find its updater.</p></details>
+      <details><summary>It stopped partway through</summary>
+        <p>Don’t panic. The part of the Nano that receives updates can’t be overwritten from this page, so an interrupted update can simply be run again. Unplug the gizmo, plug it back in, reload this page and start over. The lights may stay dark until the update completes.</p></details>
+      <details><summary>“The connection to the gizmo kept dropping out” or “The update didn’t finish”</summary>
+        <p>The USB link is losing data. The updater retries, restarts the gizmo and tries both older and newer Nano speeds on its own, so this only shows when the link is very unreliable. Plug the gizmo straight into the computer, not a hub, dock, keyboard or adapter, and try a different USB port. Use a short USB data cable (some cables only charge). Then reload the page and run the update again. If it still fails, copy the support details shown with the error and send them to us.</p></details>
+      <details><summary>The button doesn’t change the pattern</summary>
+        <p>Click <b>Check my gizmo’s version</b> above. If it doesn’t say 2.0.0, run the update again. The button changes the pattern when you <b>let go</b> of it; holding it for a second jumps back to pattern 1 instead. If you built the gizmo from the kit, check the PATTERN button’s solder joints.</p></details>
+    </section>
+
+    <p class="updater-footer-note">Runs in your browser with Web Serial; nothing is installed on your computer. Fan-made prop electronics, not affiliated with Sony Pictures.</p>
+  </main>
+  <!-- site-footer -->
+</body>
+</html>

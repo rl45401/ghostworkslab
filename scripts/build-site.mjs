@@ -40,6 +40,14 @@ for (const item of ['index.html', 'logo.png', 'pocket.js', 'version.json', 'firm
   const path = single + 'updater/' + item;
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
 }
+// GBII Belt Gizmo (the Arduino Nano one, not the V2): also on the shared Nano updater.
+const gbii = 'support/gbii-belt-gizmo/';
+const gbiiManual = gbii + 'gbii-belt-gizmo-manual.pdf';
+await rm(new URL(gbii + 'updater/firmware/', output), { recursive: true, force: true });
+for (const item of ['index.html', 'logo.png', 'belt.js', 'version.json', 'firmware']) {
+  const path = gbii + 'updater/' + item;
+  await cp(new URL(path, root), new URL(path, output), { recursive: true });
+}
 
 // Belt Gizmo V2 app demo: the exact web app built into the current release,
 // unpacked from its firmware image, so the demo always matches what customers
@@ -62,7 +70,7 @@ const demo = support + 'app/index.html';
 }
 
 // The updaters share the site's top bar and footer.
-const updaterPaths = [support, pocket, single].map(path => path + 'updater/');
+const updaterPaths = [support, pocket, single, gbii].map(path => path + 'updater/');
 for (const path of updaterPaths) {
   const page = path + 'index.html';
   const html = await readFile(new URL(page, root), 'utf8');
@@ -72,7 +80,7 @@ for (const path of updaterPaths) {
 
 // Give each PDF revision a fresh URL, even if the firmware version hasn't changed.
 const revisions = new Map();
-for (const [pdf, alias] of [[manual, 'assets/manuals/belt-gizmo-v2.pdf'], [pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf'], [singleManual, 'assets/manuals/pocket-gizmo.pdf']]) {
+for (const [pdf, alias] of [[manual, 'assets/manuals/belt-gizmo-v2.pdf'], [pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf'], [singleManual, 'assets/manuals/pocket-gizmo.pdf'], [gbiiManual, 'assets/manuals/gbii-belt-gizmo.pdf']]) {
   const digest = createHash('sha256').update(await readFile(new URL(pdf, root))).digest('hex').slice(0, 12);
   const revision = pdf.replace('.pdf', `-${digest}.pdf`);
   for (const path of [revision, pdf, alias]) {
@@ -82,7 +90,7 @@ for (const [pdf, alias] of [[manual, 'assets/manuals/belt-gizmo-v2.pdf'], [pocke
 }
 
 const save = (file, text) => writeFile(new URL(file, output), text);
-await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf', singleManual, 'assets/manuals/pocket-gizmo.pdf'].map(path =>
+await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf', singleManual, 'assets/manuals/pocket-gizmo.pdf', gbiiManual, 'assets/manuals/gbii-belt-gizmo.pdf'].map(path =>
   `/${path}\n  Cache-Control: no-cache, must-revalidate\n`
 ).concat(`/${support}app/*\n  Cache-Control: no-cache, must-revalidate\n  X-Robots-Tag: noindex\n`).join('\n'));
 const home = await readFile(new URL('index.html', root), 'utf8');
@@ -188,6 +196,7 @@ for (const [slug, source] of pages) {
     .replaceAll(`href="/${manual}"`, `href="/${revisions.get(manual)}"`)
     .replaceAll(`href="/${pocketManual}"`, `href="/${revisions.get(pocketManual)}"`)
     .replaceAll(`href="/${singleManual}"`, `href="/${revisions.get(singleManual)}"`)
+    .replaceAll(`href="/${gbiiManual}"`, `href="/${revisions.get(gbiiManual)}"`)
     .replaceAll('href="index.html', 'href="/')
     .replace(/href="(about|privacy|shipping|returns)\.html/g, 'href="/$1')
     .replace('</head>', () => metadata + '\n</head>');

@@ -42,6 +42,7 @@ export const products = [
     question: 'What do I need to mount the Belt Gizmo?',
     answer: 'You supply the belt, holster and mounting hardware. The electronics set includes the main board, daughter board and black coiled cable.',
     related: 'belt-gizmo-kit',
+    support: '/support#gbii-belt-gizmo',
   },
   {
     slug: 'belt-gizmo-kit', id: '842172784',
@@ -54,6 +55,7 @@ export const products = [
     question: 'What skills do I need for the Belt Gizmo kit?',
     answer: 'You solder, wire and test the electronics and build the power cable from the supplied black coiled cord and parts. Programming may also be required. Choose one of five colors for the top seven LEDs. The belt, holster and mounting hardware are not included.',
     related: 'belt-gizmo-assembled',
+    support: '/support#gbii-belt-gizmo',
   },
   {
     slug: 'lifegard-ii-kit', id: '842722303',
