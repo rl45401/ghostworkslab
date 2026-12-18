@@ -7,7 +7,7 @@ import { nanoAdapter } from '/assets/nano-updater.js?v=1';
 export const { flash, check } = nanoAdapter({
   name: 'Single-Color Pocket Gizmo',
   banner: /GWL Pocket Gizmo v(\d+\.\d+\.\d+)/,
-  older: 'Original firmware (before 2.0.0). The update adds the Frozen Empire Ring and 10 new patterns.',
+  older: 'Original firmware (before 2.0.0). The update adds the Frozen Empire Ring, 10 new patterns and room for your own.',
   done: 'The gizmo is restarting. Unplug it from the computer and plug it back into its power source.',
   // This firmware drives D2-D13 as light outputs. On the RGB Pocket Gizmo
   // D2 and D3 are its buttons, so it must never go on that board.

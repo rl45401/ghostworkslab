@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/assets/updater.css?v=2">
   <script type="module">
     import { startUpdater } from '/assets/updater.js?v=2';
-    import * as pocket from './pocket.js?v=1';
+    import * as pocket from './pocket.js?v=2';
     startUpdater(pocket);
   </script>
 </head>
@@ -29,7 +29,8 @@
     <section class="card" aria-labelledby="latest-title">
       <h2 id="latest-title">Latest firmware</h2>
       <div class="ver"><b id="ver">—</b><small id="date"></small></div>
-      <p>New in 2.0.0: <b>20 patterns</b>. Pattern 1, the one a new gizmo starts on, is the movie’s <b>Frozen Empire Ring</b>: every light on, with one dark light gliding around the board. Patterns 11–20 are new Ghostbusters patterns, from the PKE Meter to Cross the Streams. Every light now dims smoothly, so chases leave fading tails. Hold PATTERN for 1 second to jump back to pattern 1. Your saved pattern is kept when you update.</p>
+      <p>New in 2.1.0: <b>make your own patterns</b>. Design them in the <a href="../pattern-maker/">Pattern Maker</a>, watch them on a simulated board, then send up to five to your gizmo. They play after pattern 20, and firmware updates don’t erase them.</p>
+      <p>From 2.0.0: <b>20 patterns</b>. Pattern 1, the one a new gizmo starts on, is the movie’s <b>Frozen Empire Ring</b>: every light on, with one dark light gliding around the board. Patterns 11–20 are new Ghostbusters patterns, from the PKE Meter to Cross the Streams. Every light now dims smoothly, so chases leave fading tails. Hold PATTERN for 1 second to jump back to pattern 1. Your saved pattern is kept when you update.</p>
       <div class="check">
         <button class="btn quiet" id="check-btn" disabled>Check my gizmo’s version</button>
         <span id="installed" role="status"></span>
@@ -105,7 +106,7 @@
       <details><summary>“The connection to the gizmo kept dropping out” or “The update didn’t finish”</summary>
         <p>The USB link is losing data. The updater retries, restarts the gizmo and tries both Nano bootloader speeds on its own, so this only shows when the link is very unreliable. Plug the gizmo straight into the computer, not a hub, dock, keyboard or adapter, and try a different USB port. Use a short USB data cable (some cables only charge). Then reload the page and run the update again. If it still fails, copy the support details shown with the error and send them to us.</p></details>
       <details><summary>The button doesn’t change the pattern</summary>
-        <p>Click <b>Check my gizmo’s version</b> above. If it doesn’t say 2.0.0, run the update again. The button changes the pattern when you <b>let go</b> of it; holding it for a second jumps back to pattern 1 instead. If you built the gizmo from the kit, check the PATTERN button’s solder joints.</p></details>
+        <p>Click <b>Check my gizmo’s version</b> above. If it doesn’t say 2.1.0, run the update again. The button changes the pattern when you <b>let go</b> of it; holding it for a second jumps back to pattern 1 instead. If you built the gizmo from the kit, check the PATTERN button’s solder joints.</p></details>
     </section>
 
     <p class="updater-footer-note">Runs in your browser with Web Serial; nothing is installed on your computer. Fan-made prop electronics, not affiliated with Sony Pictures.</p>

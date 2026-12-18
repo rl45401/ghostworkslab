@@ -37,3 +37,12 @@ Firmware 2.0.0 and later print `GWL RGB Pocket Gizmo v<version>` over USB serial
 
 ## Manual
 The manual's source is `../manual/manual.html`. Rebuild the PDF with `node scripts/build-pocket-manual.mjs` (macOS with Google Chrome).
+
+## Pattern Maker
+`../pattern-maker/` lets people design patterns and send them to the gizmo (firmware 2.2.0 on). The editor, styles and USB code are shared by the Nano gizmos: `/assets/pattern-maker.js`, `pattern-maker.css`, `pattern-model.js`, `pattern-boards.js` and `gizmo-usb.js`. Here, `pattern.js` holds this gizmo's record format, preview sums and starters, and `maker.js` its board drawing and lights. The record format is described in `custom.h` in the sketch and the USB commands in its `.ino`.
+
+- The preview sums and `drawCustom` in `custom.h` must give the same answer. Change them together.
+- Custom patterns live in EEPROM bytes 16-1015 (five 200-byte records). Don't move them or change the format without reading the old one, or updates will lose people's patterns.
+- If the app needs newer firmware, raise `needs` in `maker.js`.
+- When a module changes, raise its `?v=` wherever it's imported.
+- The gizmo can't hear USB while it updates its lights, so it stops updating them for a moment after each byte, and the page sends an empty line before every command (`quiet` in `maker.js`).

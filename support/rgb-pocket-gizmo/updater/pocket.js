@@ -6,6 +6,6 @@ import { nanoAdapter } from '/assets/nano-updater.js?v=1';
 export const { flash, check } = nanoAdapter({
   name: 'RGB Pocket Gizmo',
   banner: /GWL RGB Pocket Gizmo v(\d+\.\d+\.\d+)/,
-  older: 'Older firmware (before 2.0.0). The update adds the Frozen Empire Ring.',
+  older: 'Older firmware (before 2.0.0). The update adds the Frozen Empire Ring and room for your own patterns.',
   done: 'The gizmo is restarting. Unplug it from the computer and plug it back into your power bank.',
 });

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RGB Pocket Gizmo Pattern Maker | Ghostworks Lab</title>
+  <meta name="description" content="Design your own color light patterns for the Ghostworks Lab RGB Pocket Gizmo, watch them on a simulated board, and upload them over USB from your web browser.">
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/policy.css">
+  <link rel="stylesheet" href="/assets/updater.css?v=2">
+  <link rel="stylesheet" href="/assets/pattern-maker.css?v=1">
+  <script type="module" src="maker.js?v=1"></script>
+</head>
+<body class="updater maker ringed rgb">
+  <!-- site-header -->
+  <main class="policy-shell">
+    <header class="updater-intro">
+      <img src="../updater/logo.png" alt="Ghostworks Lab logo with a ghost scientist holding a green flask">
+      <div>
+        <p class="eyebrow">Pattern maker</p>
+        <h1>RGB Pocket Gizmo</h1>
+        <p>Make your own light patterns, see them on the board, then send them to your gizmo. For the Pocket Gizmo with COLOR and PATTERN buttons. Yours has one button? <a href="../../pocket-gizmo/pattern-maker/">Use the single-color one</a>. <a href="/support#rgb-pocket-gizmo">Manual and support</a></p>
+      </div>
+    </header>
+
+    <section class="card studio" aria-label="Pattern editor">
+      <div class="stagebox">
+        <div class="row">
+          <button class="btn quiet go" id="play" type="button">Play</button>
+          <span id="mode" role="status"></span>
+        </div>
+        <div class="row choices">
+          <label>COLOR button <select id="button"></select></label>
+        </div>
+        <svg id="board" viewBox="0 0 860 1010" role="group" aria-label="RGB Pocket Gizmo lights"></svg>
+      </div>
+
+      <div class="controls">
+        <div class="row">
+          <label class="grow">Name <input id="name" type="text" maxlength="12" autocomplete="off" spellcheck="false"></label>
+          <button class="btn quiet" id="undo" type="button" disabled>Undo</button>
+        </div>
+
+        <fieldset class="brush">
+          <legend>Click a light to set it to</legend>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Color">
+            <div class="own"><label title="Your own color"><input type="radio" name="hue" id="custom-hue" value="custom" aria-label="Your own color"><span class="word">Custom</span></label><input type="color" id="custom" value="#ff6a00" aria-label="Choose your own color"></div>
+            <label title="Follows the COLOR button"><input type="radio" name="hue" value="button"><span class="word">COLOR button</span></label>
+          </div>
+          <div class="seg" id="brush">
+            <label><input type="radio" name="brush" value="3" checked><span>Full</span></label>
+            <label><input type="radio" name="brush" value="2"><span>Medium</span></label>
+            <label><input type="radio" name="brush" value="1"><span>Dim</span></label>
+            <label><input type="radio" name="brush" value="0"><span>Off</span></label>
+          </div>
+          <p class="hint" id="brush-hint" role="status"></p>
+        </fieldset>
+
+        <section class="bank" data-bank="ring" aria-labelledby="ring-title">
+          <div class="bankhead"><h2 id="ring-title">Steps</h2><span class="len"></span></div>
+          <div class="steps"></div>
+        </section>
+
+        <section class="stepbox" id="stepbox" aria-labelledby="step-title">
+          <h3 id="step-title"></h3>
+          <div class="row">
+            <div class="seg" role="radiogroup" aria-label="How this step starts">
+              <label><input type="radio" name="fade" value="0"><span>On/off</span></label>
+              <label><input type="radio" name="fade" value="1"><span>Fade</span></label>
+            </div>
+            <label class="time grow">Time <input id="slider" type="range" min="0" max="100" step="1" aria-label="Step time"><input id="seconds" type="number" min="0.04" max="5.1" step="0.02" aria-label="Step time in seconds"> s</label>
+          </div>
+          <p class="hint" id="fade-hint"></p>
+          <div class="row tools">
+            <button class="btn quiet" id="copy" type="button">Copy step</button>
+            <button class="btn quiet" id="copy-turn" type="button">Copy and move lights on one</button>
+            <button class="btn quiet" id="turn-back" type="button" aria-label="Move the lights one place counterclockwise">↺</button>
+            <button class="btn quiet" id="turn-on" type="button" aria-label="Move the lights one place clockwise">↻</button>
+            <button class="btn quiet" id="fill" type="button">Fill all 16</button>
+            <button class="btn quiet" id="left" type="button" aria-label="Move step earlier">◀</button>
+            <button class="btn quiet" id="right" type="button" aria-label="Move step later">▶</button>
+            <button class="btn quiet" id="all" type="button">Time and fade for all steps</button>
+            <button class="btn quiet" id="remove" type="button">Delete step</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="mine-title">
+      <h2 id="mine-title">My patterns</h2>
+      <p>Saved in this browser as you work. To keep one safe or open it on another device, copy its link.</p>
+      <div class="chips" id="mine"></div>
+      <div class="row">
+        <label>New from <select id="starter"></select></label>
+        <button class="btn quiet" id="new" type="button">New pattern</button>
+        <button class="btn quiet" id="share" type="button">Copy link</button>
+        <button class="btn quiet" id="delete" type="button">Delete this pattern</button>
+      </div>
+      <p class="hint" id="mine-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="send-title">
+      <h2 id="send-title">Put it on your gizmo</h2>
+      <p class="warnbox" id="unsupported" hidden>You can make and share patterns here, but this browser can’t send them to the gizmo. Copy the pattern’s link and open it in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.</p>
+      <div id="offline">
+        <ol>
+          <li>Your gizmo needs <b>firmware 2.2.0 or newer</b>. <a href="../updater/">Check or update it here</a> first. It’s free.</li>
+          <li><b>Unplug the gizmo from its power bank</b>, then plug a USB-C data cable into its Nano controller, next to the buttons, and into your computer.</li>
+          <li>Click Connect and choose the gizmo. It’s usually called <code>USB Serial</code>, <code>CH340</code>, <code>FT232R USB UART</code> or <code>cu.usbserial…</code>.</li>
+        </ol>
+        <p><button class="btn" id="connect" type="button">Connect</button></p>
+      </div>
+      <div id="online" hidden>
+        <div class="row">
+          <b id="who"></b>
+          <label class="live"><input type="checkbox" id="live"> Show changes live on the gizmo</label>
+          <button class="btn quiet push" id="disconnect" type="button">Disconnect</button>
+        </div>
+        <p class="hint">The gizmo has five places for your own patterns. They play after pattern 20 when you press PATTERN. Empty ones are skipped.</p>
+        <ul class="slots" id="slots"></ul>
+      </div>
+      <div class="okbox" id="sent" role="status" hidden></div>
+      <div class="warnbox" id="error" role="alert" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="help-title">
+      <h2 id="help-title">Tips</h2>
+      <details open><summary>How steps work</summary>
+        <p>The gizmo plays its list of up to 16 steps, over and over. <b>On/off</b> switches straight to the step’s lights and holds them. <b>Fade</b> glides there from the step before, taking the whole step time. For a glow that holds, use a Fade step and then an On/off step with the same lights.</p></details>
+      <details><summary>Making lights travel</summary>
+        <p>Set one or more lights, then click <b>Copy and move lights on one</b>. Each click adds a step with every light moved one place clockwise. 16 steps go all the way around the board.</p></details>
+      <details><summary>Flashing lights</summary>
+        <p>Fast flashing can trigger seizures in some people. If others will be near your gizmo, keep flashes to three a second or slower: at least 0.17 s on and 0.17 s off.</p></details>
+      <details><summary>Colors</summary>
+        <p>Each pattern can have 12 colors of its own. Each brightness of a color counts as one. <b>COLOR button</b> is extra: those lights follow whatever color the gizmo is set to, so you can change them while you wear it. With Rainbow chosen, the colors travel around the board. Choose a COLOR button setting above to see how it will look.</p>
+        <p>Real lights look brighter and a little different from a screen. Connect your gizmo and tick <b>Show changes live</b> to pick colors by eye.</p></details>
+      <details><summary>Will a firmware update erase my patterns?</summary>
+        <p>No. They’re kept in a part of the Nano that updates don’t touch. You can also read them back from the gizmo with <b>Open</b>.</p></details>
+      <details><summary>It won’t connect</summary>
+        <p>Quit Arduino IDE and close any other tab that’s using the gizmo. Try another USB cable (some only charge) or another USB port, plugged straight into the computer. Then unplug the gizmo, plug it back in and click Connect again.</p></details>
+    </section>
+
+    <p class="updater-footer-note">Runs in your browser; your patterns aren’t uploaded to us. Fan-made prop electronics, not affiliated with Sony Pictures.</p>
+  </main>
+  <!-- site-footer -->
+</body>
+</html>

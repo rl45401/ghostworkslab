@@ -1,24 +1,33 @@
-// Talks to a GBII Belt Gizmo over USB (Web Serial) to preview, save and read
-// patterns. The gizmo's side is "USB" in GWL_Belt_Gizmo_Nano.ino, 2.1.0 on.
-import { encode, decode, crc16, RECORD_SIZE } from './pattern.js?v=1';
+// Talks to a Nano-based gizmo over USB (Web Serial) to preview, save and read
+// patterns. The gizmo's side is the "USB" section of each firmware sketch.
+import { crc16 } from './pattern-model.js?v=1';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const hex = (n, digits) => n.toString(16).padStart(digits, '0');
 const atLeast = (version, want) => {
-  const a = version.split('.').map(Number), b = want.split('.').map(Number);
-  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i];
+  const have = version.split('.').map(Number), least = want.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (have[i] !== least[i]) return have[i] > least[i];
   return true;
 };
 
-export const NEEDS = '2.1.0';
+// What each gizmo calls itself as it starts, and what we call it.
+const NAMES = { 'Belt Gizmo': 'GBII Belt Gizmo', 'Pocket Gizmo': 'single-color Pocket Gizmo', 'RGB Pocket Gizmo': 'RGB Pocket Gizmo' };
+const a = name => (/^RGB/.test(name) ? 'an ' : 'a ') + name;
 
 // kind: 'old' (needs a firmware update), 'wrong' (another gizmo), 'lost', 'busy'
 export class GizmoError extends Error {
   constructor(kind, message) { super(message); this.kind = kind; }
 }
 
+// spec: { banner, needs, model, quiet }
+//   banner  what this gizmo calls itself
+//   needs   the first firmware with the USB commands
+//   model   its pattern.js
+//   quiet   send an empty line first, so the gizmo stops updating its lights
+//           and can hear the command (the RGB gizmo is deaf while it does)
 export class Gizmo {
-  constructor(port, onClose) {
+  constructor(port, spec, onClose) {
+    this.spec = spec;
     this.port = port;
     this.onClose = onClose;
     this.text = '';
@@ -40,19 +49,22 @@ export class Gizmo {
       this.text = '';
       await this.port.setSignals({ dataTerminalReady: true, requestToSend: true });
       const hello = await this.find(/GWL ([\w ]+?) v(\d+\.\d+\.\d+)/, 6000);
-      if (hello && hello[1] !== 'Belt Gizmo') throw new GizmoError('wrong', `This is ${hello[1].startsWith("RGB") ? "an" : "a"} ${hello[1]}, not a GBII Belt Gizmo.`);
-      if (!hello || !atLeast(hello[2], NEEDS)) {
-        throw new GizmoError('old', hello ? `This gizmo has firmware ${hello[2]}. Your own patterns need ${NEEDS} or newer.`
-          : `This gizmo didn’t report its firmware version, so it probably has the original firmware. Your own patterns need ${NEEDS} or newer.`);
+      const { banner, needs } = this.spec;
+      if (hello && hello[1] !== banner) throw new GizmoError('wrong', `This is ${a(NAMES[hello[1]] || hello[1])}, not ${a(NAMES[banner])}.`);
+      if (!hello || !atLeast(hello[2], needs)) {
+        throw new GizmoError('old', hello ? `This gizmo has firmware ${hello[2]}. Your own patterns need ${needs} or newer.`
+          : `This gizmo didn’t report its firmware version, so it probably has older firmware. Your own patterns need ${needs} or newer.`);
       }
       // It answers once its self-test has finished.
       let info;
       for (let i = 0; i < 8 && !info; i++) info = await this.ask('?', 600);
       const parts = info?.slice(1).split(' ');
-      if (parts?.length !== 4) throw new GizmoError('lost', 'The gizmo stopped answering.');
+      await sleep(60);   // let answers to the earlier tries pass
+      if (!(parts?.length >= 4)) throw new GizmoError('lost', 'The gizmo stopped answering.');
       this.version = parts[0];
       this.slots = Number(parts[1]);
       this.builtIn = Number(parts[2]);
+      this.color = Number(parts[4]);   // RGB only
     } catch (error) {
       await this.close();
       throw error;
@@ -88,8 +100,13 @@ export class Gizmo {
   async ask(line, ms = 1500) {
     if (!this.open) throw new GizmoError('lost', 'The gizmo was unplugged.');
     this.text = '';
-    try { await this.writer.write(new TextEncoder().encode(line + '\n')); }
-    catch { throw new GizmoError('lost', 'The gizmo was unplugged.'); }
+    try {
+      if (this.spec.quiet) {
+        await this.writer.write(new TextEncoder().encode('\n'));
+        await sleep(8);
+      }
+      await this.writer.write(new TextEncoder().encode(line + '\n'));
+    } catch { throw new GizmoError('lost', 'The gizmo was unplugged.'); }
     return (await this.find(/^([=!].*?)\r?\n/m, ms))?.[1] ?? null;
   }
 
@@ -112,19 +129,19 @@ export class Gizmo {
   }
 
   async send(record) {
-    for (let at = 0; at < RECORD_SIZE; at += 16) {
+    for (let at = 0; at < record.length; at += 16) {
       await this.command('D' + hex(at, 2) + [...record.slice(at, at + 16)].map(b => hex(b, 2)).join(''));
     }
     return hex(crc16(record), 4);
   }
 
   preview(pattern) {
-    return this.queue(async () => this.command('P' + await this.send(encode(pattern))));
+    return this.queue(async () => this.command('P' + await this.send(this.spec.model.encode(pattern))));
   }
 
   save(slot, pattern) {
     return this.queue(async () => {
-      const record = encode(pattern);
+      const record = this.spec.model.encode(pattern);
       await this.command(`S${slot}` + await this.send(record), 4000);
       const stored = await this.load(slot);
       if (!stored || stored.some((b, i) => b !== record[i])) throw new GizmoError('lost', 'The pattern didn’t save properly.');
@@ -132,6 +149,7 @@ export class Gizmo {
   }
 
   async load(slot) {
+    const { RECORD_SIZE } = this.spec.model;
     for (let tries = 0; tries < 3; tries++) {
       const text = await this.command('R' + slot);
       if (text === '-') return null;
@@ -145,7 +163,7 @@ export class Gizmo {
   read(slot) {
     return this.queue(async () => {
       const record = await this.load(slot);
-      return record && decode(record);
+      return record && this.spec.model.decode(record);
     });
   }
 

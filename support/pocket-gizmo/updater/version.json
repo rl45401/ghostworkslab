@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "released": "2026-12-16",
-  "file": "firmware/2.0.0/PocketGizmo-2.0.0.hex",
-  "bytes": 14122,
-  "sha256": "be0914cc2bd60f817d719e0e6d261b1001ad1f70ff6171fd8d0c96a9041d0bab"
+  "version": "2.1.0",
+  "released": "2026-12-18",
+  "file": "firmware/2.1.0/PocketGizmo-2.1.0.hex",
+  "bytes": 16062,
+  "sha256": "b92d34b15dbbeb487790a492e30c3b704e9314c6d2432fb1a71f61c526431fb8"
 }

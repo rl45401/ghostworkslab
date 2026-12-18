@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/assets/updater.css?v=2">
   <script type="module">
     import { startUpdater } from '/assets/updater.js?v=2';
-    import * as pocket from './pocket.js?v=5';
+    import * as pocket from './pocket.js?v=6';
     startUpdater(pocket);
   </script>
 </head>
@@ -29,7 +29,8 @@
     <section class="card" aria-labelledby="latest-title">
       <h2 id="latest-title">Latest firmware</h2>
       <div class="ver"><b id="ver">—</b><small id="date"></small></div>
-      <p>New in 2.1.1: the <b>Frozen Empire Ring</b> is toned down to the same brightness as the other patterns. In white it used to glare. Since 2.1.0 it’s pattern 1, the pattern a new gizmo starts on, and it follows the COLOR button (white by default). Your saved pattern and color are kept when you update.</p>
+      <p>New in 2.2.0: <b>make your own patterns</b>. Design them in the <a href="../pattern-maker/">Pattern Maker</a>, watch them on a simulated board, then send up to five to your gizmo. They play after pattern 20, and firmware updates don’t erase them.</p>
+      <p>From 2.1.1: the <b>Frozen Empire Ring</b> is toned down to the same brightness as the other patterns. In white it used to glare. Since 2.1.0 it’s pattern 1, the pattern a new gizmo starts on, and it follows the COLOR button (white by default). Your saved pattern and color are kept when you update.</p>
       <div class="check">
         <button class="btn quiet" id="check-btn" disabled>Check my gizmo’s version</button>
         <span id="installed" role="status"></span>
@@ -102,7 +103,7 @@
       <details><summary>“The connection to the gizmo kept dropping out” or “The update didn’t finish”</summary>
         <p>The USB link is losing data. The updater retries and restarts the gizmo on its own, so this only shows when the link is very unreliable. Plug the gizmo straight into the computer, not a hub, dock, keyboard or adapter, and try a different USB port. Use a short USB data cable (some cables only charge). Then reload the page and run the update again.</p></details>
       <details><summary>The Frozen Empire Ring isn’t there or won’t change color</summary>
-        <p>Click <b>Check my gizmo’s version</b> above. If it doesn’t say 2.1.1, run the update again. The Frozen Empire Ring is pattern 1, right after Ecto Storm. Press COLOR (SW1) to change its color. Before 2.1.0 it was always white.</p></details>
+        <p>Click <b>Check my gizmo’s version</b> above. If it doesn’t say 2.2.0, run the update again. The Frozen Empire Ring is pattern 1, after Ecto Storm and any patterns of your own. Press COLOR (SW1) to change its color. Before 2.1.0 it was always white.</p></details>
     </section>
 
     <p class="updater-footer-note">Runs in your browser with Web Serial; nothing is installed on your computer. Fan-made prop electronics, not affiliated with Sony Pictures.</p>

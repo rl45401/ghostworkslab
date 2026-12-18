@@ -2,29 +2,21 @@
 // gizmo stores, and the sums that draw it. The record format and drawing must
 // match custom.h in the firmware sketch.
 //
-// A pattern: { name, top: [step], bottom: [step] }. A step: { l, t, fade }
-//   l     brightness of each light, 0-15 (7 for the top row, 5 for the cluster)
-//   t     how long it lasts, in 20 ms units, 1-255
-//   fade  glide here from the step before, instead of switching
+// The model itself is described in /assets/pattern-model.js. Two rows: 7 lights
+// on top and 5 in the cluster, each light's brightness 0-15.
+import { MAX_STEPS, putName, getName, toBase64, fromBase64, drawSteps, brightness } from '/assets/pattern-model.js?v=1';
 
 export const RECORD_SIZE = 176;
-export const MAX_STEPS = 16;
-export const NAME_LENGTH = 12;
-export const UNIT = 0.02;          // seconds
 const MAGIC = 0xb1;
 const SIZES = { top: 7, bottom: 5 };
 const STARTS = { top: 16, bottom: 96 };
-
-// Plain ASCII only: accents come off, curly quotes go straight.
-export const cleanName = name => String(name).normalize('NFD').replace(/[\u2018\u2019]/g, "'")
-  .replace(/[^ -~]/g, '').slice(0, NAME_LENGTH);
 
 export function encode(pattern) {
   const record = new Uint8Array(RECORD_SIZE);
   record[0] = MAGIC;
   record[1] = pattern.top.length;
   record[2] = pattern.bottom.length;
-  [...cleanName(pattern.name)].forEach((c, i) => { record[4 + i] = c.charCodeAt(0); });
+  putName(record, pattern.name);
   for (const bank of ['top', 'bottom']) {
     pattern[bank].forEach((step, k) => {
       const at = STARTS[bank] + k * 5;
@@ -40,8 +32,7 @@ export function decode(record) {
   const counts = { top: record[1], bottom: record[2] };
   if (record.length !== RECORD_SIZE || record[0] !== MAGIC
     || Object.values(counts).some(n => n < 1 || n > MAX_STEPS)) throw new Error('Not a pattern');
-  const name = cleanName(String.fromCharCode(...record.slice(4, 16)).replace(/\0.*$/s, ''));
-  const pattern = { name };
+  const pattern = { name: getName(record) };
   for (const bank of ['top', 'bottom']) {
     pattern[bank] = Array.from({ length: counts[bank] }, (_, k) => {
       const s = record.subarray(STARTS[bank] + k * 5);
@@ -55,25 +46,15 @@ export function decode(record) {
   return pattern;
 }
 
-// CRC-16/CCITT-FALSE, as in custom.h.
-export function crc16(bytes) {
-  let crc = 0xffff;
-  for (const b of bytes) {
-    crc ^= b << 8;
-    for (let i = 0; i < 8; i++) crc = (crc & 0x8000 ? crc << 1 ^ 0x1021 : crc << 1) & 0xffff;
-  }
-  return crc;
-}
-
 // A pattern small enough for a link: the record without its unused steps.
 export function toText(pattern) {
   const r = encode(pattern);
   const bytes = [...r.slice(0, 16 + r[1] * 5), ...r.slice(96, 96 + r[2] * 5)];
-  return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  return toBase64(bytes);
 }
 
 export function fromText(text) {
-  const bytes = Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
+  const bytes = fromBase64(text);
   const [, top, bottom] = bytes;
   if (bytes.length !== 16 + (top + bottom) * 5) throw new Error('Not a pattern');
   const record = new Uint8Array(RECORD_SIZE);
@@ -82,39 +63,8 @@ export function fromText(text) {
   return decode(record);
 }
 
-export const length = steps => steps.reduce((sum, step) => sum + step.t, 0);   // in units
-
-// Which step is on at time t (ms), and how far into it.
-export function stepAt(steps, t) {
-  t %= length(steps) * 20;
-  let k = 0;
-  while (t >= steps[k].t * 20) t -= steps[k++].t * 20;
-  return { k, into: t };
-}
-
-function drawSteps(steps, t) {
-  const { k, into } = stepAt(steps, t);
-  const now = steps[k];
-  if (!now.fade) return now.l.map(v => v * 17);
-  const before = steps[(k || steps.length) - 1];
-  const f = Math.floor(into * 255 / (now.t * 20));
-  return now.l.map((v, i) => {
-    const a = before.l[i] * 17;
-    return a + Math.trunc((v * 17 - a) * f / 255);
-  });
-}
-
 // The 12 lights' brightness, 0-255, at whole millisecond t, before the current limit.
-export const draw = (pattern, t) => [...drawSteps(pattern.top, t), ...drawSteps(pattern.bottom, t)];
-
-// The gizmo never draws more than 9 lights' worth of current, so very bright
-// moments come out a little dimmer. Returns how bright each light looks, 0-1.
-export function asSeen(levels) {
-  const duty = levels.map(v => v ? Math.max(1, Math.round(128 * (v / 255) ** 2.2)) : 0);
-  const total = duty.reduce((a, b) => a + b, 0);
-  const scale = total > 1152 ? 1152 / total : 1;
-  return duty.map(d => (Math.floor(d * scale) / 128) ** (1 / 2.2));
-}
+export const draw = (pattern, t) => [...drawSteps(pattern.top, t, brightness), ...drawSteps(pattern.bottom, t, brightness)];
 
 // ---------------------------------------------------------------- starters
 const top = (text, t, fade = false) => ({ l: [...text].map(c => parseInt(c, 16)), t, fade });

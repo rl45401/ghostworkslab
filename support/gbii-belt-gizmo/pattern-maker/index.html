@@ -8,8 +8,8 @@
   <link rel="icon" href="/logo.png">
   <link rel="stylesheet" href="/policy.css">
   <link rel="stylesheet" href="/assets/updater.css?v=2">
-  <link rel="stylesheet" href="maker.css?v=1">
-  <script type="module" src="maker.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/pattern-maker.css?v=1">
+  <script type="module" src="maker.js?v=2"></script>
 </head>
 <body class="updater maker">
   <!-- site-header -->
@@ -28,7 +28,9 @@
         <div class="row">
           <button class="btn quiet go" id="play" type="button">Play</button>
           <span id="mode" role="status"></span>
-          <label class="push">Top lights <select id="color"></select></label>
+        </div>
+        <div class="row choices">
+          <label>Top lights <select id="color"></select></label>
         </div>
         <svg id="board" viewBox="60 2 1256 1370" role="group" aria-label="Belt Gizmo lights"></svg>
       </div>
@@ -47,6 +49,7 @@
             <label><input type="radio" name="brush" value="5"><span>Dim</span></label>
             <label><input type="radio" name="brush" value="0"><span>Off</span></label>
           </div>
+          <p class="hint" id="brush-hint" role="status"></p>
         </fieldset>
 
         <section class="bank" data-bank="top" aria-labelledby="top-title">

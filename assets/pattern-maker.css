@@ -26,7 +26,8 @@
 .maker .btn.quiet { width: auto; min-height: 42px; text-transform: none; letter-spacing: 0; font-size: .92rem; font-weight: 800; padding: 9px 13px; border-width: 2px; }
 .maker .btn.quiet:enabled:is(:hover, :focus-visible) { background: var(--ink); }
 .maker .btn.go { min-width: 92px; background: var(--slime); }
-#mode { font-weight: 750; font-size: .92rem; }
+#mode { flex: 1; min-width: 0; font-weight: 750; font-size: .92rem; }
+.choices { margin-top: 10px; }
 .hint { margin: 8px 0 0; font-size: .92rem; color: #4d4d48; }
 
 .brush { margin: 16px 0 0; padding: 0; border: 0; }
@@ -76,3 +77,22 @@
   #board { max-height: 62vh; }
   .maker .btn#connect { width: auto; }
 }
+@media (max-width: 480px) {
+  .maker input[type=number] { width: 74px; }
+  .maker input[type=range] { min-width: 60px; }
+}
+
+/* Pocket Gizmos: 16 lights in a square, and colors on the RGB one. */
+.ringed .step svg { width: 46px; height: 46px; }
+.ringed .step { min-width: 74px; }
+.rgb .step svg { padding: 2px; border-radius: 5px; background: #17191b; }
+.swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 0 12px; }
+.swatches label { position: relative; display: block; cursor: pointer; }
+.swatches input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
+.swatches span { display: block; min-width: 38px; height: 38px; border: 2px solid var(--ink); border-radius: 6px; }
+.swatches span.word { padding: 7px 11px; font-weight: 800; font-size: .92rem; line-height: 1.3; background: var(--white); }
+.swatches input:checked + span { box-shadow: 0 0 0 2px var(--cream, #fffdf4), 0 0 0 5px var(--ink); }
+.swatches input:focus-visible + span { outline: 3px solid #2f7d12; outline-offset: 5px; }
+.swatches .own { display: flex; align-items: center; gap: 4px; }
+.swatches input[type=color] { width: 46px; height: 38px; padding: 2px; border: 2px solid var(--ink); border-radius: 6px; background: var(--white); cursor: pointer; }
+#brush-hint:empty { display: none; }
