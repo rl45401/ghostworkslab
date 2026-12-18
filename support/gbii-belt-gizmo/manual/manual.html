@@ -96,7 +96,7 @@
 <section class="page cover">
   <div class="brandrow">
     <img src="img/logo.png" alt="Ghostworks Lab">
-    <div><div class="brand">Ghostworks Lab</div><div class="meta">OPERATOR'S MANUAL &nbsp;·&nbsp; FIRMWARE 2.0.0</div></div>
+    <div><div class="brand">Ghostworks Lab</div><div class="meta">OPERATOR'S MANUAL &nbsp;·&nbsp; FIRMWARE 2.1.0</div></div>
   </div>
   <h1>GBII<span>Belt Gizmo</span></h1>
   <img class="hero" src="img/set.jpg" alt="GBII Belt Gizmo main board joined to its daughter board by a black coiled cable">
@@ -121,15 +121,16 @@
     <li><span class="num">02</span><span class="dots">Power and first start</span><span class="pg">4</span></li>
     <li><span class="num">03</span><span class="dots">Patterns</span><span class="pg">5</span></li>
     <li><span class="num">04</span><span class="dots">Patterns that tell a story</span><span class="pg">6</span></li>
-    <li><span class="num">05</span><span class="dots">Wearing and care</span><span class="pg">7</span></li>
-    <li><span class="num">06</span><span class="dots">Updating the firmware</span><span class="pg">8</span></li>
-    <li><span class="num">07</span><span class="dots">Update disclaimer</span><span class="pg">9</span></li>
-    <li><span class="num">08</span><span class="dots">Troubleshooting</span><span class="pg">10</span></li>
-    <li><span class="num">09</span><span class="dots">Specifications</span><span class="pg">11</span></li>
+    <li><span class="num">05</span><span class="dots">Make your own patterns</span><span class="pg">7</span></li>
+    <li><span class="num">06</span><span class="dots">Wearing and care</span><span class="pg">8</span></li>
+    <li><span class="num">07</span><span class="dots">Updating the firmware</span><span class="pg">9</span></li>
+    <li><span class="num">08</span><span class="dots">Update disclaimer</span><span class="pg">10</span></li>
+    <li><span class="num">09</span><span class="dots">Troubleshooting</span><span class="pg">11</span></li>
+    <li><span class="num">10</span><span class="dots">Specifications</span><span class="pg">12</span></li>
   </ul>
-  <div class="callout green" style="margin-top:26px"><b>What's new in firmware 2.0.0:</b> <b>18 patterns</b>, up from 10. Patterns 11 to 18 are new. Every light can now dim smoothly, so patterns glow, flicker and fade. The five small lights now move the way they really sit on the board, two above three. Changing pattern gives one quick flash instead of counting out the pattern number, and holding PATTERN for a second jumps back to pattern 1. Updating keeps the pattern you had.</div>
+  <div class="callout green" style="margin-top:26px"><b>What's new in firmware 2.1.0:</b> <b>make your own patterns</b> on the Ghostworks Lab website and keep up to five on your gizmo (section 05). <br><b>From 2.0.0:</b> 18 patterns, up from 10. Patterns 11 to 18 are new. Every light can now dim smoothly, so patterns glow, flicker and fade. The five small lights now move the way they really sit on the board, two above three. Changing pattern gives one quick flash instead of counting out the pattern number, and holding PATTERN for a second jumps back to pattern 1. Updating keeps the pattern you had.</div>
   <div class="callout"><b>Is this the right manual?</b> This one is for the GBII Belt Gizmo with an <b>Arduino Nano</b> and a 9 V daughter board. The <b>Belt Gizmo V2</b>, with Wi-Fi and a phone app, has its own manual and updater. Some GBII main boards are printed "VER. V2 BELT GIZMO". If yours has an Arduino Nano, it's still this one.</div>
-  <div class="foot"><span>Firmware 2.0.0</span><span>2</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>2</span></div>
 </section>
 
 <!-- 3 -->
@@ -157,11 +158,11 @@
   <h2>The button at a glance</h2>
   <table>
     <tr><th>DO THIS</th><th>WHAT HAPPENS</th></tr>
-    <tr><td><b>Press and let go</b></td><td>The lights flash once and the next pattern starts. It changes when you let go. After pattern 18 it goes back to pattern 1.</td></tr>
+    <tr><td><b>Press and let go</b></td><td>The lights flash once and the next pattern starts. It changes when you let go. After pattern 18 come any patterns of your own, then pattern 1 again.</td></tr>
     <tr><td><b>Hold for 1 second</b></td><td>The lights flash once and the gizmo jumps straight back to <b>pattern 1</b>, the PKE Sweep.</td></tr>
   </table>
   <p class="fine">Your pattern is saved about two seconds after your last press. Switch off sooner and the gizmo may come back on the previous one.</p>
-  <div class="foot"><span>Firmware 2.0.0</span><span>3</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>3</span></div>
 </section>
 
 <!-- 4 -->
@@ -187,7 +188,7 @@
   <p>Each time it powers up, the gizmo plays a self-test of about one second. The top lights come on one by one from left to right, then the five small lights join in, and they all fade out together. <b>Every light should take part.</b> Then your saved pattern starts. A gizmo that has never saved one starts on <b>pattern 1, the PKE Sweep</b>.</p>
   <h2>On the bench</h2>
   <p>A USB cable in the Nano also runs the main board's lights, which is handy for choosing a pattern. Switch the daughter board off first. Its two indicator lights stay dark, because they run only from the battery.</p>
-  <div class="foot"><span>Firmware 2.0.0</span><span>4</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>4</span></div>
 </section>
 
 <!-- 5 -->
@@ -218,9 +219,9 @@
     <tr><td class="n">17</td><td style="white-space:nowrap"><b>PKE Encounter</b> <span class=fine>NEW</span></td><td>The sweep speeds up until it finds something</td><td>The meter climbs, then flashes</td></tr>
     <tr><td class="n">18</td><td style="white-space:nowrap"><b>Spectral Drift</b> <span class=fine>NEW</span></td><td>One glow wanders past</td><td>Faint lights come and go</td></tr>
   </table>
-  <p class="fine">Patterns 1 to 10 are the gizmo's original patterns in their original order, redrawn with smooth fades. Every pattern starts fresh each time you select it. After pattern 18, PATTERN goes back to pattern 1. Hold PATTERN for a second to jump straight to pattern 1.</p>
+  <p class="fine">Patterns 1 to 10 are the gizmo's original patterns in their original order, redrawn with smooth fades. Every pattern starts fresh each time you select it. After pattern 18 come any patterns of your own (section 05), then pattern 1 again. Hold PATTERN for a second to jump straight to pattern 1.</p>
   <div class="callout"><b>Flashing lights.</b> Several patterns flash quickly, above all 9 (Containment Breach) and 16 (Pack Overheat). If you or someone nearby is sensitive to flashing lights, choose a calm one such as 6, 14 or 18.</div>
-  <div class="foot"><span>Firmware 2.0.0</span><span>5</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>5</span></div>
 </section>
 
 <!-- 6 -->
@@ -235,14 +236,42 @@
   <h3>13 &nbsp;Ghost Trap <span class="fine">7 seconds</span></h3><div class="story"><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#26322d"/><circle cx="45" cy="26" r="9.5" fill="#3f905c"/><circle cx="70" cy="26" r="9.5" fill="#5dff94"/><circle cx="95" cy="26" r="9.5" fill="#5dff94"/><circle cx="120" cy="26" r="9.5" fill="#5dff94"/><circle cx="145" cy="26" r="9.5" fill="#3f905c"/><circle cx="170" cy="26" r="9.5" fill="#26322d"/><circle cx="65" cy="86" r="6.5" fill="#26322d"/><circle cx="29" cy="70" r="6.5" fill="#907034"/><circle cx="29" cy="86" r="6.5" fill="#907034"/><circle cx="47" cy="70" r="6.5" fill="#907034"/><circle cx="47" cy="86" r="6.5" fill="#907034"/></svg><figcaption><b>Open.</b> The doors part from the middle.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#49b36e"/><circle cx="45" cy="26" r="9.5" fill="#5dfe94"/><circle cx="70" cy="26" r="9.5" fill="#49b56f"/><circle cx="95" cy="26" r="9.5" fill="#356a49"/><circle cx="120" cy="26" r="9.5" fill="#49b56f"/><circle cx="145" cy="26" r="9.5" fill="#5dfe94"/><circle cx="170" cy="26" r="9.5" fill="#49b36e"/><circle cx="65" cy="86" r="6.5" fill="#26322d"/><circle cx="29" cy="70" r="6.5" fill="#c79138"/><circle cx="29" cy="86" r="6.5" fill="#c79138"/><circle cx="47" cy="70" r="6.5" fill="#c79138"/><circle cx="47" cy="86" r="6.5" fill="#c79138"/></svg><figcaption>Light streams inward as the ghost is pulled in.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#26322d"/><circle cx="45" cy="26" r="9.5" fill="#26322d"/><circle cx="70" cy="26" r="9.5" fill="#5dff94"/><circle cx="95" cy="26" r="9.5" fill="#5dff94"/><circle cx="120" cy="26" r="9.5" fill="#5dff94"/><circle cx="145" cy="26" r="9.5" fill="#26322d"/><circle cx="170" cy="26" r="9.5" fill="#26322d"/><circle cx="65" cy="86" r="6.5" fill="#26322d"/><circle cx="29" cy="70" r="6.5" fill="#26322d"/><circle cx="29" cy="86" r="6.5" fill="#26322d"/><circle cx="47" cy="70" r="6.5" fill="#26322d"/><circle cx="47" cy="86" r="6.5" fill="#26322d"/></svg><figcaption><b>Close.</b> The doors shut toward the middle.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#26322d"/><circle cx="45" cy="26" r="9.5" fill="#26322d"/><circle cx="70" cy="26" r="9.5" fill="#26322d"/><circle cx="95" cy="26" r="9.5" fill="#26322d"/><circle cx="120" cy="26" r="9.5" fill="#26322d"/><circle cx="145" cy="26" r="9.5" fill="#26322d"/><circle cx="170" cy="26" r="9.5" fill="#26322d"/><circle cx="65" cy="86" r="6.5" fill="#ffb23c"/><circle cx="29" cy="70" r="6.5" fill="#26322d"/><circle cx="29" cy="86" r="6.5" fill="#26322d"/><circle cx="47" cy="70" r="6.5" fill="#26322d"/><circle cx="47" cy="86" r="6.5" fill="#26322d"/></svg><figcaption><b>Full.</b> One small light keeps blinking.</figcaption></figure></div>
   <h3>16 &nbsp;Pack Overheat <span class="fine">8 seconds</span></h3><div class="story"><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#4dc477"/><circle cx="45" cy="26" r="9.5" fill="#54dc83"/><circle cx="70" cy="26" r="9.5" fill="#2a4034"/><circle cx="95" cy="26" r="9.5" fill="#26322d"/><circle cx="120" cy="26" r="9.5" fill="#26322d"/><circle cx="145" cy="26" r="9.5" fill="#26322d"/><circle cx="170" cy="26" r="9.5" fill="#26322d"/><circle cx="65" cy="86" r="6.5" fill="#48462f"/><circle cx="29" cy="70" r="6.5" fill="#48462f"/><circle cx="29" cy="86" r="6.5" fill="#48462f"/><circle cx="47" cy="70" r="6.5" fill="#48462f"/><circle cx="47" cy="86" r="6.5" fill="#48462f"/></svg><figcaption>Heat starts to climb from the left.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#55e084"/><circle cx="45" cy="26" r="9.5" fill="#52d47f"/><circle cx="70" cy="26" r="9.5" fill="#55e084"/><circle cx="95" cy="26" r="9.5" fill="#4cc175"/><circle cx="120" cy="26" r="9.5" fill="#439f64"/><circle cx="145" cy="26" r="9.5" fill="#26322d"/><circle cx="170" cy="26" r="9.5" fill="#26322d"/><circle cx="65" cy="86" r="6.5" fill="#f8ae3c"/><circle cx="29" cy="70" r="6.5" fill="#f8ae3c"/><circle cx="29" cy="86" r="6.5" fill="#f8ae3c"/><circle cx="47" cy="70" r="6.5" fill="#f8ae3c"/><circle cx="47" cy="86" r="6.5" fill="#f8ae3c"/></svg><figcaption>The alarm beats faster and faster.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#57e888"/><circle cx="45" cy="26" r="9.5" fill="#57ea89"/><circle cx="70" cy="26" r="9.5" fill="#5cfc92"/><circle cx="95" cy="26" r="9.5" fill="#52d57f"/><circle cx="120" cy="26" r="9.5" fill="#4bbd73"/><circle cx="145" cy="26" r="9.5" fill="#52d57f"/><circle cx="170" cy="26" r="9.5" fill="#58eb8a"/><circle cx="65" cy="86" r="6.5" fill="#b38537"/><circle cx="29" cy="70" r="6.5" fill="#b38537"/><circle cx="29" cy="86" r="6.5" fill="#b38537"/><circle cx="47" cy="70" r="6.5" fill="#b38537"/><circle cx="47" cy="86" r="6.5" fill="#b38537"/></svg><figcaption>Full heat.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#40925d"/><circle cx="45" cy="26" r="9.5" fill="#3e8b5a"/><circle cx="70" cy="26" r="9.5" fill="#2a4034"/><circle cx="95" cy="26" r="9.5" fill="#4cbf74"/><circle cx="120" cy="26" r="9.5" fill="#2e4f3c"/><circle cx="145" cy="26" r="9.5" fill="#3d8758"/><circle cx="170" cy="26" r="9.5" fill="#44a366"/><circle cx="65" cy="86" r="6.5" fill="#ffb23c"/><circle cx="29" cy="70" r="6.5" fill="#907134"/><circle cx="29" cy="86" r="6.5" fill="#907134"/><circle cx="47" cy="70" r="6.5" fill="#907134"/><circle cx="47" cy="86" r="6.5" fill="#907134"/></svg><figcaption>Steam flickers as it cools.</figcaption></figure></div>
   <h3>17 &nbsp;PKE Encounter <span class="fine">9 seconds</span></h3><div class="story"><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#26322d"/><circle cx="45" cy="26" r="9.5" fill="#26322d"/><circle cx="70" cy="26" r="9.5" fill="#293f33"/><circle cx="95" cy="26" r="9.5" fill="#51d37e"/><circle cx="120" cy="26" r="9.5" fill="#3a7d53"/><circle cx="145" cy="26" r="9.5" fill="#26322d"/><circle cx="170" cy="26" r="9.5" fill="#26322d"/><circle cx="65" cy="86" r="6.5" fill="#26322d"/><circle cx="29" cy="70" r="6.5" fill="#ad8236"/><circle cx="29" cy="86" r="6.5" fill="#ad8236"/><circle cx="47" cy="70" r="6.5" fill="#26322d"/><circle cx="47" cy="86" r="6.5" fill="#26322d"/></svg><figcaption>A slow search.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#26322d"/><circle cx="45" cy="26" r="9.5" fill="#26322d"/><circle cx="70" cy="26" r="9.5" fill="#26322d"/><circle cx="95" cy="26" r="9.5" fill="#283830"/><circle cx="120" cy="26" r="9.5" fill="#336144"/><circle cx="145" cy="26" r="9.5" fill="#4ec879"/><circle cx="170" cy="26" r="9.5" fill="#3d8758"/><circle cx="65" cy="86" r="6.5" fill="#26322d"/><circle cx="29" cy="70" r="6.5" fill="#ffb23c"/><circle cx="29" cy="86" r="6.5" fill="#ffb23c"/><circle cx="47" cy="70" r="6.5" fill="#a47c36"/><circle cx="47" cy="86" r="6.5" fill="#a47c36"/></svg><figcaption>The sweep speeds up as the meter climbs.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#26322d"/><circle cx="45" cy="26" r="9.5" fill="#26322d"/><circle cx="70" cy="26" r="9.5" fill="#26322d"/><circle cx="95" cy="26" r="9.5" fill="#26322d"/><circle cx="120" cy="26" r="9.5" fill="#52d67f"/><circle cx="145" cy="26" r="9.5" fill="#45a768"/><circle cx="170" cy="26" r="9.5" fill="#366f4c"/><circle cx="65" cy="86" r="6.5" fill="#c38e38"/><circle cx="29" cy="70" r="6.5" fill="#ffb23c"/><circle cx="29" cy="86" r="6.5" fill="#ffb23c"/><circle cx="47" cy="70" r="6.5" fill="#ffb23c"/><circle cx="47" cy="86" r="6.5" fill="#ffb23c"/></svg><figcaption>Very close now.</figcaption></figure><figure><svg viewBox="0 0 190 110"  role="img"><path d="M3 4h184v44h-14v50H17V48H3z" fill="#0a0f0d"/><path d="M36 98h76v10H36zM118 98h40v10h-40z" fill="#c9a24b"/><circle cx="20" cy="26" r="9.5" fill="#4ab770"/><circle cx="45" cy="26" r="9.5" fill="#46aa69"/><circle cx="70" cy="26" r="9.5" fill="#5cfd93"/><circle cx="95" cy="26" r="9.5" fill="#5bf890"/><circle cx="120" cy="26" r="9.5" fill="#50cd7b"/><circle cx="145" cy="26" r="9.5" fill="#44a265"/><circle cx="170" cy="26" r="9.5" fill="#3c8557"/><circle cx="65" cy="86" r="6.5" fill="#746032"/><circle cx="29" cy="70" r="6.5" fill="#746032"/><circle cx="29" cy="86" r="6.5" fill="#746032"/><circle cx="47" cy="70" r="6.5" fill="#746032"/><circle cx="47" cy="86" r="6.5" fill="#746032"/></svg><figcaption><b>Found it.</b> Every light joins in.</figcaption></figure></div>
-  <div class="callout green"><b>Only have 10 patterns?</b> Your gizmo has the original firmware. Update it free from the Ghostworks Lab website (section 06).</div>
-  <div class="foot"><span>Firmware 2.0.0</span><span>6</span></div>
+  <div class="callout green"><b>Only have 10 patterns?</b> Your gizmo has the original firmware. Update it free from the Ghostworks Lab website (section 07).</div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>6</span></div>
 </section>
 
-<!-- 7 -->
+<!-- 7 · Pattern Maker -->
 <section class="page">
   <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> GBII BELT GIZMO · OPERATOR'S MANUAL</div>
   <p class="section">SECTION 05</p>
+  <h1>Make your own patterns</h1>
+  <p class="lede-sub">Design them on the website, play them on your belt</p>
+  <div class="rule" style="margin-bottom:10px"></div>
+  <p>The <b>Pattern Maker</b> in the Support section of the Ghostworks Lab website shows a simulated board with the same lights as yours. You can try it without a gizmo. Your gizmo keeps up to <b>five</b> of your own patterns. It needs firmware <b>2.1.0</b> or newer (section 07).</p>
+  <img class="photo" src="img/pattern-maker.jpg" alt="" style="width:70%; margin:6px auto 0; border:1px solid #cfd8d3">
+  <p class="caption">The Pattern Maker: click a light on the board to set it.</p>
+  <h2>Design it</h2>
+  <ul>
+    <li>The <b>top row</b> and the <b>bottom five</b> each have their own list of up to 16 steps, which repeats.</li>
+    <li>Pick a step, then click lights to set them to full, medium, dim or off. Drag to set several.</li>
+    <li>Give each step a time, from 0.04 to 5.1 seconds. <b>On/off</b> switches straight to it. <b>Fade</b> glides there from the step before.</li>
+    <li>Press <b>Play</b> to watch it. Your patterns are saved in your browser. <b>Copy link</b> shares one or keeps it safe.</li>
+  </ul>
+  <h2>Put it on your gizmo</h2>
+  <ol>
+    <li><b>Switch the gizmo off</b> at the daughter board and unclip the battery. Plug a USB data cable into the Nano and your computer.</li>
+    <li>In <b>Chrome</b> or <b>Edge</b>, click <b>CONNECT</b> and choose the gizmo.</li>
+    <li>Choose one of the five places, numbered 19 to 23, and click <b>Save</b>. It starts playing. Wait two seconds before you unplug.</li>
+  </ol>
+  <p>Press PATTERN to reach your patterns after number 18. Empty places are skipped.</p>
+  <div class="callout"><b>Flashing lights.</b> Fast flashing can trigger seizures in some people. Around others, keep flashes to three a second or slower.</div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="page">
+  <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> GBII BELT GIZMO · OPERATOR'S MANUAL</div>
+  <p class="section">SECTION 06</p>
   <h1>Wearing and care</h1>
   <p class="lede-sub">Belt, holster and cable</p>
   <div class="rule"></div>
@@ -271,13 +300,13 @@
     <li>Don't bend the boards or press hard on the lights or the Nano's USB port.</li>
     <li>Check the terminal screws now and then. Movement can loosen them.</li>
   </ul>
-  <div class="foot"><span>Firmware 2.0.0</span><span>7</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>8</span></div>
 </section>
 
 <!-- 8 -->
 <section class="page">
   <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> GBII BELT GIZMO · OPERATOR'S MANUAL</div>
-  <p class="section">SECTION 06</p>
+  <p class="section">SECTION 07</p>
   <h1>Updating the firmware</h1>
   <p class="lede-sub">One click from your web browser</p>
   <div class="rule" style="margin-bottom:10px"></div>
@@ -301,13 +330,13 @@
     <li>The update takes about 15 seconds. The lights go out while it works. <b>Don't unplug the gizmo or close the tab</b> until it says it's done.</li>
     <li>The gizmo restarts and plays its self-test. Unplug it, reconnect the battery and switch on.</li>
   </ol>
-  <div class="foot"><span>Firmware 2.0.0</span><span>8</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>9</span></div>
 </section>
 
 <!-- 9 · Disclaimer -->
 <section class="page">
   <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> GBII BELT GIZMO · OPERATOR'S MANUAL</div>
-  <p class="section">SECTION 07</p>
+  <p class="section">SECTION 08</p>
   <h1>Update disclaimer</h1>
   <p class="lede-sub">Please read before you update</p>
   <div class="rule"></div>
@@ -324,14 +353,14 @@
   <p>The part of the Nano that receives updates (its bootloader) can't be overwritten by the updater. In almost every case an interrupted update can simply be run again: unplug the gizmo, plug it back in, reload the updater page and start over. The lights may stay dark until the update completes.</p>
   <h2>Building the firmware yourself</h2>
   <p>Makers who build their own firmware in Arduino IDE should choose the board <b>Arduino Nano</b> with the processor <b>ATmega328P</b>. If upload fails, try <b>ATmega328P (Old Bootloader)</b>. The firmware needs no extra libraries. Changes you make to the code aren't covered by Ghostworks Lab support.</p>
-  <div class="foot"><span>Firmware 2.0.0</span><span>9</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>10</span></div>
 </section>
 
 
 <!-- 10 -->
 <section class="page">
   <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> GBII BELT GIZMO · OPERATOR'S MANUAL</div>
-  <p class="section">SECTION 08</p>
+  <p class="section">SECTION 09</p>
   <h1>Troubleshooting</h1>
   <p class="lede-sub">Quick fixes for common problems</p>
   <div class="rule"></div>
@@ -343,20 +372,21 @@
     <tr><td><b>One light never lights</b></td><td>Watch the self-test: every light should take part. If one stays dark, check that LED's direction, its resistor and their solder joints. The <b>long leg goes in the square pad</b>, whatever the printed outline shows.</td></tr>
     <tr><td><b>The button does nothing</b></td><td>The pattern changes when you <b>let go</b>. If it still does nothing, check the button's solder joints.</td></tr>
     <tr><td><b>Doesn't remember my pattern</b></td><td>Wait two seconds after your last press before switching off.</td></tr>
-    <tr><td><b>Only 10 patterns</b></td><td>Your gizmo has the original firmware. Update it from the website (section 06).</td></tr>
+    <tr><td><b>Only 10 patterns</b></td><td>Your gizmo has the original firmware. Update it from the website (section 07).</td></tr>
     <tr><td><b>Updater can't find the gizmo</b></td><td>Use a data cable, plug straight into the computer, and close Arduino IDE and other serial apps. Older computers may need the CH340 or FTDI USB driver.</td></tr>
     <tr><td><b>"Failed to open serial port"</b></td><td>Another program or tab is using the gizmo. Close it, unplug and replug the gizmo, and reload the page.</td></tr>
     <tr><td><b>"The gizmo didn't answer"</b></td><td>Unplug and replug the gizmo, wait for the self-test, and click INSTALL FIRMWARE again.</td></tr>
+    <tr><td><b>My own patterns don't come up</b></td><td>They play after pattern 18, or straight from the Pattern Maker. Connect it again to see what's on the gizmo. They need firmware 2.1.0.</td></tr>
     <tr><td><b>"This is a Pocket Gizmo"</b></td><td>You're on the wrong updater. Find your gizmo on the support page.</td></tr>
   </table>
   <div class="callout green">Still stuck? Email <b>Charlie@ghostworkslab.com</b> and tell us what you see. A short video of the gizmo helps.</div>
-  <div class="foot"><span>Firmware 2.0.0</span><span>10</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>11</span></div>
 </section>
 
 <!-- 11 -->
 <section class="page">
   <div class="head"><img src="img/logo.png" alt=""><b>Ghostworks Lab</b> GBII BELT GIZMO · OPERATOR'S MANUAL</div>
-  <p class="section">SECTION 09</p>
+  <p class="section">SECTION 10</p>
   <h1>Specifications</h1>
   <p class="lede-sub">The numbers</p>
   <div class="rule"></div>
@@ -366,10 +396,10 @@
     <tr><td><b>Controller</b></td><td>Arduino Nano (ATmega328P), older or newer bootloader</td></tr>
     <tr><td><b>Main boards</b></td><td>Screw terminal or round power jack, same functions and firmware</td></tr>
     <tr><td><b>Control</b></td><td>PATTERN push button (SW1) and the daughter board's power switch</td></tr>
-    <tr><td><b>Patterns</b></td><td>18, starting with the PKE Sweep</td></tr>
-    <tr><td><b>Memory</b></td><td>Saves the pattern through power-off</td></tr>
+    <tr><td><b>Patterns</b></td><td>18 built in, starting with the PKE Sweep, plus up to 5 of your own</td></tr>
+    <tr><td><b>Memory</b></td><td>Keeps your chosen pattern and your own patterns through power-off and firmware updates</td></tr>
     <tr><td><b>Power</b></td><td>9 V battery through the daughter board</td></tr>
-    <tr><td><b>Firmware</b></td><td>2.0.0, updatable from Chrome or Edge on a computer</td></tr>
+    <tr><td><b>Firmware</b></td><td>2.1.0, updatable from Chrome or Edge on a computer</td></tr>
     <tr><td><b>Not included</b></td><td>Belt, holster and mounting hardware</td></tr>
   </table>
   <h2>Nano pins</h2>
@@ -380,7 +410,7 @@
   </table>
   <p style="margin-top:22px">Ghostworks Lab · Salt Lake City, Utah<br>ghostworkslab.com · Charlie@ghostworkslab.com</p>
   <p class="fine">Fan-made prop electronics, not affiliated with Sony Pictures. Ghostbusters is a trademark of its respective owner.</p>
-  <div class="foot"><span>Firmware 2.0.0</span><span>11</span></div>
+  <div class="foot"><span>Firmware 2.1.0</span><span>12</span></div>
 </section>
 
 </body>

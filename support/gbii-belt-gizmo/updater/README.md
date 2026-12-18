@@ -22,6 +22,14 @@ The page must be served over **https://** (or localhost) for Web Serial.
 6. Update the manual (`../manual/manual.html`), rebuild it with `node scripts/build-pocket-manual.mjs gbii-belt-gizmo`, and check nothing spills off a page.
 7. Build the site, commit, push, and check the live updater and manual.
 
-Keep new patterns at the **end** of `PATTERNS[]` in `patterns.h`, so saved pattern numbers keep their meaning.
+## Pattern Maker
+`../pattern-maker/` lets people design patterns and send them to the gizmo (firmware 2.1.0 on). `pattern.js` holds the record format and the preview sums, `gizmo.js` the USB commands, `maker.js` the page. The record format is described in `custom.h` in the sketch and the commands in its `.ino`.
+
+- `drawSteps` in `pattern.js` and in `custom.h` must give the same answer. Change them together.
+- Custom patterns live in EEPROM bytes 16-895 (five 176-byte records). Don't move them or change the format without reading the old one, or updates will lose people's patterns.
+- If the app needs newer firmware, raise `NEEDS` in `gizmo.js`.
+- When a module changes, raise its `?v=` wherever it's imported.
+
+Keep new built-in patterns at the **end** of `PATTERNS[]` in `patterns.h`, so saved pattern numbers keep their meaning.
 
 Only the release named in `version.json` is served (`functions/support/gbii-belt-gizmo/updater/firmware/[[file]].js`).

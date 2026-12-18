@@ -48,6 +48,9 @@ for (const item of ['index.html', 'logo.png', 'belt.js', 'version.json', 'firmwa
   const path = gbii + 'updater/' + item;
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
 }
+// Its Pattern Maker: design patterns, simulate them, send them over USB.
+const maker = gbii + 'pattern-maker/';
+await cp(new URL(maker, root), new URL(maker, output), { recursive: true });
 
 // Belt Gizmo V2 app demo: the exact web app built into the current release,
 // unpacked from its firmware image, so the demo always matches what customers
@@ -71,7 +74,7 @@ const demo = support + 'app/index.html';
 
 // The updaters share the site's top bar and footer.
 const updaterPaths = [support, pocket, single, gbii].map(path => path + 'updater/');
-for (const path of updaterPaths) {
+for (const path of [...updaterPaths, maker]) {
   const page = path + 'index.html';
   const html = await readFile(new URL(page, root), 'utf8');
   await writeFile(new URL(page, output), withSiteHeader(html, path)
@@ -203,7 +206,7 @@ for (const [slug, source] of pages) {
   await save((slug || 'index') + '.html', html);
 }
 
-const entries = [...pages.keys(), ...updaterPaths].map(slug => `  <url><loc>${origin}/${slug}</loc></url>`);
+const entries = [...pages.keys(), ...updaterPaths, maker].map(slug => `  <url><loc>${origin}/${slug}</loc></url>`);
 await save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join('\n')}
