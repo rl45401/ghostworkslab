@@ -1,6 +1,6 @@
-// The GBII Belt Gizmo Pattern Maker: its board and lights. The editor is shared
+// The GBII Belt Gizmo Engineering Studio: its board and lights. The editor is shared
 // with the other gizmos: /assets/pattern-maker.js.
-import { startPatternMaker, svg } from '/assets/pattern-maker.js?v=1';
+import { startPatternMaker, svg } from '/assets/pattern-maker.js?v=2';
 import { asSeen, brightness } from '/assets/pattern-model.js?v=1';
 import * as model from './pattern.js?v=2';
 

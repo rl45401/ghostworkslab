@@ -22,7 +22,7 @@ The page must be served over **https://** (or localhost) for Web Serial.
 6. Update the manual (`../manual/manual.html`), rebuild it with `node scripts/build-pocket-manual.mjs gbii-belt-gizmo`, and check nothing spills off a page.
 7. Build the site, commit, push, and check the live updater and manual.
 
-## Pattern Maker
+## Engineering Studio
 `../pattern-maker/` lets people design patterns and send them to the gizmo (firmware 2.1.0 on). The editor, styles and USB code are shared with the Pocket Gizmos: `/assets/pattern-maker.js`, `pattern-maker.css`, `pattern-model.js` and `gizmo-usb.js`. Here, `pattern.js` holds the record format and starters, and `maker.js` the board drawing and lights. The record format is described in `custom.h` in the sketch and the commands in its `.ino`.
 
 - `drawSteps` in `/assets/pattern-model.js` and in `custom.h` must give the same answer. Change them together.

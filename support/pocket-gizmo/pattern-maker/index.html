@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Single-Color Pocket Gizmo Pattern Maker | Ghostworks Lab</title>
+  <title>Engineering Studio: Single-Color Pocket Gizmo | Ghostworks Lab</title>
   <meta name="description" content="Design your own light patterns for the Ghostworks Lab single-color Pocket Gizmo, watch them on a simulated board, and upload them over USB from your web browser.">
   <link rel="icon" href="/logo.png">
   <link rel="stylesheet" href="/policy.css">
   <link rel="stylesheet" href="/assets/updater.css?v=2">
-  <link rel="stylesheet" href="/assets/pattern-maker.css?v=1">
-  <script type="module" src="maker.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/pattern-maker.css?v=2">
+  <script type="module" src="maker.js?v=2"></script>
 </head>
 <body class="updater maker ringed">
   <!-- site-header -->
@@ -17,13 +17,15 @@
     <header class="updater-intro">
       <img src="../updater/logo.png" alt="Ghostworks Lab logo with a ghost scientist holding a green flask">
       <div>
-        <p class="eyebrow">Pattern maker</p>
-        <h1>Single-Color Pocket Gizmo</h1>
+        <p class="eyebrow">Single-Color Pocket Gizmo</p>
+        <h1>Engineering Studio</h1>
         <p>Make your own light patterns, see them on the board, then send them to your gizmo. For the Pocket Gizmo with one PATTERN button, black V1 or white V2. Yours has two buttons? <a href="../../rgb-pocket-gizmo/pattern-maker/">Use the RGB one</a>. <a href="/support#pocket-gizmo">Manual and support</a></p>
       </div>
     </header>
 
-    <section class="card studio" aria-label="Pattern editor">
+    <!-- studio-guide -->
+
+    <section class="card studio" id="studio" aria-label="Pattern editor">
       <div class="stagebox">
         <div class="row">
           <button class="btn quiet go" id="play" type="button">Play</button>
@@ -107,6 +109,7 @@
           <li>Click Connect and choose the gizmo. It’s usually called <code>USB Serial</code>, <code>CH340</code>, <code>FT232R USB UART</code> or <code>cu.usbserial…</code>.</li>
         </ol>
         <p><button class="btn" id="connect" type="button">Connect</button></p>
+        <p class="hint">Won’t connect? <a href="#trouble">See what to try</a>.</p>
       </div>
       <div id="online" hidden>
         <div class="row">
@@ -119,22 +122,6 @@
       </div>
       <div class="okbox" id="sent" role="status" hidden></div>
       <div class="warnbox" id="error" role="alert" hidden></div>
-    </section>
-
-    <section class="card" aria-labelledby="help-title">
-      <h2 id="help-title">Tips</h2>
-      <details open><summary>How steps work</summary>
-        <p>The gizmo plays its list of up to 16 steps, over and over. <b>On/off</b> switches straight to the step’s lights and holds them. <b>Fade</b> glides there from the step before, taking the whole step time. For a glow that holds, use a Fade step and then an On/off step with the same lights.</p></details>
-      <details><summary>Making lights travel</summary>
-        <p>Set one or more lights, then click <b>Copy and move lights on one</b>. Each click adds a step with every light moved one place clockwise. 16 steps go all the way around the board.</p></details>
-      <details><summary>Flashing lights</summary>
-        <p>Fast flashing can trigger seizures in some people. If others will be near your gizmo, keep flashes to three a second or slower: at least 0.17 s on and 0.17 s off.</p></details>
-      <details><summary>Colors and brightness</summary>
-        <p>All 16 lights on this gizmo are one color, so a pattern sets brightness and timing only. Pick your light color and board above to match yours. With most of the lights on, the gizmo dims them all slightly to protect the Nano, and the board above shows that.</p></details>
-      <details><summary>Will a firmware update erase my patterns?</summary>
-        <p>No. They’re kept in a part of the Nano that updates don’t touch. You can also read them back from the gizmo with <b>Open</b>.</p></details>
-      <details><summary>It won’t connect</summary>
-        <p>Quit Arduino IDE and close any other tab that’s using the gizmo. Try another USB cable (some only charge) or another USB port, plugged straight into the computer. Then unplug the gizmo, plug it back in and click Connect again.</p></details>
     </section>
 
     <p class="updater-footer-note">Runs in your browser; your patterns aren’t uploaded to us. Fan-made prop electronics, not affiliated with Sony Pictures.</p>

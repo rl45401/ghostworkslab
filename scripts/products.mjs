@@ -7,7 +7,7 @@ export const products = [
     name: 'RGB Pocket Gizmo', format: 'Fully assembled',
     image: 'rgb-pocket-gizmo.jpeg',
     alt: 'RGB Pocket Gizmo with 16 multicolor LEDs surrounding the Ghostworks Lab logo',
-    description: 'The assembled RGB Pocket Gizmo has 16 RGB LEDs, 20 patterns and 13 color choices, including Rainbow. The first pattern is the Frozen Empire Ring. Patterns 11 and 16–20 use their own colors. You can also design your own patterns in the free online Pattern Maker and store up to five on the gizmo.',
+    description: 'The assembled RGB Pocket Gizmo has 16 RGB LEDs, 20 patterns and 13 color choices, including Rainbow. The first pattern is the Frozen Empire Ring. Patterns 11 and 16–20 use their own colors. You can also design your own patterns in the free online Engineering Studio and store up to five on the gizmo.',
     question: 'How do I power the RGB Pocket Gizmo?',
     answer: 'Use the included right-angle USB-C cable with a regulated 5V supply. Some phone power banks switch off at low current. You supply the jacket and pocket.',
     related: 'pocket-gizmo-kit',
@@ -27,7 +27,7 @@ export const products = [
       alt: 'Black V1 single-color Pocket Gizmo with white LEDs',
       caption: 'Black V1 board. Both board options are shown here with white LEDs.',
     },
-    description: 'Choose a DIY kit or a fully assembled Frozen Empire-inspired Pocket Gizmo. Both offer a black V1 or white V2 board, 16 LEDs in one of six colors and 20 patterns, starting with the movie’s Frozen Empire Ring. You can also design your own patterns in the free online Pattern Maker and store up to five on the gizmo.',
+    description: 'Choose a DIY kit or a fully assembled Frozen Empire-inspired Pocket Gizmo. Both offer a black V1 or white V2 board, 16 LEDs in one of six colors and 20 patterns, starting with the movie’s Frozen Empire Ring. You can also design your own patterns in the free online Engineering Studio and store up to five on the gizmo.',
     question: 'What changes with assembly?',
     answer: 'With the DIY kit, you solder, wire and test the board. Choose fully assembled and we do that for you. Both include a preprogrammed Arduino Nano, backing plate and controller cover. You supply the power source, costume pocket and mounting hardware.',
     related: 'rgb-pocket-gizmo',
@@ -40,8 +40,8 @@ export const products = [
     name: 'Ghostbusters II-Inspired Belt Gizmo', format: 'Fully assembled',
     image: 'gbii-belt-gizmo.jpeg',
     alt: 'Assembled GBII Belt Gizmo with green top LEDs, red boards and black coiled cable',
-    summary: 'An assembled, tested Belt Gizmo with two LED banks and 18 paired patterns, plus room for five you design in the free online Pattern Maker.',
-    description: 'The assembled Belt Gizmo arrives programmed and tested, with two LED banks and 18 paired patterns. Choose one of five colors for the top seven LEDs. You can also design your own patterns in the free online Pattern Maker and store up to five on the gizmo.',
+    summary: 'An assembled, tested Belt Gizmo with two LED banks and 18 paired patterns, plus room for five you design in the free online Engineering Studio.',
+    description: 'The assembled Belt Gizmo arrives programmed and tested, with two LED banks and 18 paired patterns. Choose one of five colors for the top seven LEDs. You can also design your own patterns in the free online Engineering Studio and store up to five on the gizmo.',
     question: 'What do I need to mount the Belt Gizmo?',
     answer: 'You supply the belt, holster and mounting hardware. The electronics set includes the main board, daughter board and black coiled cable.',
     related: 'belt-gizmo-kit',
@@ -55,8 +55,8 @@ export const products = [
     image: 'gbii-belt-gizmo.jpeg',
     alt: 'Finished GBII Belt Gizmo with red boards connected by the coiled power cable',
     caption: 'Completed build shown. The DIY kit ships unassembled.',
-    summary: 'Build a Belt Gizmo with two LED banks and 18 paired patterns, plus room for five you design in the free online Pattern Maker. DIY electronics kit.',
-    description: 'Build a Belt Gizmo with two LED banks and 18 paired patterns. The DIY kit includes a main board, a daughter board and the parts to make the power cable. Once it’s built, you can design your own patterns in the free online Pattern Maker and store up to five on the gizmo.',
+    summary: 'Build a Belt Gizmo with two LED banks and 18 paired patterns, plus room for five you design in the free online Engineering Studio. DIY electronics kit.',
+    description: 'Build a Belt Gizmo with two LED banks and 18 paired patterns. The DIY kit includes a main board, a daughter board and the parts to make the power cable. Once it’s built, you can design your own patterns in the free online Engineering Studio and store up to five on the gizmo.',
     question: 'What skills do I need for the Belt Gizmo kit?',
     answer: 'You solder, wire and test the electronics and build the power cable from the supplied black coiled cord and parts. Programming may also be required. Choose one of five colors for the top seven LEDs. The belt, holster and mounting hardware are not included.',
     related: 'belt-gizmo-assembled',
@@ -170,7 +170,7 @@ export function productPage(product, listing) {
           <p>No returns or exchanges for a change of mind. See our <a href="/returns">90-day limited warranty and help with order issues</a>.</p>
           <h2>${question}</h2>
           <p>${answer}</p>
-          ${maker ? `<p><a href="${maker}">Try the Pattern Maker</a>. You don’t need a gizmo to design a pattern. Sending it to one takes a USB data cable and a computer with Chrome or Edge.</p>` : ''}
+          ${maker ? `<p><a href="${maker}">Try the Engineering Studio</a>. You don’t need a gizmo to design a pattern. Sending it to one takes a USB data cable and a computer with Chrome or Edge.</p>` : ''}
           ${support ? `<p><a href="${support}">Manual and firmware updates</a></p>` : ''}
           ${other ? `<p>Compare: <a href="/${other.slug}">${other.name} (${other.format})</a></p>` : ''}
         </div>

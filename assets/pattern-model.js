@@ -1,4 +1,4 @@
-// What the Pattern Makers' patterns have in common. Each gizmo's own format,
+// What the Engineering Studios' patterns have in common. Each gizmo's own format,
 // drawing sums and starters are in its pattern.js, which must match custom.h
 // in its firmware sketch.
 //

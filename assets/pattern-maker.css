@@ -1,4 +1,4 @@
-/* GBII Belt Gizmo Pattern Maker. Builds on /policy.css and /assets/updater.css. */
+/* Engineering Studio, for the three Nano gizmos. Builds on /policy.css and /assets/updater.css. */
 .maker { --max-width: 1160px; }
 .maker .eyebrow { margin: 0; }
 .studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 26px; align-items: start; }
@@ -96,3 +96,37 @@
 .swatches .own { display: flex; align-items: center; gap: 4px; }
 .swatches input[type=color] { width: 46px; height: 38px; padding: 2px; border: 2px solid var(--ink); border-radius: 6px; background: var(--white); cursor: pointer; }
 #brush-hint:empty { display: none; }
+
+/* The beginner's guide, and the walkthrough bar it opens. */
+.guide > summary h2 { display: inline; margin: 0; }
+.guide[open] > summary { margin-bottom: 12px; }
+.guide > p { max-width: 72ch; }
+.guide .row { margin: 0 0 18px; }
+.guide li, .guide dd, .guide details p { max-width: 76ch; }
+.guide details ol, .guide details ul { margin-top: 10px; }
+.flip { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
+.guide > details:last-of-type { padding-bottom: 6px; }
+.flip div { padding: 8px 10px 6px; border: 2px solid var(--ink); border-radius: 6px; background: var(--white); text-align: center; font-weight: 800; font-size: .85rem; }
+.flip svg { display: block; width: 74px; height: 30px; margin: 0 auto 6px; }
+.ringed .flip svg { height: 74px; }
+.rgb .flip svg { padding: 4px; border-radius: 5px; background: #17191b; }
+.guide dl { margin: 10px 0 0; }
+.guide dl div { padding: 8px 0; border-top: 1px solid #e4d6b4; }
+.guide dl div:first-child { border-top: 0; }
+.guide dt { font-weight: 800; }
+.guide dd { margin: 2px 0 0; }
+.coach { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 12px max(16px, calc(50vw - 560px)); border-top: 4px solid var(--slime); color: var(--white); background: var(--ink); }
+.coach[hidden] { display: none; }
+.coach b { color: var(--slime); }
+.coach > [role=status] { flex: 1 1 420px; }
+.coach p { margin: 2px 0 0; font-size: 1.05rem; line-height: 1.45; }
+.coach p b { color: inherit; }
+.coach .btn { box-shadow: none; }
+.coach .btn.quiet:enabled:is(:hover, :focus-visible) { outline: 3px solid var(--white); outline-offset: 2px; }
+.spot { outline: 5px solid #e8590c; outline-offset: 6px; border-radius: 6px; }
+@media (max-width: 480px) {
+  .flip { flex-wrap: nowrap; gap: 6px; }
+  .flip div { flex: 1 1 0; padding: 5px 4px 4px; font-size: .78rem; }
+  .flip svg, .ringed .flip svg { width: 100%; max-width: 58px; height: auto; }
+  .coach > [role=status] { flex-basis: 100%; }
+}

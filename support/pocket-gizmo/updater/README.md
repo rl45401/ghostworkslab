@@ -29,7 +29,7 @@ Only the release named in `version.json` is served. A Cloudflare Pages function 
 ## Firmware version check
 Firmware 2.0.0 and later print `GWL Pocket Gizmo v<version>` over USB serial (115200 baud) at startup. The updater's CHECK MY GIZMO'S VERSION button reads that line. The original firmware prints nothing and shows as "original firmware".
 
-## Pattern Maker
+## Engineering Studio
 `../pattern-maker/` lets people design patterns and send them to the gizmo (firmware 2.1.0 on). The editor, styles and USB code are shared by the Nano gizmos: `/assets/pattern-maker.js`, `pattern-maker.css`, `pattern-model.js`, `pattern-boards.js` and `gizmo-usb.js`. Here, `pattern.js` holds this gizmo's record format, preview sums and starters, and `maker.js` its board drawing and lights. The record format is described in `custom.h` in the sketch and the USB commands in its `.ino`.
 
 - The preview sums and `drawCustom` in `custom.h` must give the same answer. Change them together.

@@ -1,4 +1,4 @@
-// GBII Belt Gizmo patterns: the model the Pattern Maker edits, the record the
+// GBII Belt Gizmo patterns: the model the Engineering Studio edits, the record the
 // gizmo stores, and the sums that draw it. The record format and drawing must
 // match custom.h in the firmware sketch.
 //

@@ -3,6 +3,7 @@ import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { products, productPage, listingFor, priceText } from './products.mjs';
 import { withSiteHeader } from './site-chrome.mjs';
+import { withStudioGuide } from './studio-guide.mjs';
 
 // Cloudflare Pages: run node scripts/build-site.mjs and publish dist.
 const root = new URL('../', import.meta.url);
@@ -48,7 +49,7 @@ for (const item of ['index.html', 'logo.png', 'belt.js', 'version.json', 'firmwa
   const path = gbii + 'updater/' + item;
   await cp(new URL(path, root), new URL(path, output), { recursive: true });
 }
-// Pattern Makers for the Nano gizmos: design patterns, simulate them, send them
+// Engineering Studios for the Nano gizmos: design patterns, simulate them, send them
 // over USB. The editor they share is in /assets (pattern-*.js, gizmo-usb.js).
 const makerPaths = [pocket, single, gbii].map(path => path + 'pattern-maker/');
 for (const path of makerPaths) {
@@ -80,7 +81,8 @@ const demo = support + 'app/index.html';
 const updaterPaths = [support, pocket, single, gbii].map(path => path + 'updater/');
 for (const path of [...updaterPaths, ...makerPaths]) {
   const page = path + 'index.html';
-  const html = await readFile(new URL(page, root), 'utf8');
+  let html = await readFile(new URL(page, root), 'utf8');
+  if (makerPaths.includes(path)) html = withStudioGuide(html, path.split('/')[1]);
   await writeFile(new URL(page, output), withSiteHeader(html, path)
     .replace('</head>', `  <link rel="canonical" href="${origin}/${path}">\n</head>`));
 }

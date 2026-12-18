@@ -1,6 +1,6 @@
-// The Single-Color Pocket Gizmo Pattern Maker: its boards and lights. The
+// The Single-Color Pocket Gizmo Engineering Studio: its boards and lights. The
 // editor is shared with the other gizmos: /assets/pattern-maker.js.
-import { startPatternMaker, svg } from '/assets/pattern-maker.js?v=1';
+import { startPatternMaker, svg } from '/assets/pattern-maker.js?v=2';
 import { drawNano, drawButton, drawLogo, ringMini } from '/assets/pattern-boards.js?v=1';
 import { asSeen, brightness } from '/assets/pattern-model.js?v=1';
 import * as model from './pattern.js?v=1';

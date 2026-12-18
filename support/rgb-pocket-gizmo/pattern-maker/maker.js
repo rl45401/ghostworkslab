@@ -1,6 +1,6 @@
-// The RGB Pocket Gizmo Pattern Maker: its board, lights and colors. The editor
+// The RGB Pocket Gizmo Engineering Studio: its board, lights and colors. The editor
 // is shared with the other gizmos: /assets/pattern-maker.js.
-import { startPatternMaker, svg } from '/assets/pattern-maker.js?v=1';
+import { startPatternMaker, svg } from '/assets/pattern-maker.js?v=2';
 import { drawNano, drawButton, drawLogo, ringMini } from '/assets/pattern-boards.js?v=1';
 import * as model from './pattern.js?v=1';
 const { COLORS, LEVELS, BUTTON, MAX_COLORS, still, palette, to565 } = model;

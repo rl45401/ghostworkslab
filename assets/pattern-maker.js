@@ -1,4 +1,4 @@
-// The Pattern Maker page every Nano gizmo shares: the simulated board, the step
+// The Engineering Studio page every Nano gizmo shares: the simulated board, the step
 // editor, patterns kept in this browser, and sending them to a real gizmo.
 // Each gizmo's maker.js calls startPatternMaker() with:
 //
@@ -343,6 +343,18 @@ $('name').oninput = event => {
   changed();
 };
 
+// A new row of steps pushes these buttons down. Scroll along with them, so
+// clicking one over and over keeps hitting it.
+$('stepbox').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const before = button.getBoundingClientRect().top;
+  queueMicrotask(() => {
+    const moved = button.getBoundingClientRect().top - before;
+    if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: 'instant' });
+  });
+}, true);
+
 // ---------------------------------------------------------------- my patterns
 function setChoice(id, name) {
   if (!CHOICES[id].includes(name)) return;
@@ -529,6 +541,69 @@ function sendLive() {
 }
 $('live').onchange = sendLive;
 
+// ---------------------------------------------------------------- the guide
+// "New here? Start here", from scripts/studio-guide.mjs. Stays closed once
+// someone closes it. The walk shows its steps one at a time while they work.
+const GUIDE = 'gwl-studio-guide';
+function startGuide() {
+  const guide = $('guide');
+  if (!guide) return;
+  try { if (localStorage.getItem(GUIDE) === 'closed') guide.open = false; } catch { /* stays open */ }
+  guide.addEventListener('toggle', () => { try { localStorage.setItem(GUIDE, guide.open ? 'open' : 'closed'); } catch { /* not remembered */ } });
+
+  // Four steps of a ready-made pattern, as the pages of the flip book.
+  const { [FIRST]: pages } = STARTERS[Object.keys(STARTERS)[1]]();
+  $('flip').replaceChildren(...pages.slice(2, 6).map((s, k) => {
+    const page = document.createElement('div');
+    page.append(miniature(FIRST, s.l), `Step ${k + 1}`);
+    return page;
+  }));
+
+  document.addEventListener('click', event => {
+    if (!event.target.closest('a[href="#trouble"]')) return;
+    event.preventDefault();
+    guide.open = $('trouble').open = true;
+    $('trouble').scrollIntoView();
+    $('trouble').querySelector('summary').focus({ preventScroll: true });
+  });
+
+  const stops = [...$('walk').querySelectorAll('[data-at]')];
+  const coach = document.createElement('section');
+  coach.className = 'coach';
+  coach.hidden = true;
+  coach.setAttribute('aria-label', 'Walkthrough');
+  coach.innerHTML = '<div role="status"><b></b><p></p></div><div class="row"><button class="btn quiet" type="button">Back</button><button class="btn quiet go" type="button">Next</button><button class="btn quiet push" type="button">Close</button></div>';
+  document.body.append(coach);
+  const [back, next, close] = coach.querySelectorAll('button');
+  let stop = 0;
+  const unmark = () => document.querySelectorAll('.spot').forEach(node => node.classList.remove('spot'));
+  const show = n => {
+    stop = n;
+    unmark();
+    coach.querySelector('b').textContent = `${n + 1} of ${stops.length}`;
+    coach.querySelector('p').innerHTML = stops[n].innerHTML;
+    back.disabled = !n;
+    next.textContent = n === stops.length - 1 ? 'Done' : 'Next';
+    const target = document.querySelector(stops[n].dataset.at);
+    target.classList.add('spot');
+    const { top, bottom, height } = target.getBoundingClientRect();
+    const room = innerHeight - coach.offsetHeight;
+    if (top < 80 || bottom > room - 10) scrollBy({ top: top - Math.max(80, (room - height) / 2) });
+  };
+  const end = () => { coach.hidden = true; unmark(); document.body.style.paddingBottom = ''; };
+  $('walk-start').onclick = () => {
+    $('starter').value = 'Blank';
+    $('new').click();
+    coach.hidden = false;
+    document.body.style.paddingBottom = coach.offsetHeight + 'px';
+    show(0);
+    next.focus({ preventScroll: true });
+  };
+  back.onclick = () => show(stop - 1);
+  next.onclick = () => { if (stop === stops.length - 1) end(); else show(stop + 1); };
+  close.onclick = end;
+}
+
 // ---------------------------------------------------------------- start
 load();
 buildBoard();
@@ -537,5 +612,6 @@ if (!navigator.serial) $('unsupported').hidden = false;
 openLink();
 refresh();
 render();
+startGuide();
 requestAnimationFrame(frame);
 }
