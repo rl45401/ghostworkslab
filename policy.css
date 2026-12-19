@@ -38,8 +38,7 @@ a {
   color: inherit;
 }
 
-.policy-shell,
-.policy-footer-inner {
+.policy-shell {
   width: min(100% - 32px, var(--max-width));
   margin: 0 auto;
 }
@@ -164,33 +163,6 @@ p {
 .policy-document a {
   overflow-wrap: anywhere;
   color: #276d10;
-  font-weight: 800;
-}
-
-.policy-footer {
-  padding: 28px 0;
-  color: var(--white);
-  background: var(--ink);
-}
-
-.policy-footer-inner {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 20px;
-}
-
-.footer-credit { border-radius: 6px; }
-
-.policy-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 20px;
-}
-
-.policy-footer a {
-  color: var(--slime);
   font-weight: 800;
 }
 

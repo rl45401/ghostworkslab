@@ -45,37 +45,40 @@ ${items}
   </header>`;
 }
 
-export const footerCredit = '<img class="footer-credit" src="/assets/harsh-media-logo.jpg" alt="Harsh Media logo" width="72" height="72" loading="lazy">';
-
-// The home page has its own seasonal footer around the same credit.
 export const FOOTER_MARKER = '<!-- site-footer -->';
-export const siteFooter = `<footer class="policy-footer">
-    <div class="policy-footer-inner">
+export const siteFooter = `<footer class="site-footer">
       <nav aria-label="Footer">
-        <a href="/about">About</a>
+        <a href="/about">About Us</a>
         <a href="/support">Support</a>
         <a href="/shipping">Shipping &amp; Payment</a>
         <a href="/returns">Returns &amp; Warranty</a>
-        <a href="/privacy">Privacy</a>
+        <a href="/privacy">Privacy Policy</a>
         <a href="/#shop">Shop direct</a>
+        <a href="https://www.facebook.com/profile.php?id=61590886284562">Facebook</a>
         <a href="mailto:charlie@ghostworkslab.com">Email</a>
       </nav>
-      <span>Ghostworks Lab · Salt Lake City, Utah</span>
-      ${footerCredit}
-    </div>
+      <div>
+        <strong>Ghostworks Lab</strong> · Salt Lake City, Utah
+        <p>Fan-made prop electronics. Not affiliated with, endorsed by, sponsored by or licensed by any franchise, studio or rights holder.</p>
+      </div>
+      <img src="/assets/harsh-media-logo.jpg" alt="Harsh Media logo" width="72" height="72" loading="lazy">
   </footer>`;
 
-// Put the shared header (and footer, where marked) into a page. Throws if the page has no marker, so a
-// new page can't ship without the bar.
-export function withSiteHeader(html, slug) {
-  if (!html.includes(HEADER_MARKER)) throw new Error('No site header marker in ' + (slug || 'home'));
+export function withSiteFooter(html, slug) {
+  if (!html.includes(FOOTER_MARKER)) throw new Error('No site footer marker in ' + (slug || 'home'));
   const head = [
-    '<link rel="stylesheet" href="/assets/site-header.css?v=2">',
+    '<link rel="stylesheet" href="/assets/site-footer.css?v=1">',
     '<script src="/assets/seasonal.js?v=5" defer></script>',
   ].filter(tag => !html.includes(tag.match(/="\/([^"?]+)/)[1])); // already linked, e.g. by the home page
   return html
-    .replace(HEADER_MARKER, () => siteHeader(sectionFor(slug)))
-    .replace('<!-- footer-credit -->', () => footerCredit)
     .replace(FOOTER_MARKER, () => siteFooter)
     .replace('</head>', () => head.map(tag => '  ' + tag + '\n').join('') + '</head>');
+}
+
+export function withSiteHeader(html, slug) {
+  if (!html.includes(HEADER_MARKER)) throw new Error('No site header marker in ' + (slug || 'home'));
+  if (!html.includes('assets/site-header.css')) {
+    html = html.replace('</head>', '  <link rel="stylesheet" href="/assets/site-header.css?v=2">\n</head>');
+  }
+  return withSiteFooter(html.replace(HEADER_MARKER, () => siteHeader(sectionFor(slug))), slug);
 }

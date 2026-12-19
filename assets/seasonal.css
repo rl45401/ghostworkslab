@@ -29,14 +29,12 @@ html[data-season] .seasonal-masthead p { max-width: 760px; text-wrap: balance; }
 html[data-season] .seasonal-masthead h1 { font-size: 2.8rem; letter-spacing: 0; text-wrap: balance; }
 html[data-season] .seasonal-kicker { color: var(--season-highlight); }
 html[data-season="holiday"] .site-header { border-bottom-color: #bd302b; }
-html[data-season="holiday"] .site-footer { border-top: 6px solid #bd302b; }
 html[data-season="new-year"] .seasonal-masthead {
   --season-background: #191d21;
   --season-accent: #b68a38;
   --season-highlight: #f3d799;
 }
 html[data-season="new-year"] .site-header { border-bottom-color: #b68a38; }
-html[data-season="new-year"] .site-footer { border-top: 6px solid #b68a38; }
 @media (max-width: 600px) {
   html[data-season] .seasonal-masthead { padding: 24px; }
   html[data-season] .seasonal-masthead h1 { font-size: 2rem; }
@@ -51,12 +49,6 @@ html[data-season="holiday"] {
   --tinsel: #f1d191;
   --ecto: #8af23a;
   --snow: #fffdf4;
-}
-
-/* Candy-cane hazard tape on the header and footer */
-html[data-season="holiday"] .site-footer {
-  border-top: 8px solid transparent;
-  border-image: repeating-linear-gradient(-45deg, var(--berry) 0 12px, var(--snow) 12px 24px, var(--holly) 24px 36px, var(--snow) 36px 48px) 8;
 }
 
 /* Masthead: night shift at the firehouse, with an ectoplasmic glow */

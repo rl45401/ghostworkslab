@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { products, productPage, listingFor, priceText } from './products.mjs';
-import { footerCredit, withSiteHeader } from './site-chrome.mjs';
+import { FOOTER_MARKER, withSiteFooter, withSiteHeader } from './site-chrome.mjs';
 import { withStudioGuide } from './studio-guide.mjs';
 
 // Cloudflare Pages: run node scripts/build-site.mjs and publish dist.
@@ -75,11 +75,10 @@ const demo = support + 'app/index.html';
   if (apps.length !== 1) throw new Error(`Expected one web app in ${image.path}, found ${apps.length}`);
   await mkdir(new URL(support + 'app/', output), { recursive: true });
   // The embedded demo already has a footer on its parent product page.
-  const demoFooter = `<footer id="demo-credit" hidden style="text-align:center;padding:28px 0">
-    ${footerCredit}
-  </footer>
-  <script>if (window.self === window.top) document.getElementById('demo-credit').hidden = false;</script>`;
-  await writeFile(new URL(demo, output), apps[0].toString('utf8').replace('</body>', () => demoFooter + '\n</body>'));
+  const demoFooter = `${FOOTER_MARKER}
+  <script>if (window.self !== window.top) document.querySelector('.site-footer').hidden = true;</script>`;
+  const html = apps[0].toString('utf8').replace('</body>', () => demoFooter + '\n</body>');
+  await writeFile(new URL(demo, output), withSiteFooter(html, demo));
 }
 
 // The updaters share the site's top bar and footer.
