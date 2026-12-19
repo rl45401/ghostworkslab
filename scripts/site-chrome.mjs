@@ -45,12 +45,23 @@ ${items}
   </header>`;
 }
 
-// The footer for every page except the home page, which has its own.
+export const footerCredit = '<img class="footer-credit" src="/assets/harsh-media-logo.jpg" alt="Harsh Media logo" width="72" height="72" loading="lazy">';
+
+// The home page has its own seasonal footer around the same credit.
 export const FOOTER_MARKER = '<!-- site-footer -->';
 export const siteFooter = `<footer class="policy-footer">
     <div class="policy-footer-inner">
+      <nav aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/support">Support</a>
+        <a href="/shipping">Shipping &amp; Payment</a>
+        <a href="/returns">Returns &amp; Warranty</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/#shop">Shop direct</a>
+        <a href="mailto:charlie@ghostworkslab.com">Email</a>
+      </nav>
       <span>Ghostworks Lab · Salt Lake City, Utah</span>
-      <span><a href="/about">About</a> · <a href="/support">Support</a> · <a href="/shipping">Shipping &amp; Payment</a> · <a href="/returns">Returns &amp; Warranty</a> · <a href="/privacy">Privacy</a> · <a href="/#shop">Shop direct</a> · <a href="mailto:charlie@ghostworkslab.com">Email</a></span>
+      ${footerCredit}
     </div>
   </footer>`;
 
@@ -64,6 +75,7 @@ export function withSiteHeader(html, slug) {
   ].filter(tag => !html.includes(tag.match(/="\/([^"?]+)/)[1])); // already linked, e.g. by the home page
   return html
     .replace(HEADER_MARKER, () => siteHeader(sectionFor(slug)))
+    .replace('<!-- footer-credit -->', () => footerCredit)
     .replace(FOOTER_MARKER, () => siteFooter)
     .replace('</head>', () => head.map(tag => '  ' + tag + '\n').join('') + '</head>');
 }

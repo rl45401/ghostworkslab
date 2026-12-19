@@ -112,7 +112,7 @@ summary { cursor: pointer; font-weight: 700; color: #1c573e; padding-block: 6px;
 .site-footer { padding: 32px 0; }
 .footer-grid { display: grid; gap: 20px; justify-items: center; text-align: center; }
 .footer-links { order: -1; display: flex; gap: 12px 24px; justify-content: center; flex-wrap: wrap; font-weight: 650; }
-.footer-credit img { width: 72px; height: 72px; border-radius: 6px; }
+.footer-credit { border-radius: 6px; }
 .disclaimer { font-size: .94rem; color: #e0e6df; margin-bottom: 0; }
 
 @media (max-width: 1120px) {
