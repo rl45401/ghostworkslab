@@ -48,6 +48,11 @@
   .callout { border-left: 3px solid var(--amber); background: #fff6ea; padding: 9px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 9.5pt; }
   .callout.green { border-color: var(--green); background: #ecf8f0; }
   .two { display: grid; grid-template-columns: 1fr 2.6in; gap: 22px; align-items: start; }
+  .battery { display: grid; grid-template-columns: 1fr 1.15in; gap: 18px; align-items: center; border-left: 3px solid var(--green); background: #ecf8f0; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 6px 0 10px; }
+  .battery p { margin: 0 0 6px; }
+  .battery p:last-child { margin: 0; }
+  .battery a { color: inherit; white-space: nowrap; }
+  .battery img { display: block; width: 1.15in; background: #fff; }
   .photo { width: 100%; border-radius: 6px; display: block; }
   .caption { font-size: 8pt; color: var(--dim); font-style: italic; margin-top: 4px; text-align: center; }
   b, strong { font-weight: 700; }
@@ -175,7 +180,16 @@
     <li><b>The J1 screw terminal</b> (white V2 board). Wire a <b>regulated 5 V</b> supply to it, plus to <b>+</b> and minus to <b>&minus;</b>. J1 feeds the Nano's 5 V line directly, with no regulator in between.</li>
   </ul>
   <div class="callout"><b>Never more than 5 volts on J1.</b> A 9 V battery, a 12 V supply or four fresh AA cells (about 6 V) can destroy the Nano and the lights. Use a USB power bank with a USB-to-wire lead, or a 5 V regulator. Check the polarity before you connect. Don't power J1 and the USB port at the same time.</div>
-  <h2>Choosing a power bank</h2>
+  <h2>The battery pack we recommend</h2>
+  <div class="battery">
+    <div>
+      <p><b>Battery pack not included.</b> We highly recommend this <b>TalentCell rechargeable battery pack</b>. From experience, it fits the red parka's pocket perfectly.</p>
+      <p>Run a USB cable from the pack's <b>5 V USB port</b> to the Nano. <b>Some TalentCell packs also have a 12 V output. Never connect that to the gizmo.</b></p>
+      <p>Scan the code with your phone's camera, or go to <a href="https://ghostworkslab.com/pocket-battery">ghostworkslab.com/pocket-battery</a>.</p>
+    </div>
+    <a href="https://ghostworkslab.com/pocket-battery"><img src="img/battery-qr.svg" alt="QR code for the recommended battery pack"></a>
+  </div>
+  <h2>Using another power bank</h2>
   <p>The gizmo draws little current. The firmware limits it to about nine lights' worth at once, even when every light is on. Almost any phone power bank will run it all day.</p>
   <p><b>Watch out for auto-off.</b> Some power banks switch themselves off when the device plugged in draws only a little current. If your gizmo goes dark after a few seconds or minutes, use a power bank with an <b>always-on</b> or <b>low-current</b> mode.</p>
   <h2>First start: the self-test</h2>
@@ -364,7 +378,7 @@
   <table>
     <tr><th style="width:34%">PROBLEM</th><th>TRY THIS</th></tr>
     <tr><td><b>Nothing lights up</b></td><td>Check the power: both ends of the cable, that the power bank is on and charged, and on J1 the polarity. Try a phone charger on the Nano's USB port to rule out the power source.</td></tr>
-    <tr><td><b>Goes dark after a while</b></td><td>The power bank has probably switched itself off. Use its always-on or low-current mode, or try a different power bank.</td></tr>
+    <tr><td><b>Goes dark after a while</b></td><td>The power bank has probably switched itself off. Use its always-on or low-current mode, or try the battery pack we recommend in section 02.</td></tr>
     <tr><td><b>One light never lights</b></td><td>Watch the self-test at power-up: every light should take part. If one stays dark, check that LED's direction (the longer leg goes to the + side), its resistor, and their solder joints. Kit builders: see the pin list in section 10.</td></tr>
     <tr><td><b>The button does nothing</b></td><td>The pattern changes when you <b>let go</b>. Press firmly and release. If it still does nothing, check the button's solder joints.</td></tr>
     <tr><td><b>Doesn't remember my pattern</b></td><td>The gizmo saves about two seconds after your last button press. Wait a moment before unplugging.</td></tr>
@@ -397,7 +411,7 @@
     <tr><td><b>Power</b></td><td>5 V through the Nano's USB port, or regulated 5 V on J1 (white V2)</td></tr>
     <tr><td><b>Firmware</b></td><td>2.1.0, updatable from Chrome or Edge on a computer</td></tr>
     <tr><td><b>Included</b></td><td>Board (DIY kit or assembled), preprogrammed Arduino Nano, backing plate and controller cover</td></tr>
-    <tr><td><b>Not included</b></td><td>Power source, costume pocket and mounting hardware</td></tr>
+    <tr><td><b>Not included</b></td><td>Battery pack (we recommend the TalentCell in section 02), costume pocket and mounting hardware</td></tr>
   </table>
   <h2>Nano pins</h2>
   <p class="fine" style="margin-bottom:4px">For kit builders and makers. Light 1 is the top-left corner of the white V2 board, and the numbers run clockwise.</p>

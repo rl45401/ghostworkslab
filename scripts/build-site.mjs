@@ -102,6 +102,9 @@ const save = (file, text) => writeFile(new URL(file, output), text);
 await save('_headers', [manual, 'assets/manuals/belt-gizmo-v2.pdf', pocketManual, 'assets/manuals/rgb-pocket-gizmo.pdf', singleManual, 'assets/manuals/pocket-gizmo.pdf', gbiiManual, 'assets/manuals/gbii-belt-gizmo.pdf'].map(path =>
   `/${path}\n  Cache-Control: no-cache, must-revalidate\n`
 ).concat(`/${support}app/*\n  Cache-Control: no-cache, must-revalidate\n  X-Robots-Tag: noindex\n`).join('\n'));
+// The battery pack the Pocket Gizmo manuals recommend. Their printed QR codes
+// point here, so if the product changes, change only this link.
+await save('_redirects', '/pocket-battery https://a.co/d/05Fyj1LA 302\n');
 const home = await readFile(new URL('index.html', root), 'utf8');
 const pages = new Map([['', home]]);
 for (const slug of ['about', 'privacy', 'shipping', 'returns', 'support', 'belt-gizmo-v2']) {
